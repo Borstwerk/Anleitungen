@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL Studio Grundkurs</title>
+<meta name="description" content="FL Studio für den Anfang: Ein Haus mit fünf Fenstern zeigt, was Browser, Channel Rack, Piano Roll, Playlist und Mixer zum Song beitragen. Am Ende nimmst du deinen eigenen als Datei mit.">
+<meta name="theme-color" content="#f0e2c4">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 1 von 15</p>
+    <h1>Grundkurs</h1>
+    <p class="lead">FL Studio ist ein Haus mit fünf Fenstern. Hinter jedem wohnt ein Teil deines Songs.</p>
+    <p class="lead">Drück auf Abspielen und lass die Rollläden herunter. Du hörst sofort, was fehlt.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view">
+      <div class="flat-house" id="flat-house" role="group" aria-label="Haus mit fünf Fenstern"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <div class="play-row">
+        <button type="button" class="button play" data-play="house" data-idle="Abspielen">Abspielen</button>
+        <label class="slider"><span>Tempo</span><input type="range" data-tempo><output data-tempo-value></output></label>
+      </div>
+    </div>
+    <div class="desk">
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="choices only-3d" id="windows" role="group" aria-label="Fenster öffnen und schließen"></div>
+      <div class="choices">
+        <button type="button" class="text-button" id="all-closed">Alle zu</button>
+        <button type="button" class="text-button" id="all-open">Alle auf</button>
+      </div>
+    </div>
+    <p class="hint">In FL Studio läuft der Song weiter, wenn du ein Fenster schließt. Hier nicht, damit du hörst, wofür es da ist. <span class="only-3d">Neben dem Haus ziehen dreht es.</span> <span class="keyboard-hint">Leertaste: Start und Stopp. Tasten 5 bis 9: Fenster auf und zu, wie F5 bis F9 in FL Studio.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="fenster" aria-labelledby="windows-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="windows-title">Der Weg durchs Haus</h2>
+      <p class="section-lead">Jeder Song nimmt denselben Weg, von oben nach unten durch diese Liste. Später springst du ständig hin und her, das ist normal.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <table class="tour">
+    <thead><tr><th scope="col">Fenster</th><th scope="col">Taste</th><th scope="col">Dort machst du</th><th scope="col">Mehr davon</th></tr></thead>
+    <tbody>
+      <tr style="--room: var(--sky)"><th scope="row">Browser</th><td><kbd data-windows="Alt">Option</kbd> <kbd>F8</kbd></td><td>Klänge suchen, anhören und ins Projekt ziehen.</td><td><a href="../Sounddesign/index.html">Sounddesign</a></td></tr>
+      <tr style="--room: var(--orange)"><th scope="row">Channel Rack</th><td><kbd>F6</kbd></td><td>Hier stehen alle Instrumente untereinander. 16 Steps pro Zeile ergeben schnell einen Beat.</td><td><a href="../Beats-Drums/index.html">Beats und Drums</a></td></tr>
+      <tr style="--room: var(--rose)"><th scope="row">Piano Roll</th><td><kbd>F7</kbd></td><td>Noten zeichnen: Akkorde, Bass und Melodie für das gewählte Instrument.</td><td><a href="../Akkorde-Melodien/index.html">Akkorde und Melodien</a></td></tr>
+      <tr style="--room: var(--mint)"><th scope="row">Playlist</th><td><kbd>F5</kbd></td><td>Patterns auf der Zeitachse anordnen, bis daraus ein Song wird.</td><td><a href="../Arrangement/index.html">Arrangement</a></td></tr>
+      <tr style="--room: var(--mustard)"><th scope="row">Mixer</th><td><kbd>F9</kbd></td><td>Lautstärken einstellen, Effekte einhängen, auf den Pegel achten.</td><td><a href="../Mischen/index.html">Mischen und Mastern</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Oben am Rand sitzt die Werkzeugleiste mit Start, Tempo und Metronom. Im Haus ist das die Uhr am Giebel. Auf vielen Mac-Tastaturen brauchst du für die F-Tasten zusätzlich <kbd>fn</kbd>. Und halte den Mauszeiger ruhig über alles, was du nicht kennst: Links oben erklärt FL Studio, was es ist.</p>
+</section>
+
+<section class="crate" id="takt" aria-labelledby="count-title">
+  <h2 id="count-title">Zähl bis vier</h2>
+  <div class="lesson">
+    <div>
+      <p>Fast jeder Song läuft im <b>4/4-Takt</b>: Vier Schläge, dann geht es von vorn los. Das Tempo in <b>BPM</b> sagt, wie viele Schläge in eine Minute passen. Bei 120 BPM kommt jede halbe Sekunde einer.</p>
+      <p>Zwischen zwei Schlägen ist Platz für drei weitere Silben: „eins e und a“. Das macht 16 Kästchen pro Takt, und genau diese 16 siehst du gleich im Channel Rack.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li>Tempo: die große Zahl oben, mit gedrückter Maustaste hoch oder runter ziehen.</li>
+        <li>Metronom: <kbd data-windows="Strg">Cmd</kbd> <kbd>M</kbd>.</li>
+        <li>Tempo antippen: Rechtsklick auf die Zahl, dann <b>Tap</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="count" id="count" aria-hidden="true"></div>
+  <div class="lab-bar">
+    <button type="button" class="button" data-play="count" data-idle="Mitzählen">Mitzählen</button>
+    <label class="slider"><span>Tempo</span><input type="range" data-tempo><output data-tempo-value></output></label>
+    <label class="check"><input type="checkbox" id="click"> Metronom läuft überall mit</label>
+  </div>
+  <p class="try">Zähl laut mit. Dann klatsch nur auf die 2 und die 4. Das ist der <b>Backbeat</b>, auf dem fast jeder Pop- und Hip-Hop-Song steht.</p>
+  <div class="tempo-lab">
+    <div>
+      <h3>Wie schnell ist dein Lieblingssong?</h3>
+      <p>Lass ihn laufen und tipp im Takt mit, mindestens viermal.</p>
+      <button type="button" class="button tap" id="tap">Tippen</button>
+      <p class="tap-result" id="tap-result" aria-live="polite">Noch kein Tempo.</p>
+    </div>
+    <div>
+      <h3>Übliche Tempi</h3>
+      <div class="genres" id="genres"></div>
+      <p class="note">Richtwerte, keine Gesetze. Trap und Dubstep zählen schnell, die Snare kommt aber nur auf die 3. Deshalb fühlen sie sich halb so schnell an.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="beat" aria-labelledby="beat-title">
+  <h2 id="beat-title">Bau den ersten Beat</h2>
+  <div class="lesson">
+    <div>
+      <p>Drei Trommeln, drei Aufgaben. Die <b>Kick</b> trägt alles, die <b>Clap</b> antwortet ihr, die <b>Hi-Hat</b> hält das Ganze in Bewegung.</p>
+      <p>Eine Zeile ist ein Takt, ein Feld ein Sechzehntel. Leer das Raster und bau die drei Aufgaben selbst nach. Zusammen ergeben sie einen House-Beat.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li><kbd>F6</kbd> öffnet das Channel Rack.</li>
+        <li>Klick schaltet einen Step ein, Rechtsklick wieder aus.</li>
+        <li>Neue Klänge ziehst du aus dem Browser, Ordner <b>Packs</b>, ins Channel Rack.</li>
+        <li>Klingt es zu steif? Der Regler <b>Swing</b> oben im Channel Rack verspätet jeden zweiten Step.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lab-bar">
+    <button type="button" class="button" data-play="beat" data-idle="Beat abspielen">Beat abspielen</button>
+    <div class="choices" id="beats" role="group" aria-label="Vorlage laden"></div>
+    <div class="choices kits" id="kits" role="group" aria-label="Klänge aus dem Browser"><span>Klänge</span></div>
+  </div>
+  <div class="board steps" id="steps"></div>
+  <ul class="beat-tasks" id="beat-tasks" aria-live="polite"></ul>
+</section>
+
+<section class="crate" id="noten" aria-labelledby="notes-title">
+  <h2 id="notes-title">Zwölf Töne reichen</h2>
+  <div class="lesson">
+    <div>
+      <p>Von einer Taste zur nächsten, schwarze mitgezählt, ist es ein <b>Halbton</b>. Nach zwölf davon beginnt alles von vorn, nur höher.</p>
+      <p>Eine <b>Tonleiter</b> ist eine Auswahl aus den zwölf. Bleibst du in ihr, passt fast alles zusammen. Ein <b>Akkord</b> sind drei Töne daraus auf einmal, und ob er nach Dur oder Moll klingt, entscheidet der mittlere.</p>
+      <p>FL Studio schreibt Töne englisch: Das deutsche <b>H</b> heißt dort <b>B</b>, das deutsche B heißt <b>A#</b>.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li>Kanal im Channel Rack auswählen, <kbd>F7</kbd> öffnet seine Piano Roll. Unten nach oben heißt tief nach hoch, links nach rechts ist die Zeit.</li>
+        <li>Klick zeichnet eine Note, am rechten Ende ziehst du sie länger, Rechtsklick löscht.</li>
+        <li>Tonleiter einfärben: im Menü der Piano Roll <b>Ansicht › Skala hervorheben</b>.</li>
+        <li>Mit der Computertastatur spielen: <kbd data-windows="Strg">Cmd</kbd> <kbd>T</kbd>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lab-bar">
+    <div class="choices" id="scales" role="group" aria-label="Tonleiter zeigen"></div>
+    <div class="choices" id="triads" role="group" aria-label="Akkord anhören"><span>Akkord</span></div>
+  </div>
+  <p id="scale-text" aria-live="polite"></p>
+  <div class="keyboard" id="keyboard" role="group" aria-label="Klaviatur"></div>
+  <p class="now interval" id="interval" aria-live="polite">Drück zwei Tasten nacheinander.</p>
+
+  <h3>Und jetzt eine Melodie</h3>
+  <p class="section-lead">Sechs Zeilen Pentatonik, 16 Achtel, zwei Takte. Darunter laufen Bass und Akkorde mit. Tipp: Lass Lücken, wiederhole ein kurzes Motiv und beantworte es in der zweiten Hälfte.</p>
+  <div class="lab-bar">
+    <button type="button" class="button" data-play="notes" data-idle="Noten abspielen">Noten abspielen</button>
+    <div class="choices" id="progressions" role="group" aria-label="Akkordfolge"><span>Akkorde</span></div>
+    <div class="choices">
+      <button type="button" class="chip" id="roll">Würfeln</button>
+      <button type="button" class="chip" id="clear-melody">Leeren</button>
+    </div>
+  </div>
+  <div class="board melody" id="melody"></div>
+</section>
+
+<section class="paper" id="anordnen" aria-labelledby="arrange-title">
+  <h2 id="arrange-title">Aus der Schleife wird ein Song</h2>
+  <div class="lesson">
+    <div>
+      <p>Bis hier dreht sich alles im Kreis. Spannend wird es, wenn nicht immer alles läuft. Ein Feld sind zwei Takte.</p>
+      <p>Der einfachste Weg: Füll zuerst alles aus und nimm dann weg. Fang klein an, lass vor der lautesten Stelle etwas fehlen und hör leise auf.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li><kbd>F5</kbd> öffnet die Playlist. Oben ein Pattern wählen, dann klicken, um es abzulegen. Rechtsklick löscht.</li>
+        <li><kbd>L</kbd> wechselt zwischen <b>Pattern</b> und <b>Song</b>. Hörst du nur eine Schleife, steht der Schalter falsch.</li>
+        <li><kbd data-windows="Strg">Cmd</kbd> <kbd>B</kbd> hängt eine Kopie der Auswahl rechts an.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lab-bar">
+    <button type="button" class="button" data-play="song" data-idle="Song abspielen">Song abspielen</button>
+    <div class="choices" id="arrangements" role="group" aria-label="Aufbau laden"></div>
+  </div>
+  <div class="board clips" id="clips">
+    <div class="board-line starts"><span class="board-label">Ab Takt</span><div class="board-cells" id="starts"></div></div>
+  </div>
+</section>
+
+<section class="crate" id="mixen" aria-labelledby="mix-title">
+  <h2 id="mix-title">Nicht lauter, sondern klarer</h2>
+  <div class="lesson">
+    <div>
+      <p>Erst die Lautstärken, dann alles andere. Zieh jeden Regler einmal ganz herunter und langsam wieder hoch, bis die Spur gerade da ist. Oft reicht weniger, als du denkst.</p>
+      <p>Mehr als <b>0 dB</b> passt nicht in eine WAV-Datei mit 16 oder 24 Bit. Was darüber liegt, wird abgeschnitten und kratzt: <b>Clipping</b>. Halte Abstand, etwa 6 dB sind ein guter Richtwert.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li><kbd>F9</kbd> öffnet den Mixer. Ein neues Instrument landet erst einmal auf dem <b>Master</b>.</li>
+        <li>Eigene Spur geben: Kanal auswählen, Mixerspur auswählen, <kbd data-windows="Strg">Cmd</kbd> <kbd>L</kbd>.</li>
+        <li>Achte auf die Anzeige am <b>Master</b>. Wird sie orange, bist du über 0 dB.</li>
+        <li>Hall nicht auf jede Spur laden, sondern eine eigene Hallspur anlegen und die anderen dorthin schicken.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mix-lab">
+    <div>
+      <div class="faders" id="faders"></div>
+      <label class="slider"><span>Hall</span><input type="range" id="reverb" min="0" max="100"><output id="reverb-value"></output></label>
+    </div>
+    <div>
+      <div class="meter" id="meter" aria-hidden="true"><i></i><b>0 dB</b></div>
+      <p class="meter-text" id="meter-text">Noch still.</p>
+      <p id="meter-verdict">Starte den Song und schieb alles nach ganz rechts. Dann hol es zurück.</p>
+      <button type="button" class="button" data-play="song" data-idle="Song abspielen">Song abspielen</button>
+    </div>
+  </div>
+</section>
+
+<section class="paper export" id="export-teil" aria-labelledby="export-title">
+  <div>
+    <h2 id="export-title">Nimm ihn mit</h2>
+    <p class="section-lead">Erst mit dem Export wird aus einem Projekt etwas, das du verschicken kannst. Dein Song aus dieser Seite geht auch: <span id="song-length"></span>.</p>
+    <button type="button" class="button" id="export">Als WAV speichern</button>
+    <p class="export-text" id="export-text" aria-live="polite">Die Datei entsteht in deinem Browser und wird nirgendwohin geschickt.</p>
+  </div>
+  <div class="in-studio">
+    <h3>In FL Studio</h3>
+    <ul>
+      <li><kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> exportiert eine WAV-Datei, mit <kbd data-windows="Umschalt">Shift</kbd> dazu eine MP3.</li>
+      <li>Stell <b>Mode</b> auf <b>Song</b>, sonst bekommst du nur das eine Pattern.</li>
+      <li>Bei <b>Tail</b> sorgt <b>Leave remainder</b> dafür, dass der Hall am Ende ausklingt.</li>
+      <li>WAV zum Aufheben und Weiterarbeiten, MP3 zum Verschicken.</li>
+      <li>Speichern ist etwas anderes als Exportieren: <kbd data-windows="Strg">Cmd</kbd> <kbd>S</kbd> sichert das Projekt. Wie das mit der Testversion läuft, steht in <a href="../Projekte-organisieren/index.html">Station 2</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Vier Wochen, ein Song</h2>
+  <p class="section-lead">Eine halbe Stunde am Tag reicht. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <div class="weeks" id="exercises">
+    <div>
+      <h3>Woche 1: Haus und Takt</h3>
+      <ol>
+        <li><label><input type="checkbox" data-check="0-0"><span>Alle fünf Fenster über ihre Tasten auf- und zuklappen, bis es ohne Nachsehen geht.</span></label></li>
+        <li><label><input type="checkbox" data-check="0-1"><span>Tempo auf 120, Metronom an, vier Takte laut mitzählen.</span></label></li>
+        <li><label><input type="checkbox" data-check="0-2"><span>Den House-Beat von dieser Seite im Channel Rack nachbauen.</span></label></li>
+        <li><label><input type="checkbox" data-check="0-3"><span>Projekt speichern und als WAV-Datei exportieren.</span></label></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Woche 2: Beats</h3>
+      <ol>
+        <li><label><input type="checkbox" data-check="1-0"><span>Drei Beats bauen: House, Hip-Hop mit Swing und Trap.</span></label></li>
+        <li><label><input type="checkbox" data-check="1-1"><span>Für jeden eigene Klänge aus dem Browser aussuchen.</span></label></li>
+        <li><label><input type="checkbox" data-check="1-2"><span>Ein Pattern auf zwei Takte verlängern und im zweiten etwas verändern.</span></label></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Woche 3: Noten</h3>
+      <ol>
+        <li><label><input type="checkbox" data-check="2-0"><span>In der Piano Roll A-Moll hervorheben.</span></label></li>
+        <li><label><input type="checkbox" data-check="2-1"><span>Die Folge Am, F, C, G mit FLEX oder 3x Osc einspielen.</span></label></li>
+        <li><label><input type="checkbox" data-check="2-2"><span>Einen Bass auf die Grundtöne der Akkorde setzen.</span></label></li>
+        <li><label><input type="checkbox" data-check="2-3"><span>Eine Melodie aus der Pentatonik schreiben: Motiv und Antwort.</span></label></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Woche 4: Song</h3>
+      <ol>
+        <li><label><input type="checkbox" data-check="3-0"><span>Den Loop in der Playlist mit Anfang, Höhepunkt, Pause und Ende anordnen.</span></label></li>
+        <li><label><input type="checkbox" data-check="3-1"><span>Jedem Instrument eine eigene Mixerspur geben, Spitzen am Master bei etwa −6 dB.</span></label></li>
+        <li><label><input type="checkbox" data-check="3-2"><span>Einen ersten Remix versuchen: Stems trennen, Tempo anpassen, eigenen Beat darunter.</span></label></li>
+        <li><label><input type="checkbox" data-check="3-3"><span>Exportieren und am nächsten Tag mit frischen Ohren anhören.</span></label></li>
+      </ol>
+    </div>
+  </div>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 1 ist geschafft. Du hast den Hausschlüssel.</label>
+</section>
+
+<section class="paper" id="tasten" aria-labelledby="keys-title">
+  <table>
+    <caption id="keys-title">Zehn Tasten für den Anfang</caption>
+    <tbody>
+      <tr><td><kbd>Leertaste</kbd></td><td>Start und Stopp</td></tr>
+      <tr><td><kbd>L</kbd></td><td>Pattern oder ganzer Song</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>Playlist</td></tr>
+      <tr><td><kbd>F6</kbd></td><td>Channel Rack</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>Piano Roll des gewählten Kanals</td></tr>
+      <tr><td><kbd>F9</kbd></td><td>Mixer</td></tr>
+      <tr><td><kbd data-windows="Alt">Option</kbd> <kbd>F8</kbd></td><td>Browser</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd> <kbd>S</kbd></td><td>Speichern</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd> <kbd>Z</kbd></td><td>Letzten Schritt zurücknehmen, noch einmal stellt ihn wieder her</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd> <kbd>B</kbd></td><td>Auswahl rechts daneben verdoppeln, in Playlist und Piano Roll</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Tastenkürzel</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm">Handbuch: Werkzeugleiste und Transport</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm">Handbuch: Browser</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm">Handbuch: Channel Rack und Step Sequencer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm">Handbuch: Piano Roll</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: Playlist</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm">Handbuch: Mixer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_levelsandmixing.htm">Handbuch: Levels, Mixing &amp; Clipping</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm">Handbuch: Export</a></li>
+    </ul>
+    <p>Das Haus vereinfacht. In FL Studio stehen auch die Instrumente für Bass, Akkorde und Melodie im Channel Rack, die Piano Roll gehört immer zu einem davon. Der Pegel auf dieser Seite wird vor einem Limiter gemessen, der die Ausgabe schützt. Deshalb hörst du bei Rot höchstens ein Pumpen, kein echtes Clipping. Tempi und Abstand zu 0 dB sind Richtwerte.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/key-range.js"></script>
+<script src="../shared/scripts/keyboard.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/theory.js"></script>
+<script src="scripts/house-song.js"></script>
+<script src="scripts/song-store.js"></script>
+<script src="scripts/house-player.js"></script>
+<script src="scripts/wav-file.js"></script>
+<script src="scripts/house-parts.js"></script>
+<script src="scripts/house-rooms.js"></script>
+<script src="scripts/house.js"></script>
+<script src="scripts/flat-house.js"></script>
+<script src="scripts/board.js"></script>
+<script src="scripts/counting.js"></script>
+<script src="scripts/note-lab.js"></script>
+<script src="scripts/mix-panel.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

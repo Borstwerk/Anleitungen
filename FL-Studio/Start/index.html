@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL Studio lernen: 15 Anleitungen, ein Song</title>
+<meta name="description" content="Lerne FL Studio mit einer spielbaren Drum-Machine. Jede Taste ist eine Anleitung, jede erledigte Anleitung bringt eine Spur in deinen Song.">
+<meta name="theme-color" content="#e9ab22">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <a href="#plan">Alle Stationen</a>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1><span>15 Anleitungen.</span> <span>Ein Song.</span></h1>
+    <p>Lerne FL Studio Taste für Taste. Hinter jeder steckt eine Anleitung, und für jede, die du abhakst, kommt eine Spur dazu.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="keypad" id="keypad" role="group" aria-label="Tasten der Maschine"></div>
+  </div>
+
+  <div class="controls">
+    <section class="panel" aria-labelledby="panel-title">
+      <div aria-live="polite">
+        <p class="panel-number" id="panel-number"></p>
+        <h2 id="panel-title"></h2>
+        <p id="panel-lesson"></p>
+        <p class="panel-track" id="panel-track"></p>
+      </div>
+      <div class="panel-actions">
+        <span id="panel-links"></span>
+        <label class="check" id="panel-check"><input type="checkbox" id="panel-done"> erledigt</label>
+      </div>
+    </section>
+
+    <section class="transport" aria-label="Song abspielen">
+      <button type="button" class="button play" id="play">Abspielen</button>
+      <fieldset class="switch">
+        <legend class="visually-hidden">Was soll spielen?</legend>
+        <label><input type="radio" name="mode" value="mine"><span>Mein Stand</span></label>
+        <label><input type="radio" name="mode" value="song"><span>Fertiger Song</span></label>
+      </fieldset>
+      <label class="tempo">Tempo <input type="range" id="tempo" min="90" max="140" step="1"> <output id="tempo-value" for="tempo"></output></label>
+      <p id="mode-hint"></p>
+      <p class="key-hint"><span class="only-3d">Zum Drehen am Gerät ziehen oder <kbd>←</kbd> <kbd>→</kbd> drücken.</span> Tasten: <kbd>1</kbd> bis <kbd>8</kbd>, <kbd>Q</kbd> bis <kbd>I</kbd>, Leertaste.</p>
+    </section>
+  </div>
+</header>
+
+<main class="plan" id="plan">
+  <h2>Der Lernpfad ist der Song</h2>
+  <p>Jede Zeile zeigt die echten Noten der Spur, vier Takte lang. Die Reihenfolge ist eine Empfehlung, springen ist erlaubt.</p>
+  <ol class="tracks" id="tracks"></ol>
+</main>
+
+<footer>
+  <p><a href="../Entstehung/index.html">Wie das entstanden ist</a></p>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/song.js"></script>
+<script src="../shared/scripts/song-sequencer.js"></script>
+<script src="../shared/scripts/machine-layout.js"></script>
+<script src="../shared/scripts/machine-display.js"></script>
+<script src="../shared/scripts/machine-parts.js"></script>
+<script src="../shared/scripts/machine-keys.js"></script>
+<script src="scripts/device.js"></script>
+<script src="scripts/keypad.js"></script>
+<script src="scripts/track-plan.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

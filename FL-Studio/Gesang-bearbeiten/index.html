@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesang bearbeiten in FL Studio</title>
+<meta name="description" content="Gesang in FL Studio bearbeiten: die besten Takes zusammensetzen, Atmer, Timing und Tonhöhe ausbessern und die Stimme mit sechs Effekten in den Mix setzen. Alles zum Anhören.">
+<meta name="theme-color" content="#efa3a6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 10 von 15</p>
+    <h1>Gesang<span>bearbeiten</span></h1>
+    <p class="lead">Frisch aufgenommen klingt jede Stimme ein wenig schmutzig. Diese Waschanlage macht sie sauber, ein Effekt nach dem anderen.</p>
+    <p class="lead">Drück Start und schieb das Gebiss weiter. Du hörst, was jede Station ändert.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view">
+      <svg id="flat-line" viewBox="0 0 1200 270" aria-hidden="true"></svg>
+      <div class="paper-strip"><canvas id="flat-strip" width="1200" height="220" role="img" aria-label="Wellenform der Stimme an dieser Station"></canvas><div id="playhead" hidden></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <p class="now" id="now"></p>
+      <p id="step-text" aria-live="polite"></p>
+    </div>
+    <div>
+      <div class="wash-controls">
+        <button type="button" class="button play" data-sound="device" data-idle="Abspielen">Abspielen</button>
+        <button type="button" class="button" id="next">Weiter</button>
+        <button type="button" class="chip" id="with-beat" aria-pressed="false">mit Beat</button>
+      </div>
+      <div class="choices" id="steps" role="group" aria-label="Station der Waschanlage"></div>
+    </div>
+    <p class="hint">Alle Stationen sind gleich laut, damit nicht einfach die lauteste gewinnt. <span class="only-3d">Gebiss ziehen oder Tasten drücken. Ziehen neben dem Gerät dreht es.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="reihenfolge" aria-labelledby="order-title">
+  <h2 id="order-title">Erst schneiden, dann waschen</h2>
+  <p class="section-lead">Effekte verstärken, was sie vorfinden. Darum kommt die Handarbeit zuerst und der Hall zuletzt.</p>
+  <ol class="order">
+    <li><h3>Aufräumen</h3><p>Rauschen und Stille weg, bevor der Kompressor beides lauter macht.</p></li>
+    <li><h3>Comping</h3><p>Aus mehreren Takes den besten zusammensetzen.</p></li>
+    <li><h3>Timing</h3><p>Zu frühe und zu späte Wörter verschieben.</p></li>
+    <li><h3>Tonhöhe</h3><p>Schiefe Töne gerade rücken. Hall würde die Erkennung stören.</p></li>
+    <li><h3>Lautstärke</h3><p>Grobe Unterschiede am Clip ausgleichen, dann hat es der Kompressor leichter.</p></li>
+    <li><h3>Klang</h3><p>Hochpass, EQ, De-Esser, Kompressor.</p></li>
+    <li><h3>Raum</h3><p>Hall und Delay. Schneidest du danach, zerschneidest du den Nachhall mit.</p></li>
+    <li><h3>Schichten</h3><p>Doubles und zweite Stimmen, wenn die Hauptstimme steht.</p></li>
+  </ol>
+</section>
+
+<section class="lab" id="comping" aria-labelledby="comp-title">
+  <h2 id="comp-title">Bau dir den perfekten Take</h2>
+  <div class="lab-intro">
+    <p>Niemand singt eine Strophe in einem Rutsch fehlerfrei. Man nimmt sie mehrmals auf und setzt die besten Stücke zusammen. Das heißt <b>Comping</b>.</p>
+    <p>Hier singt das Gebiss dreimal „Süße Zähne singen laut“. Jedes Wort ist in genau einem Take sauber. Such es heraus.</p>
+  </div>
+  <div class="takes" id="takes" role="group" aria-label="Drei Takes mit je vier Stücken"></div>
+  <div class="comp-bar">
+    <button type="button" class="button" id="comp-play" data-sound="comp" data-idle="Comp anhören">Comp anhören</button>
+    <button type="button" class="chip" id="reveal">Auflösen</button>
+    <button type="button" class="chip" id="comp-reset">Neu anfangen</button>
+    <p id="comp-status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="paper" id="handgriffe" aria-labelledby="fixes-title">
+  <h2 id="fixes-title">Sechs Handgriffe vor den Effekten</h2>
+  <p class="section-lead">Hör erst die linke Fassung, dann die rechte. Am besten mit Kopfhörern.</p>
+  <ul class="methods">
+    <li>
+      <h3>Rauschen</h3>
+      <p>Lüfter und Netzbrummen liegen unter der ganzen Aufnahme. Ein Entrauscher lernt sie aus einer Stelle, an der niemand singt.</p>
+      <p class="in-fl"><b>In FL:</b> Edison, Denoise-Werkzeug. Nimm nur so viel, dass die Stimme nicht blechern wird.</p>
+      <div class="compare" role="group" aria-label="Rauschen vergleichen"><button type="button" class="chip" data-sound="noise:before">vorher</button><button type="button" class="chip" data-sound="noise:after">nachher</button></div>
+    </li>
+    <li>
+      <h3>Atmer</h3>
+      <p>Leiser machen, nicht löschen. Ganz ohne Luftholen klingt eine Stimme unheimlich.</p>
+      <p class="in-fl"><b>In FL:</b> mit <kbd>C</kbd> um den Atmer schneiden, dann am Gain-Griff unten am Clip nach unten ziehen.</p>
+      <div class="compare" role="group" aria-label="Atmer vergleichen"><button type="button" class="chip" data-sound="breath:before">vorher</button><button type="button" class="chip" data-sound="breath:after">nachher</button></div>
+    </li>
+    <li>
+      <h3>Schnitte</h3>
+      <p>Schneidest du mitten in den Ton, springt die Welle, und es knackt. Eine kurze Blende verhindert das.</p>
+      <p class="in-fl"><b>In FL:</b> <kbd>Shift</kbd> <kbd>F</kbd> blendet die Griffe ein, dann die Dreiecke an der oberen Kante nach innen ziehen.</p>
+      <div class="compare" role="group" aria-label="Schnitte vergleichen"><button type="button" class="chip" data-sound="cut:before">hart</button><button type="button" class="chip" data-sound="cut:after">mit Blende</button></div>
+    </li>
+    <li>
+      <h3>Timing</h3>
+      <p>Eine Zehntelsekunde zu spät klingt schon müde. Schneide zwischen den Wörtern und schieb das Wort auf den Schlag.</p>
+      <p class="in-fl"><b>In FL:</b> <kbd>C</kbd> zum Schneiden, Snap auf <b>None</b>. Einzelne Silben dehnt Newtime.</p>
+      <div class="compare" role="group" aria-label="Timing vergleichen"><button type="button" class="chip" data-sound="timing:before">zu spät</button><button type="button" class="chip" data-sound="timing:after">im Takt</button></div>
+    </li>
+    <li>
+      <h3>Tonhöhe</h3>
+      <p>Langsam korrigiert bleibt die Stimme lebendig. Ganz schnell korrigiert springt sie von Ton zu Ton, das ist der bekannte Autotune-Klang.</p>
+      <p class="in-fl"><b>In FL:</b> Pitcher als erster Effekt, Tonart einstellen, <b>Correction Speed</b> nach Geschmack.</p>
+      <div class="compare" role="group" aria-label="Tonhöhe vergleichen"><button type="button" class="chip" data-sound="pitch:before">schief</button><button type="button" class="chip" data-sound="pitch:after">sanft</button><button type="button" class="chip" data-sound="pitch:hard">hart</button></div>
+    </li>
+    <li>
+      <h3>Doubles</h3>
+      <p>Dieselbe Zeile noch zweimal gesungen, leiser und nach außen gelegt. Das macht den Refrain breit.</p>
+      <p class="in-fl"><b>In FL:</b> wirklich neu aufnehmen. Eine Kopie desselben Clips wird nur lauter, nicht breiter.</p>
+      <div class="compare" role="group" aria-label="Doubles vergleichen"><button type="button" class="chip" data-sound="double:before">einzeln</button><button type="button" class="chip" data-sound="double:after">gedoppelt</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="lab" id="kette" aria-labelledby="chain-title">
+  <h2 id="chain-title">Dreh selbst an der Kette</h2>
+  <div class="lab-intro">
+    <p>Dieselben sechs Effekte wie in der Waschanlage, jetzt mit allen Reglern. Schalte sie einzeln aus und wieder ein, dann merkst du, was dir fehlt.</p>
+    <p>Du kannst auch deine eigene Aufnahme laden. Sie bleibt in diesem Browserfenster und wird nirgendwohin geschickt.</p>
+  </div>
+  <div class="lab-bar">
+    <button type="button" class="button" data-sound="lab" data-idle="Abspielen">Abspielen</button>
+    <label class="check"><input type="checkbox" id="chain-on" checked> Kette an</label>
+    <div class="choices" id="chain-presets" role="group" aria-label="Voreinstellung"></div>
+  </div>
+  <ol class="rack" id="rack"></ol>
+  <p id="balance"></p>
+  <div class="lab-foot">
+    <label class="slider"><span>Beat dazu</span><input type="range" id="beat-level" min="0" max="100" value="60"></label>
+    <div class="own-file">
+      <label class="button file-button"><input type="file" id="file" accept="audio/*">Eigene Aufnahme laden</label>
+      <button type="button" class="text-button" id="file-clear" hidden>Zurück zum Beispiel</button>
+      <span id="file-name" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Anleitung für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Rauschen entfernen</h3>
+      <ul>
+        <li>Die Aufnahme in <b>Edison</b> öffnen und eine Stelle markieren, an der nur Rauschen zu hören ist.</li>
+        <li>Das Werkzeug <b>Clean up (Denoise / Declip / Declick)</b> öffnen und daraus das <b>Noise profile</b> gewinnen.</li>
+        <li><b>Output noise only</b> spielt nur, was wegfällt. Hörst du darin die Stimme, ist es zu viel.</li>
+        <li data-only="macOS">Mit <b>Amount</b> und <b>Smoothing</b> nachregeln.</li>
+        <li data-only="Windows">Mit <b>Amount</b> und <b>Threshold</b> nachregeln.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Takes zusammensetzen</h3>
+      <ul>
+        <li>Alle Takes liegen untereinander in der Playlist. Mit <kbd>C</kbd> an denselben Stellen schneiden, am besten in den Pausen.</li>
+        <li>Mit <kbd>T</kbd> stummschalten, was nicht gebraucht wird. Nichts löschen, vielleicht willst du später tauschen.</li>
+        <li>An jedem Schnitt eine kurze Blende ziehen.</li>
+        <li>Zum Zusammenfügen die Stücke auswählen und <kbd data-windows="Strg">Cmd</kbd> <kbd data-windows="Alt">Option</kbd> <kbd>C</kbd> drücken. Die Originale bleiben stumm liegen.</li>
+        <li>Der neue Clip enthält auch die Effekte der Mixerspur und läuft auf den Master. Also vor den Effekten zusammenfügen und den Clip danach wieder auf die Gesangsspur legen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Töne gerade rücken</h3>
+      <ul>
+        <li><b>Pitcher</b> arbeitet live. Setz ihn an die erste Stelle der Mixerspur, wähl <b>Key</b> und <b>Scale</b>.</li>
+        <li><b>Correction Speed:</b> langsam klingt natürlich, schnell künstlich.</li>
+        <li><b>NewTone</b> zeigt jeden gesungenen Ton als Block zum Verschieben. Es gehört zur Signature Edition.</li>
+        <li>Beide brauchen eine einzelne Stimme ohne Hall.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Hochpass und EQ</h3>
+      <ul>
+        <li>In <b>Fruity Parametric EQ 2</b> beim ersten Band den Typ <b>High pass</b> wählen. Nach oben schieben, bis die Stimme dünn wird, dann ein Stück zurück.</li>
+        <li>Ein mittleres Band bei 200 bis 400 Hz um ein paar dB senken, wenn es dumpf klingt.</li>
+        <li>Mit dem letzten Band als <b>High shelf</b> Luft dazugeben.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>De-Esser</h3>
+      <ul>
+        <li><b>Maximus</b> laden und das Preset <b>De-esser Split Band</b> wählen.</li>
+        <li>Dort arbeitet nur das Band <b>MID</b>. Stell seine untere Grenze dorthin, wo das S anfängt, oft um 5 kHz.</li>
+        <li>Greift es zu wenig, <b>PRE</b> anheben und <b>POST</b> um denselben Wert senken.</li>
+        <li>Lispelt die Stimme, war es zu viel.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Kompressor</h3>
+      <ul>
+        <li><b>Fruity Limiter</b> laden, Reiter <b>COMP</b>.</li>
+        <li><b>RATIO</b> auf 3 bis 4, dann <b>THRESH</b> senken, bis laute Wörter um 3 bis 6 dB leiser werden.</li>
+        <li>Mit <b>GAIN</b> wieder so laut machen wie vorher und erst dann vergleichen.</li>
+        <li>Soll nur der Kompressor arbeiten, im Reiter LIMIT <b>CEIL</b> ganz auf und <b>ATT</b> auf 0.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Hall und Delay als Send</h3>
+      <ul>
+        <li>Eine freie Mixerspur „Hall“ nennen und <b>Fruity Reeverb 2</b> laden: <b>DRY</b> auf 0 %, <b>WET</b> auf 100 %.</li>
+        <li>Die Gesangsspur auswählen und unten an der Hallspur auf den <b>Send-Schalter</b> klicken. Er wird zum Regler für die Hallmenge.</li>
+        <li>Für das Delay eine zweite Spur mit <b>Fruity Delay 3</b>, ebenfalls ohne trockenes Signal. <b>Tempo Sync</b> einschalten und als Zeit eine Viertel wählen.</li>
+        <li>Im Reeverb 2 schneiden <b>L.CUT</b> und <b>H.CUT</b> Bässe und Höhen ab. <b>DELAY</b> hält den Hall kurz zurück, so bleibt das Wort verständlich.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Dir fehlt ein Plugin?</h3>
+      <ul>
+        <li>EQ, Limiter, Reeverb 2 und Delay 3 sind in jeder Edition enthalten.</li>
+        <li>Audio-Clips in der Playlist, Edison, Newtime, Pitcher und Maximus gibt es ab Producer, NewTone ab Signature.</li>
+        <li>Ohne Maximus: S-Laute mit <kbd>C</kbd> herausschneiden und am Gain-Griff leiser machen. Das dauert, klingt aber sehr sauber.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Wo in der Stimme was liegt</caption>
+    <tbody>
+      <tr><td>unter 80 bis 120 Hz</td><td>Brummen und Tritte. Weg damit.</td></tr>
+      <tr><td>200 bis 400 Hz</td><td>Wärme, zu viel davon ist Mulm.</td></tr>
+      <tr><td>800 Hz bis 1,5 kHz</td><td>Klingt schnell nach Nase oder Telefon.</td></tr>
+      <tr><td>3 bis 5 kHz</td><td>Verständlichkeit. Hier setzt sich die Stimme gegen den Beat durch.</td></tr>
+      <tr><td>5 bis 9 kHz</td><td>S und T. Arbeit für den De-Esser.</td></tr>
+      <tr><td>ab 10 kHz</td><td>Luft und Glanz.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt deine Stimme</h2>
+  <p class="section-lead">Nimm die Aufnahme aus <a href="../Aufnahme/index.html">Station 9</a> und geh sie der Reihe nach durch. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Pausen anhören</b> Allein und laut. Rauscht oder brummt es, mit Edison säubern.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Comp bauen</b> Aus mindestens drei Takes, jeder Schnitt mit Blende.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Atmer senken</b> Leiser, aber noch da.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Timing prüfen</b> Mit Metronom hören und verschieben, was stolpert.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Tonhöhe korrigieren</b> Nur so viel, wie der Song braucht.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Leise mitlaufen lassen</b> Den ganzen Song sehr leise hören. Jedes Wort bleibt verständlich.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Klang vergleichen</b> Effekte aus und an, gleich laut. Mit Effekten muss es besser sein, nicht nur anders.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Hall einpegeln</b> Aufdrehen, bis du ihn hörst, dann ein Stück zurück.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 10 ist geschafft. Die Vocal Chops gehören jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm">Handbuch: Audio Clips</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: The Playlist</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard &amp; Mouse Shortcuts</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/editortool_clean.htm">Handbuch: Noise Removal Tool</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm">Handbuch: NewTime</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm">Handbuch: NewTone</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm">Handbuch: Pitcher</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm">Handbuch: Fruity Parametric EQ 2</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Maximus_Tutorials.htm">Handbuch: Maximus Tutorials</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm">Handbuch: Fruity Limiter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm">Handbuch: Mixer Explained</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm">Handbuch: Fruity Reeverb 2</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm">Handbuch: Fruity Delay 3</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_editions.htm">Handbuch: FL Studio Editions Compared</a></li>
+    </ul>
+    <p>Frequenzbereiche, 3 bis 6 dB Kompression und alle Voreinstellungen sind Faustregeln, keine Handbuch-Werte. Die Effekte dieser Seite sind im Browser nachgebaut und klingen nicht genau wie die Plugins von FL Studio. Stimme und Fehler sind berechnet und etwas übertrieben.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/flat-dentures.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/backing.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/audio-file.js"></script>
+<script src="../shared/scripts/waveform.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/takes.js"></script>
+<script src="scripts/vocal-chain.js"></script>
+<script src="scripts/presets.js"></script>
+<script src="scripts/wash-steps.js"></script>
+<script src="scripts/wash-cycle.js"></script>
+<script src="scripts/wash-parts.js"></script>
+<script src="scripts/washing-line.js"></script>
+<script src="scripts/flat-line.js"></script>
+<script src="scripts/comping.js"></script>
+<script src="scripts/treatments.js"></script>
+<script src="scripts/chain-lab.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

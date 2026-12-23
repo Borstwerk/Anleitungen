@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrangement in FL Studio</title>
+<meta name="description" content="Aus einem Loop einen Song bauen: Songformen als Achterbahn hören und umbauen, sieben Übergänge vergleichen, fünf Schritte aus der Loop-Falle und die Umsetzung in der Playlist von FL Studio.">
+<meta name="theme-color" content="#ee6a34">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 7 von 15</p>
+    <h1>Arrange&shy;<span>ment</span></h1>
+    <p class="lead">Ein Song ist eine Achterbahn. Jeder Turm ist ein Abschnitt, jede Schicht eine Spur. Je mehr spielt, desto höher liegt das Gleis.</p>
+    <p class="lead">Du hörst dabei immer denselben Loop aus vier Takten. Spannend macht ihn nur die Strecke.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="hero-chart" id="hero-chart"></div>
+  </div>
+
+  <div class="controls">
+    <div class="choices form-choice" role="group" aria-label="Songform wählen"></div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="transport">
+        <button type="button" class="button play">Abspielen</button>
+        <button type="button" class="text-button rewind" hidden>Von vorn</button>
+        <label class="slider"><span>Tempo</span><input type="range" data-tempo><output></output></label>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Schild anklicken wählt einen Abschnitt, die sechs Tasten schalten seine Spuren. Ziehen dreht das Gerät.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="form" aria-labelledby="form-title">
+  <h2 id="form-title">Ohne Tal kein Berg</h2>
+  <p class="section-lead">Die meisten Pop- und Clubsongs bestehen aus Blöcken von 8 Takten, oft verdoppelt auf 16. Nach so einem Block erwartet das Ohr eine Veränderung. Ein Refrain wirkt groß, weil davor etwas gefehlt hat. Deshalb ist Weglassen dein wichtigstes Werkzeug.</p>
+  <div class="forms">
+    <figure>
+      <div data-picture="pop"></div>
+      <figcaption><h3>Pop erzählt</h3><p>Strophe und Refrain wechseln sich ab, der Pre-Chorus baut die Spannung dazwischen auf. Die Bridge bringt kurz vor Schluss etwas Neues, damit der letzte Refrain noch einmal wirkt. Im Hip-Hop heißt der Refrain Hook und ist oft nur 8 Takte lang.</p></figcaption>
+    </figure>
+    <figure>
+      <div data-picture="edm"></div>
+      <figcaption><h3>EDM steigert und lässt fallen</h3><p>Der Break nimmt die Drums heraus, der Build-up zieht die Spannung hoch, der Drop löst sie. Intro und Outro sind lang und schlicht, damit DJs zwei Tracks ineinander mischen können.</p></figcaption>
+    </figure>
+  </div>
+  <p class="section-lead">Wie lang? Streaming-Songs liegen oft bei zweieinhalb bis dreieinhalb Minuten, Clubtracks eher darüber. Das sind Gewohnheiten, keine Regeln.</p>
+</section>
+
+<section class="lab" id="labor" aria-labelledby="lab-title">
+  <h2 id="lab-title">Bau deine Strecke</h2>
+  <div class="lab-intro">
+    <p>Das Raster ist deine Playlist: Zeilen sind Spuren, Spalten sind Abschnitte. Schalte Felder an und aus und sieh zu, was mit der Kurve passiert. Das geht auch, während der Song läuft.</p>
+    <p>Die Vorschau spielt von jedem Abschnitt nur zwei Takte. So hörst du die ganze Form in rund einer Minute oder weniger.</p>
+  </div>
+  <div class="lab-bar">
+    <button type="button" class="button play">Abspielen</button>
+    <button type="button" class="text-button rewind" hidden>Von vorn</button>
+    <div class="switch" role="radiogroup" aria-label="Wie viel abspielen">
+      <label><input type="radio" name="mode" value="preview"><span>Vorschau</span></label>
+      <label><input type="radio" name="mode" value="full"><span>Ganzer Song</span></label>
+    </div>
+    <div class="form-choice" role="group" aria-label="Songform ins Labor laden"></div>
+  </div>
+  <div class="board-scroll" tabindex="0" role="region" aria-label="Arrangement, waagerecht scrollbar"><div class="board" id="board"></div></div>
+  <div class="lab-bar board-foot">
+    <p id="song-length"></p>
+    <label class="slider"><span>Tempo</span><input type="range" data-tempo><output></output></label>
+  </div>
+
+  <div class="section-editor">
+    <div>
+      <h3 id="section-title"></h3>
+      <p id="section-about"></p>
+      <div class="editor-row">
+        <label class="field">Länge <select id="section-bars"></select></label>
+        <button type="button" class="chip" data-action="duplicate">Verdoppeln</button>
+        <button type="button" class="chip" data-action="earlier">Nach vorn</button>
+        <button type="button" class="chip" data-action="later">Nach hinten</button>
+        <button type="button" class="chip" data-action="remove">Löschen</button>
+      </div>
+      <div class="editor-row">
+        <label class="field">Neuer Abschnitt <select id="new-section"></select></label>
+        <button type="button" class="chip" data-action="insert">Dahinter einfügen</button>
+      </div>
+    </div>
+    <div>
+      <h3 id="exit-title"></h3>
+      <p id="exit-hint"></p>
+      <div class="editor-row" id="exits" role="group" aria-labelledby="exit-title"></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="uebergaenge" aria-labelledby="listen-title">
+  <h2 id="listen-title">Sieben Übergänge zum Hinhören</h2>
+  <p class="section-lead">Ein Übergang sagt dem Ohr: Gleich passiert etwas. Beide Knöpfe spielen dieselben vier Takte, nach dem zweiten beginnt der neue Abschnitt.</p>
+  <ul class="methods">
+    <li>
+      <h3>Riser</h3>
+      <p>Rauschen steigt an und wird lauter. In den letzten 4 bis 8 Takten vor Refrain oder Drop.</p>
+      <p class="in-fl">3x Osc auf Rauschen stellen, Filter dazu und den Cutoff mit einem Automation-Clip nach oben ziehen.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Riser vergleichen"><button type="button" class="chip" data-part="riser-a">ohne</button><button type="button" class="chip" data-part="riser-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Snare-Roll</h3>
+      <p>Die Schläge werden dichter und lauter. Der Klassiker im Build-up.</p>
+      <p class="in-fl">Erst Viertel, dann Achtel, dann Sechzehntel setzen, die Velocity ansteigen lassen.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Snare-Roll vergleichen"><button type="button" class="chip" data-part="roll-a">ohne</button><button type="button" class="chip" data-part="roll-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Drum-Fill</h3>
+      <p>Der Beat stolpert kurz, bevor es weitergeht. Im letzten Takt eines 8er-Blocks.</p>
+      <p class="in-fl">Pattern klonen und in der Kopie den letzten Takt ändern.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Drum-Fill vergleichen"><button type="button" class="chip" data-part="fill-a">ohne</button><button type="button" class="chip" data-part="fill-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Crash</h3>
+      <p>Ein Becken markiert die Eins. Auch ohne weitere Änderung klingt es nach einem neuen Abschnitt.</p>
+      <p class="in-fl">Becken-Sample als eigenen Clip auf die erste Zählzeit legen.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Crash vergleichen"><button type="button" class="chip" data-part="crash-a">ohne</button><button type="button" class="chip" data-part="crash-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Stille</h3>
+      <p>Für zwei Schläge bleibt nur der Hall stehen. Was danach kommt, wirkt größer. Auf der Bahn springt der Zug über eine Lücke.</p>
+      <p class="in-fl">Alle Clips kurz vor der Grenze mit dem Slice-Werkzeug schneiden und das Stück löschen.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Stille vergleichen"><button type="button" class="chip" data-part="silence-a">ohne</button><button type="button" class="chip" data-part="silence-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Filter-Sweep</h3>
+      <p>Alles wird dumpf, als ginge eine Tür zu. Auf der Eins ist sie wieder offen.</p>
+      <p class="in-fl">Fruity Filter auf den Master oder eine Gruppe legen, Cutoff automatisieren.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Filter-Sweep vergleichen"><button type="button" class="chip" data-part="sweep-a">ohne</button><button type="button" class="chip" data-part="sweep-b">mit</button></div>
+    </li>
+    <li>
+      <h3>Downlifter</h3>
+      <p>Der Riser rückwärts: Rauschen fällt ab und bremst in den ruhigen Teil hinein.</p>
+      <p class="in-fl">Wie der Riser, nur mit umgekehrter Kurve, am Anfang von Break oder Strophe.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Downlifter vergleichen"><button type="button" class="chip" data-part="downlifter-a">ohne</button><button type="button" class="chip" data-part="downlifter-b">mit</button></div>
+    </li>
+  </ul>
+  <p class="after-list">Wie Automation-Clips funktionieren, steht ausführlich in <a href="../Mashup/index.html#automation">Station 15</a>.</p>
+</section>
+
+<section class="crate" id="loop-falle" aria-labelledby="steps-title">
+  <h2 id="steps-title">In fünf Schritten aus der Loop-Falle</h2>
+  <p class="section-lead">Acht Takte klingen gut, aber es wird kein Song daraus? So kommst du heraus. Jeder Schritt ändert nur eine Sache, die Zeichnung zeigt das Ergebnis.</p>
+  <ol class="records steps" id="steps"></ol>
+  <template id="step-template">
+    <li>
+      <div class="record-title"><h3></h3><p></p></div>
+      <div><div class="step-chart"></div><div class="step-buttons"></div></div>
+    </li>
+  </template>
+</section>
+
+<section class="paper" id="fl" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">In der Playlist bauen</h2>
+      <p class="section-lead">Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tastenkürzel für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Patterns vorbereiten</h3>
+      <ul>
+        <li>Mit <kbd>F5</kbd> öffnest du die Playlist<span data-only="macOS">, auf dem MacBook meist mit <kbd>Fn</kbd> <kbd>F5</kbd></span>. <kbd>L</kbd> wechselt zwischen Pattern und Song.</li>
+        <li>Steckt alles in einem Pattern? Im Pattern-Menü gibt <b>Split by channel</b> jedem Kanal sein eigenes.</li>
+        <li><kbd>F2</kbd> öffnet <b>Rename and color</b>. Mit Namen und Farben findest du dich später zurecht.</li>
+        <li>Für einen Fill das Pattern mit <kbd>Shift</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>C</kbd> klonen und die Kopie ändern.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Abschnitte markieren</h3>
+      <ul>
+        <li><kbd data-windows="Alt">Option</kbd> <kbd>T</kbd> setzt einen Marker, im Playlist-Menü heißt das <b>Time markers › Add marker…</b> Gib einen Namen ein und zieh ihn an die richtige Stelle.</li>
+        <li>Weitere Marker: Rechtsklick auf einen vorhandenen, <b>Add new marker</b>.</li>
+        <li>Doppelklick auf einen Marker wählt den Bereich bis zum nächsten aus.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Clips verteilen</h3>
+      <ul>
+        <li>Mit <kbd>B</kbd> malst du einen Clip über viele Takte.</li>
+        <li><kbd data-windows="Strg">Cmd</kbd> <kbd>B</kbd> verdoppelt die Auswahl nach rechts.</li>
+        <li>Alle Kopien eines Clips hängen zusammen. Soll nur eine anders werden, wähl sie aus und mach sie mit <kbd>Shift</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>V</kbd> eigenständig (<b>Make unique</b>).</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Takte einfügen oder entfernen</h3>
+      <ul>
+        <li>Bei gedrückter <kbd data-windows="Strg">Cmd</kbd>-Taste über das Taktlineal ziehen, das wählt einen Zeitbereich.</li>
+        <li><b>Insert space</b> schiebt alles dahinter nach rechts: <span data-only="Windows"><kbd>Strg</kbd> <kbd>Einfg</kbd></span><span data-only="macOS"><kbd>Cmd</kbd> <kbd>Fn</kbd> <kbd>Return</kbd>, weil die Mac-Tastatur keine Einfg-Taste hat</span>.</li>
+        <li><b>Delete space</b> entfernt den Bereich und schließt die Lücke: <span data-only="Windows"><kbd>Strg</kbd> <kbd>Entf</kbd></span><span data-only="macOS"><kbd>Cmd</kbd> <kbd>Fn</kbd> <kbd>Delete</kbd></span>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Fassungen ausprobieren</h3>
+      <ul>
+        <li>In der Titelleiste der Playlist sitzt das Menü <b>Arrangements</b>. <b>Clone</b> kopiert dein Arrangement, etwa für eine kurze und eine lange Fassung.</li>
+        <li>Alle Fassungen teilen sich Channel Rack und Mixer. Wer dort etwas löscht oder leiser macht, ändert alle.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Ordnung halten</h3>
+      <ul>
+        <li>Spuren gruppieren: Rechtsklick auf den Spurkopf, <b>Group with above track</b>.</li>
+        <li>Klick auf das Mute-Symbol schaltet eine Spur stumm, Rechtsklick lässt nur sie spielen.</li>
+        <li>Fertige Teile zu Audio machen: im Playlist-Menü <b>Tools › Consolidate playlist selection</b>. Die Original-Clips bleiben stumm liegen.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Werkzeuge der Playlist</caption>
+    <thead><tr><th scope="col">Taste</th><th scope="col">Wofür beim Arrangieren</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>P</kbd> Draw</td><td>Einen Clip setzen und gleich zurechtrücken</td></tr>
+      <tr><td><kbd>B</kbd> Paint</td><td>Den Loop über die ganze Länge malen, der Anfang jeder Rettung</td></tr>
+      <tr><td><kbd>D</kbd> Delete</td><td>Über Clips ziehen und wegnehmen, was der Abschnitt nicht braucht</td></tr>
+      <tr><td><kbd>T</kbd> Mute</td><td>Dasselbe zum Ausprobieren: Der Clip bleibt liegen, spielt aber nicht</td></tr>
+      <tr><td><kbd>C</kbd> Slice</td><td>Clips durchschneiden, etwa für die Stille vor dem Drop</td></tr>
+      <tr><td><kbd>E</kbd> Select</td><td>Mehrere Clips auswählen, verschieben und verdoppeln</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Checkliste für deinen Song</h2>
+  <p class="section-lead">Geh sie durch, wenn dein Loop fertig ist. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Loop steht</b> Acht Takte mit Drums, Bass, Akkorden und Melodie, jede Spur als eigenes Pattern.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Form gewählt</b> Pop, EDM oder Hip-Hop als Vorlage, oder ein Referenzsong.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Marker gesetzt</b> Jeder Abschnitt hat einen Marker mit Namen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Kontrast</b> Von Abschnitt zu Abschnitt kommt oder geht mindestens eine Spur.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Übergänge</b> Vor jedem Refrain oder Drop ein Signal: Riser, Roll, Fill oder Stille.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Steigerung</b> Der letzte Refrain oder Drop ist der größte.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Variation</b> Alle 8 Takte eine kleine Änderung, etwa ein Fill oder neue Hi-Hats.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Anfang und Ende</b> Das Intro führt hinein, das Outro hinaus. Ein hartes Ende nur mit Absicht.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 7 ist geschafft. Becken und Fill gehören jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: Playlist</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm">Handbuch: Patterns Menu</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard and Mouse Shortcuts</a></li>
+    </ul>
+    <p>Songformen, Längen und Übergänge sind gängige Praxis, keine Handbuch-Werte. Die Höhe der Türme ist eine Faustregel: Drums und Bass zählen doppelt, Hi-Hats und Akkorde einfach, Melodie und Extras anderthalbfach. Die Lücke für die Stille ist breiter gezeichnet, als sie dauert.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/song.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/song-form.js"></script>
+<script src="scripts/energy-curve.js"></script>
+<script src="scripts/song-player.js"></script>
+<script src="scripts/demos.js"></script>
+<script src="scripts/rescue-steps.js"></script>
+<script src="scripts/song-chart.js"></script>
+<script src="scripts/song-board.js"></script>
+<script src="scripts/coaster-parts.js"></script>
+<script src="scripts/coaster.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

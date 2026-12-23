@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beats und Drums in FL Studio</title>
+<meta name="description" content="Ein Takt ist ein Kreis: Beats in sieben Genres auf einer drehbaren Rhythmus-Platte bauen, Swing sehen und hören und alles in FL Studio umsetzen.">
+<meta name="theme-color" content="#ee6a34">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 4 von 15</p>
+    <h1>Beats <span>und Drums</span></h1>
+    <p class="lead">Ein Takt ist ein Kreis. Nach 16 Schritten geht es von vorn los. Jeder Stift auf der Platte ist ein Schlag, und je höher er steht, desto lauter klingt er.</p>
+    <p class="lead">Steht ein Stift neben der Linie, kommt der Schlag zu spät. Genau das macht aus einem Raster einen Groove.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <svg id="dial" class="dial" role="img" aria-label="Der aktuelle Takt als Kreis"></svg>
+  </div>
+
+  <div class="controls">
+    <div class="choices" id="genre-buttons" role="group" aria-label="Genre wählen"></div>
+    <div class="transport">
+      <button type="button" class="button play">Abspielen</button>
+      <label class="slider">Tempo <input type="range" id="tempo" min="60" max="180" step="1"> <output id="tempo-value" for="tempo"></output></label>
+    </div>
+    <p class="hint"><span class="only-3d">Auf ein Feld der Platte klicken setzt einen Schlag. Ziehen dreht das Gerät.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="labor" aria-labelledby="labor-title">
+  <h2 id="labor-title">Drum-Labor</h2>
+  <div class="lab-intro">
+    <p>Derselbe Takt, aufgeklappt wie im Channel Rack von FL Studio: sechs Spuren, 16 Schritte. Platte und Raster zeigen immer denselben Beat.</p>
+    <div aria-live="polite"><h3 id="beat-title"></h3><p id="beat-about"></p></div>
+  </div>
+
+  <div class="lab-bar">
+    <button type="button" class="button play">Abspielen</button>
+    <fieldset class="switch">
+      <legend class="visually-hidden">Was macht ein Klick auf einen Schritt?</legend>
+      <label><input type="radio" name="mode" value="set" checked><span>Setzen</span></label>
+      <label><input type="radio" name="mode" value="level"><span>Lautstärke</span></label>
+      <label><input type="radio" name="mode" value="roll"><span>Rolls</span></label>
+    </fieldset>
+    <button type="button" class="text-button" id="clear">Leeren</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="lab-controls">
+    <div>
+      <label class="slider">Swing <input type="range" id="swing" min="0" max="100"> <output id="swing-value" for="swing"></output></label>
+      <p>Schiebt jede zweite Sechzehntel nach hinten.</p>
+    </div>
+    <div>
+      <label class="slider">Snare später <input type="range" id="snareDelay" min="0" max="40"> <output id="snareDelay-value" for="snareDelay"></output></label>
+      <p>Snare und Clap kommen etwas hinter dem Raster.</p>
+    </div>
+    <div>
+      <label class="check"><input type="checkbox" id="isHumanized"> Humanize</label>
+      <p>Winzige Zufallsabweichungen, wie bei einem Menschen am Schlagzeug.</p>
+    </div>
+    <div>
+      <label class="check"><input type="checkbox" id="isCut"> Cut-Gruppe</label>
+      <p>Die geschlossene Hi-Hat schneidet die offene ab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="geruest" aria-labelledby="geruest-title">
+  <h2 id="geruest-title">Drei Formen tragen fast alles</h2>
+  <p class="section-lead">Ein Takt hat vier Schläge, jeder Schlag vier Schritte. Die Schläge liegen auf Schritt 1, 5, 9 und 13, im Kreis also oben, rechts, unten und links. Wo Kick und Snare sitzen, ergibt eine Form.</p>
+  <div class="shapes">
+    <article>
+      <svg class="dial" data-shape="techno" data-outline="kick" role="img" aria-label="Kick auf allen vier Schlägen, verbunden zu einem Quadrat"></svg>
+      <h3>Four on the floor</h3>
+      <p>Kick auf jedem Schlag, Clap auf 2 und 4. Ein Quadrat: gleichmäßig und tanzbar. Die Basis von House, Techno und viel Pop.</p>
+      <button type="button" class="button" data-demo="genre-techno">Anhören</button>
+    </article>
+    <article>
+      <svg class="dial" data-shape="drumAndBass" data-outline="snare" role="img" aria-label="Snare auf Schlag 2 und 4, gegenüberliegend"></svg>
+      <h3>Backbeat</h3>
+      <p>Die Snare liegt fest auf 2 und 4, genau gegenüber. Die Kick darf wandern. So funktionieren Hip-Hop, Rock, R&amp;B und Drum &amp; Bass.</p>
+      <button type="button" class="button" data-demo="genre-drumAndBass">Anhören</button>
+    </article>
+    <article>
+      <svg class="dial" data-shape="trap" data-outline="kick" role="img" aria-label="Drei Kicks als Dreieck, Snare nur auf Schlag 3"></svg>
+      <h3>Halftime</h3>
+      <p>Die Kick zeichnet ein Dreieck, die Snare kommt nur einmal, auf der 3. Gleiches Tempo, gefühlt halb so schnell. Trap bei 140 BPM wirkt wie 70, die schnellen Hi-Hats halten den Druck.</p>
+      <button type="button" class="button" data-demo="genre-trap">Anhören</button>
+    </article>
+  </div>
+  <p class="aside">Hi-Hats bestimmen, wie schnell sich ein Beat anfühlt. Achtel wirken entspannt, Sechzehntel treiben, Rolls klingen nervös. Offene Hi-Hats zwischen den Schlägen heben einen Beat nach vorn, typisch für House.</p>
+</section>
+
+<section class="paper" id="groove" aria-labelledby="groove-title">
+  <h2 id="groove-title">Fünf Mittel gegen den Roboter-Beat</h2>
+  <p class="section-lead">Hör dir jeden Beat einmal ohne und einmal mit an. Der Unterschied ist klein, und genau darum geht es.</p>
+  <ul class="methods">
+    <li>
+      <h3>Swing</h3>
+      <p>Jede zweite Sechzehntel kommt später. Aus gerade wird hüpfend. Bei reinen Achteln hörst du deshalb nichts.</p>
+      <p class="in-fl">Regler <b>Swing</b> oben im Channel Rack, 0 bis 100 %. Pro Kanal abschwächen: Kanal-Einstellungen › Misc › Time › <b>Swing</b>.</p>
+      <div class="compare" role="group" aria-label="Swing vergleichen"><button type="button" class="chip" data-demo="swing-without">ohne</button><button type="button" class="chip" data-demo="swing-with">mit</button></div>
+    </li>
+    <li>
+      <h3>Lautstärke</h3>
+      <p>Betonte Schläge laut, Zwischenschläge leiser. In FL heißt das Velocity.</p>
+      <p class="in-fl">Graph Editor mit <kbd data-windows="Strg">Cmd</kbd>+<kbd>K</kbd> öffnen, Reiter <b>Velocity</b>, Balken pro Schritt ziehen.</p>
+      <div class="compare" role="group" aria-label="Lautstärke vergleichen"><button type="button" class="chip" data-demo="level-without">ohne</button><button type="button" class="chip" data-demo="level-with">mit</button></div>
+    </li>
+    <li>
+      <h3>Ghost Notes</h3>
+      <p>Sehr leise Snare-Schläge zwischen den Hauptschlägen. Man hört sie kaum, spürt sie aber.</p>
+      <p class="in-fl">Zusätzliche Snare-Schritte setzen und im Graph Editor ganz leise ziehen.</p>
+      <div class="compare" role="group" aria-label="Ghost Notes vergleichen"><button type="button" class="chip" data-demo="ghosts-without">ohne</button><button type="button" class="chip" data-demo="ghosts-with">mit</button></div>
+    </li>
+    <li>
+      <h3>Shift</h3>
+      <p>Ein ganzer Kanal spielt etwas später. Eine späte Snare wirkt entspannt, „laid back“.</p>
+      <p class="in-fl">Kanal-Einstellungen › Misc › Time › <b>Shift</b>. Pro Schritt: Graph Editor, Reiter <b>Shift</b>.</p>
+      <div class="compare" role="group" aria-label="Shift vergleichen"><button type="button" class="chip" data-demo="shift-without">ohne</button><button type="button" class="chip" data-demo="shift-with">mit</button></div>
+    </li>
+    <li>
+      <h3>Cut-Gruppe</h3>
+      <p>Ein Klang bricht einen anderen ab. Die offene Hi-Hat klingt nicht in die geschlossene hinein.</p>
+      <p class="in-fl">Kanal-Einstellungen › Misc › <b>Cut Groups</b>: geschlossene Hat <b>Cut</b> 1, offene Hat <b>Cut by</b> 1.</p>
+      <div class="compare" role="group" aria-label="Cut-Gruppe vergleichen"><button type="button" class="chip" data-demo="cut-without">ohne</button><button type="button" class="chip" data-demo="cut-with">mit</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="crate" id="genres" aria-labelledby="genres-title">
+  <h2 id="genres-title">Sieben Genres, sieben Muster</h2>
+  <p class="section-lead">Startpunkte, keine Regeln. Die Tempi sind typische Bereiche in BPM.</p>
+  <ul class="records" id="genre-list"></ul>
+  <template id="genre-row">
+    <li>
+      <svg class="dial" aria-hidden="true"></svg>
+      <div class="record-title"><h3></h3><p data-fact="tempo"></p><button type="button" class="chip" data-demo="">Anhören</button></div>
+      <dl>
+        <div><dt>Kick</dt><dd data-fact="kick"></dd></div>
+        <div><dt>Snare und Clap</dt><dd data-fact="snare"></dd></div>
+        <div><dt>Hi-Hats</dt><dd data-fact="hats"></dd></div>
+        <div><dt>Typisch</dt><dd data-fact="typical"></dd></div>
+      </dl>
+    </li>
+  </template>
+</section>
+
+<section class="paper" id="fl" aria-labelledby="fl-title">
+  <h2 id="fl-title">In FL Studio bauen</h2>
+  <div class="fl-intro">
+    <p class="section-lead">Das Channel Rack öffnest du mit <kbd>F6</kbd><span data-only="macOS">, auf dem MacBook meist mit <kbd>Fn</kbd>+<kbd>F6</kbd></span>. Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne Menüs anders heißen.</p>
+    <fieldset class="switch">
+      <legend class="visually-hidden">Für welches System sollen die Tasten stehen?</legend>
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </fieldset>
+  </div>
+  <div class="tasks">
+    <article>
+      <h3>Schritte setzen</h3>
+      <ul>
+        <li>Linksklick setzt einen Schritt, Rechtsklick löscht ihn.</li>
+        <li>Mehr als 16 Schritte: Regler <b>Pattern Length</b>, 1 bis 512.</li>
+        <li>Schnell füllen: Rechtsklick auf den Kanal-Knopf › <b>Fill each 2 / 4 / 8 steps</b>. „Each 4“ ist die Kick von House.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Lautstärke pro Schritt</h3>
+      <ul>
+        <li>Graph Editor öffnen: <kbd data-windows="Strg">Cmd</kbd>+<kbd>K</kbd> oder Rechtsklick auf den Kanal-Knopf › <b>Graph editor</b>.</li>
+        <li>Reiter <b>Velocity</b>: Balken hoch oder runter ziehen.</li>
+        <li>Weitere Reiter: <b>Pan</b>, <b>Fine Pitch</b>, <b>Shift</b> und mehr.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Swing und Shift</h3>
+      <ul>
+        <li>Der Regler <b>Swing</b> im Channel Rack gilt für alle Kanäle.</li>
+        <li>Kick soll gerade bleiben? Kanal-Einstellungen › Misc › Time › <b>Swing</b> auf 0 %.</li>
+        <li>Späte Snare: im selben Bereich <b>Shift</b> leicht aufdrehen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Hi-Hat-Rolls</h3>
+      <ul>
+        <li>Rolls sind feiner als das Raster aus 16 Schritten. Deshalb: Rechtsklick auf den Kanal-Knopf › <b>Piano roll</b>.</li>
+        <li>Raster (Snap) feiner stellen, mit <b>Paint</b> (<kbd>B</kbd>) die schnellen Schläge malen.</li>
+        <li>Im Event Editor unten die Lautstärke ansteigen lassen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Cut-Gruppen</h3>
+      <ul>
+        <li>Geschlossene Hi-Hat: Kanal-Einstellungen › Misc › <b>Cut Groups</b>, links bei <b>Cut</b> eine 1.</li>
+        <li>Offene Hi-Hat: rechts bei <b>Cut by</b> eine 1.</li>
+        <li>Jetzt stoppt jede geschlossene Hat die offene.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>FPC zum Fingertrommeln</h3>
+      <ul>
+        <li><b>FPC</b> ist ein Instrument mit Drum-Pads, ähnlich einer MPC. Es ist in allen Editionen dabei.</li>
+        <li>Zwei Bänke mit je 16 Pads.</li>
+        <li>Auch hier gibt es pro Pad <b>CUT</b> und <b>BY</b> für die Hi-Hats.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Tasten im Channel Rack</caption>
+    <thead><tr><th scope="col">Taste</th><th scope="col">Wofür</th></tr></thead>
+    <tbody>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd>+<kbd>K</kbd></td><td>Graph Editor öffnen</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd data-windows="Strg">Cmd</kbd>+<kbd>←</kbd> oder <kbd>→</kbd></td><td>Schritte nach links oder rechts schieben</td></tr>
+      <tr><td><kbd data-windows="Alt">Option</kbd>+<kbd>C</kbd></td><td>Gewählte Kanäle klonen, etwa für eine zweite Hi-Hat</td></tr>
+      <tr><td><kbd data-windows="Alt">Option</kbd>+<kbd>↑</kbd> oder <kbd>↓</kbd></td><td>Kanal nach oben oder unten verschieben</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd>+<kbd>L</kbd></td><td>Gewählte Kanäle auf freie Mixer-Spuren legen</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd>+<kbd>1</kbd> bis <kbd>0</kbd></td><td>Einen der ersten zehn Kanäle solo schalten</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Acht Übungen</h2>
+  <p class="section-lead">Erst im Labor, dann in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Four on the floor</b> Kick: Rechtsklick auf den Kanal-Knopf › Fill each 4 steps. Clap auf Schritt 5 und 13.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Hi-Hats mit Dynamik</b> Sechzehntel setzen, im Graph Editor jeden zweiten Schritt leiser ziehen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Swing hören</b> Hi-Hats in Sechzehnteln setzen und Swing von 0 auf etwa 50 % drehen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Kick gerade lassen</b> Beim Kick-Kanal Misc › Time › Swing auf 0 %. Die Hats swingen weiter.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Ghost Notes</b> Zwei sehr leise Snare-Schläge zwischen die Hauptschläge setzen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Cut-Gruppe</b> Geschlossene und offene Hi-Hat über Cut und Cut by verbinden.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Trap-Rolls</b> Im Piano Roll der Hi-Hat einen Roll malen, Lautstärke ansteigend.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Drei Genres</b> Derselbe Kick-Klang für House, Hip-Hop und Trap. Nur das Muster ändert sich.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 4 ist geschafft. Die Hi-Hat gehört jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm">Handbuch: Channel Rack</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm">Handbuch: Channel Settings Misc</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm">Handbuch: FPC</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard Shortcuts</a></li>
+    </ul>
+    <p>Muster und Tempi sind typische Beispiele, keine Handbuch-Werte. Wie weit FL Studio bei 100 % Swing verschiebt, ist nicht nachgemessen, das Labor verschiebt um ein Drittel Schritt.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/genres.js"></script>
+<script src="scripts/groove.js"></script>
+<script src="scripts/demos.js"></script>
+<script src="scripts/rhythm-dial.js"></script>
+<script src="scripts/step-grid.js"></script>
+<script src="scripts/turntable-parts.js"></script>
+<script src="scripts/turntable.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

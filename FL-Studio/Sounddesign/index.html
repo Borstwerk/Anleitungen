@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounddesign in FL Studio</title>
+<meta name="description" content="Oszillator, Filter, Hüllkurve und LFO an einem Klangwalzwerk hören und sehen, acht typische Sounds nachbauen und in FL Studio mit 3x Osc umsetzen.">
+<meta name="theme-color" content="#ee6a34">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 6 von 15</p>
+    <h1>Sound&shy;<span>design</span></h1>
+    <p class="lead">Ein Synthesizer arbeitet wie ein Walzwerk. <span class="only-3d">Drei Scheiben geben dem Band seine Zacken.</span> Die Walze drückt die Zacken glatt: Das ist das Filter. Die Backen dahinter lassen es mal hoch, mal flach durch: Das ist die Hüllkurve.</p>
+    <p class="lead">Was rechts herauskommt, ist das, was du hörst.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="band-view">
+      <canvas class="ribbon-chart" role="img" aria-label="Klangband von der Seite: links die rohe Welle, in der Mitte Filterwalze und Backen, rechts der fertige Klang"></canvas>
+      <p class="band-parts"><span>Oszillatoren</span><span><span>Filter</span><span>fertiger Klang</span></span></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="sound-choice">
+      <div class="choices recipe-choice" role="group" aria-label="Rezept wählen"></div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="transport">
+        <button type="button" class="button play">Abspielen</button>
+        <div class="sliders">
+          <label class="slider"><span>Cutoff</span><input type="range" min="0" max="1000" data-parameter="cutoff"><output></output></label>
+          <label class="slider"><span>Resonanz</span><input type="range" min="0" max="1000" data-parameter="resonance"><output></output></label>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Walze, Knöpfe und Schieber ziehen, Scheiben anklicken. Ziehen neben dem Gerät dreht es.</span> <span class="keyboard-hint">Leertaste: Start und Stopp. Töne spielst du mit den Tasten A bis K.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="bauplan" aria-labelledby="plan-title">
+  <h2 id="plan-title">Vier Bauteile, unzählige Klänge</h2>
+  <p class="section-lead">Du beginnst mit einem Klang, der zu viel hat, und nimmst weg, was stört. Das heißt subtraktive Synthese. 3x Osc in FL Studio arbeitet so, und viele Bässe, Leads und Flächen elektronischer Musik entstehen auf diesem Weg.</p>
+  <ol class="parts">
+    <li><b>Oszillator</b><small>Welches Rohmaterial?</small> Schwingt und erzeugt den Ton. Die Form der Welle bestimmt, wie rund oder kratzig er klingt.</li>
+    <li><b>Filter</b><small>Wie hell?</small> Nimmt Obertöne weg. Der Tiefpass lässt die tiefen durch und macht den Klang dunkler.</li>
+    <li><b>Hüllkurve</b><small>Welcher Verlauf?</small> Formt jede Note von Anschlag bis Ausklang. Sie kann auch das Filter oder die Tonhöhe bewegen.</li>
+    <li><b>LFO</b><small>Was bewegt sich?</small> Schwingt zu langsam zum Hören und dreht stattdessen an einem Regler: Wobble, Vibrato, Tremolo.</li>
+  </ol>
+
+  <h3 class="wave-title">Fünf Wellenformen</h3>
+  <p class="section-lead">Oben die Welle, darunter ihre Obertöne: Der erste Balken ist der Ton, den du als Tonhöhe hörst, jeder weitere macht ihn heller. Nur was hier steht, kann das Filter später wegnehmen. Klick eine an.</p>
+  <div class="waves" role="group" aria-label="Wellenformen anhören">
+    <button type="button" data-wave="sine" style="--wave-color: #a9d6bf"><span class="wave-curve"></span><span class="wave-partials"></span><b>Sinus</b><span class="wave-text">Rund und rein, nur der Grundton. Sub-Bass und 808.</span></button>
+    <button type="button" data-wave="triangle" style="--wave-color: #8fbcd6"><span class="wave-curve"></span><span class="wave-partials"></span><b>Dreieck</b><span class="wave-text">Weich, wenige leise Obertöne. Sanfte Leads, Flöten.</span></button>
+    <button type="button" data-wave="square" style="--wave-color: #efa3a6"><span class="wave-curve"></span><span class="wave-partials"></span><b>Rechteck</b><span class="wave-text">Hohl und kräftig, nur jeder zweite Oberton. 8-Bit und Bässe mit Biss.</span></button>
+    <button type="button" data-wave="saw" style="--wave-color: #e9ab22"><span class="wave-curve"></span><span class="wave-partials"></span><b>Sägezahn</b><span class="wave-text">Hell und voll, alle Obertöne. Der Standard für Bass, Lead und Pad.</span></button>
+    <button type="button" data-wave="noise" style="--wave-color: #cdbcab"><span class="wave-curve"></span><span class="wave-partials"></span><b>Rauschen</b><span class="wave-text">Alle Frequenzen zufällig, keine Tonhöhe. Hi-Hats, Wind, Riser.</span></button>
+  </div>
+</section>
+
+<section class="lab" id="labor" aria-labelledby="lab-title">
+  <h2 id="lab-title">Das ganze Werk, aufgeklappt</h2>
+  <div class="lab-intro">
+    <p>Von oben nach unten läuft der Klang durch die Maschine. Such dir ein Rezept, spiel es und dreh dann an einem einzigen Regler. Neben jedem Teil steht, wo du ihn in FL Studio findest.</p>
+    <div aria-live="polite"><h3 id="sound-title"></h3><p id="sound-about"></p></div>
+  </div>
+  <div class="lab-bar">
+    <button type="button" class="button play">Abspielen</button>
+    <div class="recipe-choice" role="group" aria-label="Rezept ins Labor laden"></div>
+    <button type="button" class="text-button" id="reset-sound" hidden>Rezept zurücksetzen</button>
+  </div>
+  <div class="band-stick">
+    <div class="band-view"><canvas class="ribbon-chart" role="img" aria-label="Klangband des eingestellten Klangs"></canvas></div>
+  </div>
+  <div class="lab-bar" style="margin-top: 20px">
+    <p>Halte eine Taste gedrückt, mit Maus oder Finger.<span class="keyboard-hint"> Oder auf deiner Tastatur: <kbd>A</kbd> bis <kbd>K</kbd> sind die weißen, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Z</kbd> <kbd>U</kbd> die schwarzen.</span></p>
+    <div class="octave"><button type="button" class="chip" id="octave-down" aria-label="Eine Oktave tiefer">Tiefer</button><span id="octave" aria-live="polite"></span><button type="button" class="chip" id="octave-up" aria-label="Eine Oktave höher">Höher</button></div>
+  </div>
+  <div class="keyboard" id="lab-keyboard" role="group" aria-label="Klaviatur über zwei Oktaven"></div>
+  <ol class="patch" id="patch"></ol>
+</section>
+
+<section class="paper" id="hoeren" aria-labelledby="listen-title">
+  <h2 id="listen-title">Sechs Dinge zum Hinhören</h2>
+  <p class="section-lead">Jedes Paar unterscheidet sich in genau einem Baustein. Hör erst beide, lies dann.</p>
+  <ul class="methods">
+    <li>
+      <h3>Wellenform</h3>
+      <p>Derselbe Ton, einmal ohne Obertöne, einmal mit allen. Der Sägezahn sticht heraus, der Sinus liegt darunter.</p>
+      <p class="in-fl">In 3x Osc auf eines der Formsymbole neben dem Oszillator klicken.</p>
+      <div class="compare" role="group" aria-label="Sinus und Sägezahn vergleichen"><button type="button" class="chip" data-demo="wave-a">Sinus</button><button type="button" class="chip" data-demo="wave-b">Sägezahn</button></div>
+    </li>
+    <li>
+      <h3>Filter</h3>
+      <p>Der Tiefpass schneidet die Zacken ab. Die Tonhöhe bleibt, der Klang rückt nach hinten.</p>
+      <p class="in-fl"><b>Mod X</b> regelt den Cutoff, <b>Mod Y</b> die Resonanz.</p>
+      <div class="compare" role="group" aria-label="Offenes und geschlossenes Filter vergleichen"><button type="button" class="chip" data-demo="filter-a">offen</button><button type="button" class="chip" data-demo="filter-b">zu</button></div>
+    </li>
+    <li>
+      <h3>Detune</h3>
+      <p>Zwei fast gleich hohe Töne schweben gegeneinander, mal stärker, mal schwächer. Das klingt breit und lebendig.</p>
+      <p class="in-fl"><b>Fine Tuning</b> bei Oszillator 1 nach links, bei 2 nach rechts, <b>Mix Level</b> von 2 auf 50 %.</p>
+      <div class="compare" role="group" aria-label="Einzeln und verstimmt vergleichen"><button type="button" class="chip" data-demo="detune-a">einer</button><button type="button" class="chip" data-demo="detune-b">zwei</button></div>
+    </li>
+    <li>
+      <h3>Hüllkurve</h3>
+      <p>Gleiche Welle, gleiches Filter. Einmal kurz gezupft, einmal langsam eingeblendet: zwei Instrumente.</p>
+      <p class="in-fl">Reiter <b>Volume</b>: <b>SUS</b> auf null für gezupft, <b>ATT</b> und <b>REL</b> lang für eingeblendet.</p>
+      <div class="compare" role="group" aria-label="Gezupft und eingeblendet vergleichen"><button type="button" class="chip" data-demo="envelope-a">gezupft</button><button type="button" class="chip" data-demo="envelope-b">schwillt an</button></div>
+    </li>
+    <li>
+      <h3>LFO</h3>
+      <p>Ein langer Ton steht still. Dreht der LFO am Cutoff, bekommt er einen Rhythmus.</p>
+      <p class="in-fl">Reiter <b>Mod X</b>, Abschnitt LFO: <b>AMT</b> aufdrehen, <b>Tempo</b> einschalten.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit LFO vergleichen"><button type="button" class="chip" data-demo="lfo-a">steht</button><button type="button" class="chip" data-demo="lfo-b">wobbelt</button></div>
+    </li>
+    <li>
+      <h3>Glide</h3>
+      <p>Überlappen zwei Noten, rutscht die Tonhöhe hinüber, statt zu springen.</p>
+      <p class="in-fl"><b>Mono</b> einschalten, mit <b>SLIDE</b> die Dauer stellen, Noten leicht überlappen lassen.</p>
+      <div class="compare" role="group" aria-label="Ohne und mit Glide vergleichen"><button type="button" class="chip" data-demo="glide-a">springt</button><button type="button" class="chip" data-demo="glide-b">gleitet</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="crate" id="rezepte" aria-labelledby="recipes-title">
+  <h2 id="recipes-title">Acht Rezepte zum Nachbauen</h2>
+  <p class="section-lead">Die Linie zeigt einen einzelnen Ton, von links nach rechts. Merk dir die Richtung, nicht die Zahl: Jeder Wert ist nur ein Startpunkt.</p>
+  <ul class="records recipes" id="recipe-list"></ul>
+  <template id="recipe-template">
+    <li>
+      <div class="recipe-shape"></div>
+      <div class="record-title"><h3></h3><div class="recipe-buttons"><button type="button" class="chip listen">Anhören</button><button type="button" class="chip open">Ins Labor</button></div></div>
+      <dl>
+        <div><dt>Oszillatoren</dt><dd data-fact="source"></dd></div>
+        <div><dt>Filter</dt><dd data-fact="filter"></dd></div>
+        <div><dt>Hüllkurven</dt><dd data-fact="shape"></dd></div>
+        <div><dt>Bewegung</dt><dd data-fact="motion"></dd></div>
+        <div><dt>Einsatz</dt><dd data-fact="use"></dd></div>
+      </dl>
+    </li>
+  </template>
+</section>
+
+<section class="paper" id="fl" aria-labelledby="fl-title">
+  <h2 id="fl-title">In 3x Osc bauen</h2>
+  <p class="section-lead">3x Osc ist in jeder Edition dabei und genau der Bauplan von oben. Filter und Hüllkurven liegen nicht im Plugin selbst, sondern in den Kanal-Einstellungen. Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+
+  <div class="tasks">
+    <article>
+      <h3>Oszillatoren einstellen</h3>
+      <ul>
+        <li>3x Osc im Channel Rack hinzufügen und den Kanal-Knopf anklicken. Das Plugin öffnet sich.</li>
+        <li>Für jeden Oszillator eine Form wählen. Neben den fünf aus dem Labor gibt es <b>rounded saw</b> und <b>custom</b> für ein eigenes Sample.</li>
+        <li><b>Coarse Tuning</b> geht 24 Halbtöne in beide Richtungen, <b>Fine Tuning</b> einen Halbton.</li>
+        <li>Alle drei gleich laut: <b>Mix Level</b> von Oszillator 2 auf 50 %, von 3 auf 33 %. Oszillator 1 hat keinen Regler, er bekommt den Rest.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Kanal-Einstellungen öffnen</h3>
+      <ul>
+        <li>Im Fenster des Plugins oben auf das Zahnrad klicken. Es öffnet die Kanal-Einstellungen.</li>
+        <li>Der Reiter <b>Envelope / Instrument</b> enthält Hüllkurven, LFO und Filter.</li>
+        <li>Darin wählst du das Ziel: <b>Panning</b>, <b>Volume</b>, <b>Mod X</b>, <b>Mod Y</b> oder <b>Pitch</b>. Jedes hat einen eigenen LFO, jedes außer Panning auch eine eigene Hüllkurve.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Hüllkurve formen</h3>
+      <ul>
+        <li>Zuerst die orange Lampe oben links einschalten. Ohne sie wirkt die Hüllkurve nicht.</li>
+        <li><b>ATT</b>, <b>DEC</b>, <b>SUS</b> und <b>REL</b> kennst du aus dem Labor. Dazu kommen <b>Delay</b> und <b>Hold</b>.</li>
+        <li><b>AMT</b> bestimmt die Menge. In der Mitte passiert nichts, nach links dreht sich die Wirkung um.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Filter einstellen</h3>
+      <ul>
+        <li>Filtertyp im Menü wählen: <b>LP</b> ist ein Tiefpass wie im Labor, <b>LPx2</b> schneidet steiler.</li>
+        <li><b>Mod X</b> ist von Haus aus der Cutoff, <b>Mod Y</b> die Resonanz.</li>
+        <li>Für einen Pluck: Cutoff weit zu, im Reiter <b>Mod X</b> die Hüllkurve einschalten, kurzer Decay, <b>AMT</b> hoch.</li>
+        <li>Beim Typ <b>Fast LP</b> mit Mod X ganz auf und Mod Y auf null ist das Filter abgeschaltet.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>LFO dazunehmen</h3>
+      <ul>
+        <li>Wobble im Reiter <b>Mod X</b>, Vibrato in <b>Pitch</b>, Tremolo in <b>Volume</b>.</li>
+        <li><b>Speed</b> ist das Tempo. Mit <b>Tempo</b> richtet es sich nach dem Song, feste Längen stehen im Rechtsklick-Menü des Reglers unter <b>Set</b>.</li>
+        <li>Mit <b>Global</b> läuft der LFO durch, sonst beginnt er bei jeder Note neu.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Gleiten lassen</h3>
+      <ul>
+        <li>Kanal-Einstellungen, Reiter <b>Misc</b>, Bereich <b>Polyphony</b>.</li>
+        <li><b>Mono</b> spielt einstimmig, überlappende Noten gleiten ineinander. <b>Porta</b> gleitet von Note zu Note, auch ohne Überlappung.</li>
+        <li><b>SLIDE</b> stellt die Dauer. VST- und AU-Plugins unterstützen das nicht.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Der nächste Synthesizer</caption>
+    <thead><tr><th scope="col">Plugin und Edition</th><th scope="col">Wofür</th></tr></thead>
+    <tbody>
+      <tr><td><b>3x Osc</b>, ab Fruity</td><td>Zum Lernen: ein Bauteil neben dem anderen, nichts versteckt</td></tr>
+      <tr><td><b>FLEX</b>, ab Fruity</td><td>Fertige Klänge mit acht Macros. Gut, um ein Preset schnell zu verbiegen</td></tr>
+      <tr><td><b>Kepler</b>, ab Producer</td><td>Nachbau des Roland JUNO-6. Warme Flächen und Bässe, wenige Regler</td></tr>
+      <tr><td><b>Sytrus</b>, ab Producer</td><td>Sechs Operatoren, drei Filter, FM und subtraktiv. Der große nächste Schritt</td></tr>
+      <tr><td><b>Harmless</b>, ab Signature</td><td>Rechnet additiv, bedient sich aber subtraktiv</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Acht Übungen</h2>
+  <p class="section-lead">Erst im Labor, dann in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Wellenformen hören</b> Im Labor den Pluck laden und Oszillator 1 durch alle Formen schalten. Wo wird es heller?</span></label></li>
+    <li><label><input type="checkbox"><span><b>Filter verstehen</b> Beim Pad den Cutoff langsam von ganz unten nach oben drehen, danach dasselbe mit viel Resonanz.</span></label></li>
+    <li><label><input type="checkbox"><span><b>3x Osc anlegen</b> In FL Studio 3x Osc hinzufügen und einen Sägezahn spielen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Pluck in FL</b> Reiter Volume: Hüllkurve einschalten, Sustain auf null, kurzer Decay.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Filter-Hüllkurve</b> Reiter Mod X: Hüllkurve an, Cutoff herunter, Amount hoch. Hörst du das Zupfen?</span></label></li>
+    <li><label><input type="checkbox"><span><b>Detune</b> Oszillator 1 und 2 auf saw, mit Fine Tuning leicht gegeneinander verstimmen, Mix Level 50 %.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Wobble im Takt</b> Reiter Mod X: LFO mit Tempo, Amount hoch. Probier Viertel, Achtel und Sechzehntel.</span></label></li>
+    <li><label><input type="checkbox"><span><b>808 mit Glide</b> Sinus, im Reiter Pitch eine kurze Hüllkurve, dann Mono und zwei überlappende Noten.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 6 ist geschafft. Der Bass gehört jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/3x%20Osc.htm">Handbuch: 3x Osc</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings.htm">Handbuch: Channel Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_ins.htm">Handbuch: Envelope / Instrument Channel Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm">Handbuch: Miscellaneous Channel Settings</a></li>
+      <li>Handbuch: <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FLEX.htm">FLEX</a>, <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sytrus.htm">Sytrus</a>, <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Kepler.htm">Kepler</a>, <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm">Harmless</a></li>
+      <li>Editionen: <a href="../Plugins/index.html#katalog">Plugin-Katalog</a></li>
+    </ul>
+    <p>Die Rezepte sind gängige Ausgangspunkte, keine Handbuch-Werte. Das Labor ist ein vereinfachter Synthesizer im Browser und klingt nicht genau wie 3x Osc. Das Band rechnet mit denselben Formeln wie der Klang, streckt die Wellen aber, damit du sie sehen kannst. Bei Akkorden zeigt es den zuletzt angeschlagenen Ton.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="../shared/scripts/key-range.js"></script>
+<script src="../shared/scripts/keyboard.js"></script>
+<script src="../shared/scripts/recipes.js"></script>
+<script src="../shared/scripts/patch.js"></script>
+<script src="../shared/scripts/voice-engine.js"></script>
+<script src="scripts/parameters.js"></script>
+<script src="scripts/demos.js"></script>
+<script src="scripts/phrase-player.js"></script>
+<script src="scripts/sound-ribbon.js"></script>
+<script src="scripts/ribbon-chart.js"></script>
+<script src="scripts/patch-editor.js"></script>
+<script src="scripts/rolling-mill-parts.js"></script>
+<script src="scripts/rolling-mill.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

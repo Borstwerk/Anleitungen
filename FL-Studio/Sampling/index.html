@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling und Chopping in FL Studio</title>
+<meta name="description" content="Sampling mit FL Studio: Ein Brotlaib aus Klang wird in Scheiben geschnitten und neu belegt. Mit Schnittübung, Hörvergleichen, Werkzeugwahl und Rechten.">
+<meta name="theme-color" content="#8fbcd6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 13 von 15</p>
+    <h1>Sampling <span>und Chopping</span></h1>
+    <p class="lead">Eine Aufnahme ist ein Laib Brot. Du schneidest Scheiben und belegst damit ein neues Brett.</p>
+    <p class="lead">Nichts wird gestreckt. Nur die Reihenfolge macht aus altem Brot einen neuen Beat.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view">
+      <div id="flat-loaf" role="group" aria-label="Laib, eine Scheibe nehmen"></div>
+      <div id="flat-board" role="group" aria-label="Brett mit 32 Plätzen, zwei Takte"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <div class="play-row">
+        <button type="button" class="button play" data-sound="device" data-idle="Abspielen">Abspielen</button>
+        <button type="button" class="chip" data-sound="whole">Laib am Stück</button>
+      </div>
+      <div class="choices" id="patterns" role="group" aria-label="Brett belegen"></div>
+      <label class="slider"><span>Tempo</span><input type="range" id="tempo"><output id="tempo-value"></output></label>
+      <p class="note" id="tempo-note"></p>
+      <div class="choices" role="group" aria-label="Wie die Scheiben enden">
+        <button type="button" class="chip" id="isCutItself">Vorige abschneiden</button>
+        <button type="button" class="chip" id="isDeclicked">Declick</button>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="choices" id="sources" role="group" aria-label="Aufnahme">
+        <label class="chip file-button">Eigene Datei <input type="file" id="file" accept="audio/*" aria-label="Eigene Audiodatei wählen"></label>
+        <label class="own-tempo" id="own-settings" hidden>Tempo der Datei <input type="number" id="own-tempo" min="60" max="180" value="90"> BPM</label>
+      </div>
+      <p class="note" id="file-name" aria-live="polite"></p>
+      <div class="choices" id="modes" role="group" aria-label="Schnitt">
+        <span class="slice-count" id="slice-count" aria-live="polite"></span>
+      </div>
+      <p class="now" id="hand" aria-live="polite">Der Ofen heizt vor.</p>
+      <div class="play-row">
+        <label class="slider"><span>Tonhöhe</span><input type="range" id="pitch"><output id="pitch-value"></output></label>
+        <button type="button" class="chip" id="reversed">Rückwärts</button>
+      </div>
+    </div>
+    <p class="hint">Scheibe am Laib antippen, dann einen Platz auf dem Brett. Noch einmal derselbe Platz nimmt sie wieder weg. Ein Feld ist ein Sechzehntel, das Brett hat zwei Takte. <span class="only-3d">Neben dem Brett ziehen dreht die Bäckerei. Ohne Maus geht alles in der flachen Ansicht.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="schnitt" aria-labelledby="drill-title">
+  <h2 id="drill-title">Setz das Messer an</h2>
+  <div class="drill">
+    <div>
+      <p class="section-lead">Du siehst eine Snare aus dem Beat, stark vergrößert. Schieb den Schnitt genau vor den Schlag. Die Kick daneben läuft im Raster, so hörst du, ob die Snare pünktlich ist.</p>
+      <p class="drill-verdict" id="drill-verdict" aria-live="polite"></p>
+      <button type="button" class="button" data-sound="drill" data-idle="Schnitt anhören">Schnitt anhören</button>
+    </div>
+    <div>
+      <canvas id="drill-wave" width="1200" height="380" aria-hidden="true"></canvas>
+      <label class="slider"><span>Schnitt</span><input type="range" id="drill-offset" min="-80" max="80" step="1" value="-52"><output id="drill-value"></output></label>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="vergleiche" aria-labelledby="compare-title">
+  <h2 id="compare-title">Hör den Unterschied</h2>
+  <p class="section-lead">Jeder Vergleich nutzt dieselbe Aufnahme und ist gleich laut.</p>
+  <ul class="methods">
+    <li>
+      <h3>Neues Tempo</h3>
+      <p>Schneller gedreht wird der Beat auch höher. In Scheiben bleibt jeder Schlag, wie er war, nur die Abstände schrumpfen.</p>
+      <p class="in-fl"><b>Fruity Slicer 2</b> spielt nach dem Schneiden im Tempo des Projekts, sobald das Muster in der Piano Roll liegt.</p>
+      <div class="compare" role="group" aria-label="Tempo anhören"><button type="button" class="chip" data-sound="tempo:original">96</button><button type="button" class="chip" data-sound="tempo:speed">132 gedreht</button><button type="button" class="chip" data-sound="tempo:slices">132 in Scheiben</button></div>
+    </li>
+    <li>
+      <h3>Raster oder Schläge</h3>
+      <p>Dieser Beat swingt, manche Schläge kommen später als das Raster. Umgestellt klingt der Rasterschnitt angebissen, weil das Messer mitten in Schläge fällt.</p>
+      <p class="in-fl"><b>Dull</b>, <b>Medium</b> und <b>Sharp Auto-slicing</b> suchen Schläge. <b>1/4 beat</b> bis <b>Beat</b> schneiden stur im Raster.</p>
+      <div class="compare" role="group" aria-label="Schnittart anhören"><button type="button" class="chip" data-sound="grid:grid">Raster</button><button type="button" class="chip" data-sound="grid:hits">Schläge</button></div>
+    </li>
+    <li>
+      <h3>Vorige abschneiden</h3>
+      <p>Läuft das Klavier schneller als aufgenommen, ragt jede Scheibe in die nächste. Ohne Abschneiden liegen zwei Akkorde übereinander.</p>
+      <p class="in-fl">In <b>FPC</b> bekommen Pads dieselbe Nummer bei <b>CUT</b> und <b>BY</b>. In <b>Slicex</b> gibt es Cut Groups für alle Scheiben.</p>
+      <div class="compare" role="group" aria-label="Abschneiden anhören"><button type="button" class="chip" data-sound="self:off">Ohne</button><button type="button" class="chip" data-sound="self:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Declick</h3>
+      <p>Ein Schnitt mitten in der Welle knackt. Ein winziges Ein- und Ausblenden reicht dagegen. Das Klavier verrät es am besten, am Kopfhörer.</p>
+      <p class="in-fl"><b>DeClick</b> im Fruity Slicer. In Slicex: <b>Tools › Regions › Declick out all regions</b>.</p>
+      <div class="compare" role="group" aria-label="Declick anhören"><button type="button" class="chip" data-sound="click:off">Ohne</button><button type="button" class="chip" data-sound="click:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Rückwärts vor dem Schlag</h3>
+      <p>Eine umgedrehte Snare schwillt an und zieht dich in den nächsten Schlag hinein.</p>
+      <p class="in-fl"><b>Reverse</b> gibt es im Fruity Slicer 2 für jede Scheibe einzeln.</p>
+      <div class="compare" role="group" aria-label="Rückwärts anhören"><button type="button" class="chip" data-sound="back:off">Ohne</button><button type="button" class="chip" data-sound="back:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Neue Kick darunter</h3>
+      <p>Alte Aufnahmen haben oft wenig Tiefe. Eine frische Kick auf denselben Schlägen bringt sie zurück.</p>
+      <p class="in-fl">Beim Loop die Tiefen mit <b>Fruity Parametric EQ 2</b> wegnehmen, damit nicht zwei Kicks streiten.</p>
+      <div class="compare" role="group" aria-label="Neue Kick anhören"><button type="button" class="chip" data-sound="layer:off">Ohne</button><button type="button" class="chip" data-sound="layer:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Altbacken</h3>
+      <p>Weniger Auflösung und gedämpfte Höhen klingen nach alter Platte. Lo-Fi lebt davon.</p>
+      <p class="in-fl"><b>Fruity Squeeze</b> für den groben Klang, dahinter ein Low-Pass. Beides gibt es in jeder Edition.</p>
+      <div class="compare" role="group" aria-label="Lo-Fi anhören"><button type="button" class="chip" data-sound="lofi:off">Frisch</button><button type="button" class="chip" data-sound="lofi:on">Altbacken</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="paper" id="werkzeuge" aria-labelledby="tools-title">
+  <h2 id="tools-title">Welches Messer wofür?</h2>
+  <p class="section-lead">Fang mit Fruity Slicer 2 an. Er steckt in jeder Edition und deckt fast alles auf dieser Seite ab.</p>
+  <table class="tools">
+    <thead><tr><th scope="col">Du willst</th><th scope="col">Nimm</th><th scope="col">Enthalten ab</th></tr></thead>
+    <tbody>
+      <tr><td>einen Loop zerlegen und neu ordnen</td><td><b>Fruity Slicer 2</b></td><td>Fruity</td></tr>
+      <tr><td>einzelne Klänge auf Pads trommeln</td><td><b>FPC</b></td><td>Fruity</td></tr>
+      <tr><td>einen Ton als Instrument spielen</td><td><b>Sampler-Kanal</b></td><td>Fruity</td></tr>
+      <tr><td>schnell einen Clip zerteilen</td><td><b>Chop</b> in der Playlist</td><td>Fruity, dort höchstens 8 Audio-Clips</td></tr>
+      <tr><td>aus einem Klang eine Fläche machen</td><td><b>Fruity Granulizer</b></td><td>Fruity</td></tr>
+      <tr><td>jede Scheibe einzeln formen, zwei Loops mischen</td><td><b>Slicex</b></td><td>Producer</td></tr>
+      <tr><td>eine Aufnahme säubern und genau schneiden</td><td><b>Edison</b></td><td>Producer</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Anleitung für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Material finden</h3>
+      <ul>
+        <li><kbd data-windows="Alt">Option</kbd> <kbd>F8</kbd> öffnet den Browser. Unter <b>Packs</b> liegen mitgelieferte Klänge und Loops.</li>
+        <li>Nimm für den Anfang einen Drum-Loop von ein oder zwei Takten. Dort sind die Schläge leicht zu finden.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Einen Loop zerlegen</h3>
+      <ul>
+        <li>Im Channel Rack unten auf <b>+</b> und <b>Fruity Slicer 2</b> wählen, dann mit dem Datei-Symbol den Loop laden.</li>
+        <li>Prüf das erkannte <b>BPM</b>. Stimmt es nicht, trag es selbst ein.</li>
+        <li>Im Schnitt-Menü <b>Medium Auto-slicing</b> wählen. Fehlen Schläge, nimm <b>Sharp</b>, sind es zu viele, <b>Dull</b>.</li>
+        <li>Sitzt ein Schnitt falsch, zieh sein Fähnchen in der Wellenform.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Das Brett heißt Piano Roll</h3>
+      <ul>
+        <li><b>Dump Score to Piano roll › Normal</b> legt für jede Scheibe eine Note an. Die tiefste Note ist die erste Scheibe.</li>
+        <li>Jetzt Noten verschieben, kopieren und löschen. Nach oben oder unten heißt hier: eine andere Scheibe.</li>
+        <li>Im selben Menü warten Vorlagen: <b>Reverse</b>, <b>Random</b>, <b>Stutter</b>, <b>Swing</b>.</li>
+        <li><b>Reverse</b> im Menü dreht nur die Reihenfolge um, nicht die Scheiben.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Klavier oder Gesang flippen</h3>
+      <ul>
+        <li>Sample auf das Fenster von <b>Slicex</b> ziehen. Es schneidet von selbst.</li>
+        <li>Neu schneiden: <kbd data-windows="Alt">Option</kbd> <kbd>S</kbd> für Medium, die anderen unter <b>Tools › Detection › Auto slice</b>.</li>
+        <li>Rechtsklick auf die Marke einer Scheibe › <b>Trigger note</b> legt sie auf eine Taste deiner Wahl.</li>
+        <li>Der Schnitt sitzt hier besser am Akkordwechsel als an jedem Anschlag. Weniger Scheiben klingen musikalischer.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Einzelklänge auf Pads</h3>
+      <ul>
+        <li><b>FPC</b> öffnen und Klänge aus dem Browser auf die Pads ziehen.</li>
+        <li>Offene Hi-Hat, die beim Schließen verstummt: Beim Pad der geschlossenen Hi-Hat <b>CUT</b> auf 1, beim Pad der offenen <b>BY</b> auf 1.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Ein Ton wird zum Instrument</h3>
+      <ul>
+        <li>Einen einzelnen Ton aus dem Browser ins Channel Rack ziehen.</li>
+        <li>In den Kanal-Einstellungen bei der Vorschau-Tastatur per Rechtsklick den Grundton setzen, also den Ton, der im Sample zu hören ist.</li>
+        <li>Klingt er nach dem Loslassen weiter, schalte die Hüllkurve für <b>Volume</b> ein.</li>
+        <li><b>Cut itself</b> hilft nur im Step Sequencer. Für einstimmiges Spiel in der Piano Roll nimm <b>Mono</b>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Schnell in der Playlist</h3>
+      <ul>
+        <li>Loop aus dem Browser in die Playlist ziehen.</li>
+        <li>Clip-Menü oben links am Clip › <b>Chop</b> › <b>Medium</b>.</li>
+        <li>Einzelnes Stück umdrehen: <kbd data-windows="Alt">Option</kbd> und Doppelklick auf den Clip, dann <b>Reverse</b>.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="crate" id="rechte" aria-labelledby="rights-title">
+  <h2 id="rights-title">Wessen Brot ist das?</h2>
+  <div class="rights">
+    <div>
+      <h3>Du darfst</h3>
+      <ul>
+        <li>alles, was du selbst aufgenommen hast und was von dir ist.</li>
+        <li>das meiste, was mit FL Studio kommt, auch in verkauften Songs.</li>
+        <li>Klänge aus FL Cloud, wenn du sie heruntergeladen hast. Das bloße Vorhören mitzuschneiden zählt nicht.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Erst fragen</h3>
+      <ul>
+        <li>bei fremden Songs. Meist gibt es zwei Rechte: am Song und an der Aufnahme.</li>
+        <li>bei allem unter <b>Demo projects</b> und <b>Misc</b> im Browser von FL Studio.</li>
+        <li>bei Klängen, deren Herkunft du nicht kennst.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Zwei Sekunden, zwanzig Jahre</h3>
+      <p>So lange streiten Gerichte schon über ein kurzes Stück aus „Metall auf Metall“ von Kraftwerk. Im April 2026 hat der Europäische Gerichtshof erklärt, wann Sampling als <b>Pastiche</b> erlaubt sein kann: Der neue Song muss erkennbar mit dem alten in einen künstlerischen Dialog treten. Verstecktes Kopieren gehört nicht dazu.</p>
+      <p>Darauf bauen solltest du ohne Anwalt nicht. Zum Üben zu Hause gibt es genug freies Material.</p>
+    </div>
+  </div>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt selbst backen</h2>
+  <p class="section-lead">Fünf Übungen in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Vier Klänge, ein Beat</b> Nimm vier Geräusche auf oder such sie unter Packs, leg sie in FPC auf Pads und spiel einen Takt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Drum-Loop umbauen</b> Fruity Slicer 2, Medium, in die Piano Roll übertragen und mindestens vier Noten verschieben.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Halbes Tempo</b> Dieselben Scheiben mit doppeltem Abstand, das Projekttempo bleibt gleich.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Ein Ton als Instrument</b> Einzelner Ton in den Sampler-Kanal, Grundton setzen, Melodie spielen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Flip</b> Ein Klavier-Loop, höchstens acht Scheiben, daraus eine neue Akkordfolge.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 13 ist geschafft. Kein Loop ist mehr vor dir sicher.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer%202.htm">Handbuch: Fruity Slicer 2</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm">Handbuch: Fruity Slicer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Slicex.htm">Handbuch: Slicex</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm">Handbuch: FPC</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_sampler.htm">Handbuch: Sampler-Kanal</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm">Handbuch: Miscellaneous Channel Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm">Handbuch: Audio Clips</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm">Handbuch: Edison</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Granulizer.htm">Handbuch: Fruity Granulizer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_editions.htm">Handbuch: Editionen im Vergleich</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_copyright.htm">Handbuch: Copyright &amp; Included Content</a></li>
+      <li><a href="https://curia.europa.eu/site/upload/docs/application/pdf/2026-04/cp260050de.pdf">Gerichtshof der EU: Pressemitteilung 50/26 zu Pelham, C-590/23 (PDF)</a></li>
+    </ul>
+    <p>Die Hinweise zu Rechten sind keine Rechtsberatung. Den Kraftwerk-Fall muss nach dem Urteil aus Luxemburg noch der Bundesgerichtshof entscheiden. Schläge erkennt diese Seite mit einem eigenen, einfachen Verfahren. FL Studio findet in derselben Aufnahme andere Stellen, „grob“, „mittel“ und „fein“ entsprechen Dull, Medium und Sharp nur dem Sinn nach. Tipps zur Zahl der Scheiben sind Erfahrungswerte.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser, eigene Dateien verlassen ihn nicht.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/backing.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/audio-file.js"></script>
+<script src="../shared/scripts/waveform.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/recordings.js"></script>
+<script src="scripts/slicing.js"></script>
+<script src="scripts/patterns.js"></script>
+<script src="scripts/bakery-store.js"></script>
+<script src="scripts/slice-player.js"></script>
+<script src="scripts/examples.js"></script>
+<script src="scripts/bread.js"></script>
+<script src="scripts/bakery-parts.js"></script>
+<script src="scripts/bakery.js"></script>
+<script src="scripts/flat-bakery.js"></script>
+<script src="scripts/cut-drill.js"></script>
+<script src="scripts/bakery-panel.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

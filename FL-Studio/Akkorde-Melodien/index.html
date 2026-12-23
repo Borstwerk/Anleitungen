@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkorde und Melodien in FL Studio</title>
+<meta name="description" content="Tonleiter, Akkordfolgen und Melodien ohne Notenkenntnisse: an einem Selbstspielklavier hören und sehen, dann im Piano Roll von FL Studio umsetzen.">
+<meta name="theme-color" content="#ee6a34">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 5 von 15</p>
+    <h1>Akkorde <span>und Melodien</span></h1>
+    <p class="lead">Von den gelochten Papierrollen alter Selbstspielklaviere hat das Piano Roll seinen Namen. <span class="only-3d">Quer liegt die Tonhöhe, längs die Zeit. Kommt ein Streifen an der Leiste an, geht seine Taste runter.</span></p>
+    <p class="lead">Die versenkten Tasten gehören nicht zur Tonart. Was übrig bleibt, passt zusammen.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="keyboard" id="flat-keyboard" role="group" aria-label="Klaviatur über drei Oktaven"></div>
+  </div>
+
+  <div class="controls">
+    <div class="song-choice">
+      <div class="key-picker"></div>
+      <div class="choices" id="progressions" role="group" aria-label="Akkordfolge wählen"></div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite">Drück eine Taste mit Namen.</p>
+      <div class="transport">
+        <button type="button" class="button play">Abspielen</button>
+        <label class="slider">Tempo <input type="range" id="tempo" min="60" max="150" step="1"> <output id="tempo-value" for="tempo"></output></label>
+      </div>
+    </div>
+    <p class="hint">Jede Taste mit Namen spielt ihren ganzen Akkord. <span class="only-3d">Ziehen neben den Tasten dreht das Gerät.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="tonleiter" aria-labelledby="scale-title">
+  <h2 id="scale-title">Sieben Töne, sieben Akkorde</h2>
+  <div class="scale-intro">
+    <p class="section-lead">Von zwölf Tönen nimmst du sieben. Das ist deine Tonart, und der erste Ton ist ihr Zuhause. Ein Akkord entsteht, wenn du ab einem dieser Töne immer einen überspringst: eins, drei, fünf. Das geht siebenmal.</p>
+    <div>
+      <div class="key-picker"></div>
+      <p class="scale-notes"><b class="key-name"></b> <span id="scale-notes"></span></p>
+    </div>
+  </div>
+  <div class="keyboard" id="scale-keyboard" role="group" aria-label="Klaviatur über zwei Oktaven"></div>
+  <div class="degrees" role="group" aria-label="Die sieben Akkorde der Tonart">
+    <button type="button" data-degree="0"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="1"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="2"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="3"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="4"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="5"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+    <button type="button" data-degree="6"><span class="numeral"></span><b class="symbol"></b><span class="full-name"></span><span class="tones"></span></button>
+  </div>
+  <div class="roles">
+    <p><b>Die Zahl ist die Stufe.</b> Groß heißt Dur, klein heißt Moll, der Kreis heißt vermindert: gespannt und selten gebraucht. Mit Stufen kannst du jede Folge in jede Tonart übertragen.</p>
+    <p><b>Zuhause, weg, zurück.</b> Auf der ersten Stufe kommt ein Song an. Die vierte und sechste entfernen sich, ohne zu drängen. Die fünfte will zurück nach Hause, in Moll etwas sanfter.</p>
+    <p><b>Zwei Tonarten, dieselben Töne.</b> C-Dur und a-Moll benutzen genau die gleichen sieben Töne, nur ein anderer ist das Zuhause. Solche Paare heißen parallele Tonarten.</p>
+  </div>
+</section>
+
+<section class="lab" id="labor" aria-labelledby="labor-title">
+  <h2 id="labor-title">Vier Akkorde, eine Melodie</h2>
+  <div class="lab-intro">
+    <p>Die Papierrolle, auf die Seite gelegt. So sieht es im Piano Roll von FL Studio aus: oben die Akkorde mit dem Bass, darunter die Melodie. Helle Felder sind Töne des Akkords, der gerade klingt.</p>
+    <div aria-live="polite"><h3 id="song-title"></h3><p id="song-numerals"></p><p id="song-about"></p></div>
+  </div>
+
+  <div class="lab-bar">
+    <button type="button" class="button play">Abspielen</button>
+    <button type="button" class="chip" id="suggest">Neue Melodie vorschlagen</button>
+    <button type="button" class="text-button" id="clear">Melodie leeren</button>
+  </div>
+
+  <div class="score" tabindex="-1">
+    <div class="score-sheet">
+      <div class="bars" id="bars"></div>
+      <svg class="chord-roll" id="chord-roll" preserveAspectRatio="none" role="img" aria-label="Akkorde und Bass als Balken, wie im Piano Roll"></svg>
+      <div class="melody-grid" id="melody-grid" role="group" aria-label="Melodie, vier Takte in Achteln"></div>
+    </div>
+  </div>
+
+  <div class="lab-controls">
+    <div>
+      <h3>Hält die Melodie?</h3>
+      <ul class="check-list" id="check"></ul>
+      <p>Faustregeln, keine Gesetze. Ein roter Ton liegt auf der 1 oder 3, gehört aber nicht zum Akkord. Das kann reizvoll sein, wenn du es willst.</p>
+    </div>
+    <div>
+      <h3>Wie liegen die Akkorde?</h3>
+      <fieldset class="switch">
+        <legend class="visually-hidden">Lage der Akkorde</legend>
+        <label><input type="radio" name="voicing" value="root"><span>Grundstellung</span></label>
+        <label><input type="radio" name="voicing" value="near"><span>Umkehrungen</span></label>
+      </fieldset>
+      <p id="travel" aria-live="polite"></p>
+      <h3>Was spielt mit?</h3>
+      <div class="tracks">
+        <label class="check"><input type="checkbox" data-track="chords"> Akkorde</label>
+        <label class="check"><input type="checkbox" data-track="bass"> Bass</label>
+        <label class="check"><input type="checkbox" data-track="melody"> Melodie</label>
+        <label class="check"><input type="checkbox" data-track="drums"> Drums</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="hoeren" aria-labelledby="listen-title">
+  <h2 id="listen-title">Fünf Dinge zum Hinhören</h2>
+  <p class="section-lead">Jedes Paar unterscheidet sich in genau einer Sache. Alles klingt in deiner gewählten Tonart.</p>
+  <ul class="methods">
+    <li>
+      <h3>Dur und Moll</h3>
+      <p>Nur der mittlere Ton wandert, um einen einzigen Halbton. Aus hell wird dunkel.</p>
+      <p class="in-fl">Mittlere Note des Akkords wählen und mit <kbd>Shift</kbd>+<kbd>↓</kbd> einen Halbton tiefer setzen.</p>
+      <div class="compare" role="group" aria-label="Dur und Moll vergleichen"><button type="button" class="chip" data-demo="mode-a">Dur</button><button type="button" class="chip" data-demo="mode-b">Moll</button></div>
+    </li>
+    <li>
+      <h3>Spannung</h3>
+      <p>Eine Folge, die auf der fünften Stufe stehen bleibt, wirkt unfertig. Ein Akkord mehr, und sie ist zu Hause.</p>
+      <p class="in-fl">Vor dem Refrain einen Takt auf der V enden, der Refrain beginnt auf der I.</p>
+      <div class="compare" role="group" aria-label="Offenes und geschlossenes Ende vergleichen"><button type="button" class="chip" data-demo="tension-a">offen</button><button type="button" class="chip" data-demo="tension-b">gelöst</button></div>
+    </li>
+    <li>
+      <h3>Umkehrungen</h3>
+      <p>Dieselben Töne, anders gestapelt. Jede Stimme macht nur kleine Schritte, die Folge fließt.</p>
+      <p class="in-fl">Einzelne Akkordtöne mit <kbd data-windows="Strg">Cmd</kbd>+<kbd>↑</kbd> oder <kbd>↓</kbd> um eine Oktave versetzen, bis sie nah am vorigen Akkord liegen.</p>
+      <div class="compare" role="group" aria-label="Grundstellung und Umkehrungen vergleichen"><button type="button" class="chip" data-demo="voicing-a">springt</button><button type="button" class="chip" data-demo="voicing-b">fließt</button></div>
+    </li>
+    <li>
+      <h3>Ton auf der Eins</h3>
+      <p>Liegt auf den starken Zählzeiten ein Akkordton, ruht die Melodie. Ein Ton daneben reibt und will weiter.</p>
+      <p class="in-fl"><b>Ghost channels</b> einschalten, dann siehst du beim Zeichnen die Töne der Akkorde.</p>
+      <div class="compare" role="group" aria-label="Ton auf der Eins vergleichen"><button type="button" class="chip" data-demo="anchor-a">reibt</button><button type="button" class="chip" data-demo="anchor-b">ruht</button></div>
+    </li>
+    <li>
+      <h3>Bewegung</h3>
+      <p>Statt alle Töne zugleich nacheinander: Aus einem liegenden Akkord wird ein Arpeggio.</p>
+      <p class="in-fl">Akkorde auswählen, <kbd data-windows="Alt">Option</kbd>+<kbd>A</kbd> öffnet <b>Arpeggiate</b>.</p>
+      <div class="compare" role="group" aria-label="Block und Arpeggio vergleichen"><button type="button" class="chip" data-demo="motion-a">Block</button><button type="button" class="chip" data-demo="motion-b">Arpeggio</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="paper" id="fl" aria-labelledby="fl-title">
+  <h2 id="fl-title">Im Piano Roll bauen</h2>
+  <div class="fl-intro">
+    <p class="section-lead">Das Piano Roll des gewählten Kanals öffnest du mit <kbd>F7</kbd><span data-only="macOS">, auf dem MacBook meist mit <kbd>Fn</kbd>+<kbd>F7</kbd></span>. Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne Menüs anders heißen.</p>
+    <fieldset class="switch">
+      <legend class="visually-hidden">Für welches System sollen die Tasten stehen?</legend>
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </fieldset>
+  </div>
+
+  <p class="name-trap"><b>Achtung, H und B.</b> FL Studio schreibt Noten englisch. Unser H heißt dort <b>B</b>, unser B heißt <b>A#</b>. Tasten mit b gibt es nicht, nur Kreuze: Es ist <b>D#</b>, As ist <b>G#</b>. Deine Tonart <span class="key-name"></span> stellst du als <b id="fl-key"></b> ein.</p>
+
+  <div class="tasks">
+    <article>
+      <h3>Tonart einstellen</h3>
+      <ul>
+        <li>Rechtsklick auf <b>Snap to scale</b> in der Werkzeugleiste: erst die Tonleiter wählen, dann den Grundton.</li>
+        <li>Linksklick schaltet das Einrasten ein. Neue Noten landen nur noch auf Tönen der Tonleiter. Noten, die schon da sind, bleiben liegen, bis du sie bewegst.</li>
+        <li>Nur anzeigen: Menü <b>View › Helpers › Scale highlighting</b>. <b>Automatic</b> erkennt die Tonleiter aus deinen Noten.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Akkorde stempeln</h3>
+      <ul>
+        <li>Symbol <b>Chord Stamp</b> oder Menü <b>Tools › Stamp</b>.</li>
+        <li><b>Melodic chords</b> enthält die Akkordtypen, <b>Melodic scales</b> bildet Akkorde aus einer Tonleiter.</li>
+        <li>Typ wählen, ins Raster klicken, der ganze Akkord liegt da. <b>Only one</b> ausschalten, um mehrere hintereinander zu setzen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Folge vorschlagen lassen</h3>
+      <ul>
+        <li>Menü <b>Tools › Generate chord progression</b>, <kbd data-windows="Alt">Option</kbd>+<kbd>P</kbd>.</li>
+        <li>Tonart: Rechtsklick auf den Reiter über dem ersten Akkord.</li>
+        <li><b>Generate</b> würfelt neu, das Schloss behält einen Akkord. Schau, welche Stufen herauskommen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Melodie über Akkorden</h3>
+      <ul>
+        <li>Akkorde und Melodie auf zwei Kanäle im selben Pattern legen.</li>
+        <li>Im Piano Roll der Melodie <b>View › Helpers › Ghost channels</b>, <kbd data-windows="Alt">Option</kbd>+<kbd>V</kbd>. Die Akkorde scheinen grau durch.</li>
+        <li>Doppelter Rechtsklick auf eine graue Note wechselt zu ihrem Kanal.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Bewegung hineinbringen</h3>
+      <ul>
+        <li><b>Arpeggiate</b>, <kbd data-windows="Alt">Option</kbd>+<kbd>A</kbd>: Akkordtöne nacheinander.</li>
+        <li><b>Strum</b>, <kbd data-windows="Alt">Option</kbd>+<kbd>S</kbd>: leicht versetzt, wie über Gitarrensaiten.</li>
+        <li><b>Randomize</b>, <kbd data-windows="Alt">Option</kbd>+<kbd>R</kbd>: zufällige Töne aus einer Tonleiter, gut für Ideen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Aufräumen</h3>
+      <ul>
+        <li><b>Quick quantize</b> zieht Noten aufs Raster: <span data-only="macOS"><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>Q</kbd></span><span data-only="Windows"><kbd>Strg</kbd>+<kbd>Q</kbd></span>.</li>
+        <li><b>Quick legato</b> schließt Lücken: <kbd data-windows="Strg">Cmd</kbd>+<kbd>L</kbd>.</li>
+        <li>Lautstärke einer Note: <kbd data-windows="Alt">Option</kbd> halten und über der Note am Mausrad drehen.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Tasten im Piano Roll</caption>
+    <thead><tr><th scope="col">Taste</th><th scope="col">Wofür</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>P</kbd> Draw</td><td>Einzelne Noten setzen, Rechtsklick löscht</td></tr>
+      <tr><td><kbd>B</kbd> Paint</td><td>Beim Ziehen viele Noten malen</td></tr>
+      <tr><td><kbd>E</kbd> Select, <kbd>D</kbd> Delete</td><td>Noten auswählen oder löschen</td></tr>
+      <tr><td><kbd>C</kbd> Slice, <kbd>T</kbd> Mute</td><td>Noten zerschneiden oder stumm schalten</td></tr>
+      <tr><td><kbd>Y</kbd> Playback, <kbd>Z</kbd> Zoom</td><td>Eine Stelle anhören oder vergrößern</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>↑</kbd> oder <kbd>↓</kbd></td><td>Auswahl einen Halbton verschieben</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd>+<kbd>↑</kbd> oder <kbd>↓</kbd></td><td>Auswahl eine Oktave verschieben</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd>+<kbd>B</kbd></td><td>Auswahl nach rechts verdoppeln, gut für wiederholte Motive</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Acht Übungen</h2>
+  <p class="section-lead">Erst im Labor, dann in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Tonart einstellen</b> Rechtsklick auf Snap to scale: Major (Ionian), dann C. Ein paar Noten setzen und merken, dass keine schwarze Taste dabei ist.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Pop-Klassiker</b> C, G, Am, F mit dem Chord Stamp setzen, je einen Takt lang.</span></label></li>
+    <li><label><input type="checkbox"><span><b>In Moll übertragen</b> Dasselbe in a-Moll mit den Stufen i, v, VI, iv: Am, Em, F, Dm.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Umkehrungen</b> Einzelne Töne um eine Oktave versetzen, bis die Akkorde nah beieinander liegen. Mit dem Labor vergleichen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Bass dazu</b> Auf einem eigenen Kanal nur die Grundtöne, ein bis zwei Oktaven tiefer.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Melodie mit Ghost channels</b> Auf 1 und 3 Töne aus dem Akkord, dazwischen Nachbartöne.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Frage und Antwort</b> Takt 1 nach Takt 3 kopieren. Takt 4 so ändern, dass er auf dem Grundton endet.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Bewegung</b> Die Akkorde einmal mit Strum, einmal mit Arpeggiate. Was passt besser zu deinem Beat?</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 5 ist geschafft. Das E-Piano gehört jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm">Handbuch: Piano roll</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm">Handbuch: Piano roll menu</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_chordprogression.htm">Handbuch: Chord Progression Tool</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard Shortcuts</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Piano_roll">Wikipedia: Piano roll</a>, zur Herkunft des Namens</li>
+    </ul>
+    <p>Akkordfolgen und Melodie-Regeln sind gängige Faustregeln, keine Handbuch-Werte. Moll meint hier das natürliche Moll. Viele Songs nehmen dort statt der sanften fünften Stufe einen Dur-Akkord, das kann das Labor noch nicht.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="../shared/scripts/key-range.js"></script>
+<script src="../shared/scripts/keyboard.js"></script>
+<script src="scripts/harmony.js"></script>
+<script src="scripts/progressions.js"></script>
+<script src="scripts/melody.js"></script>
+<script src="scripts/arrangement.js"></script>
+<script src="scripts/demos.js"></script>
+<script src="scripts/key-picker.js"></script>
+<script src="scripts/lab.js"></script>
+<script src="scripts/paper-roll.js"></script>
+<script src="scripts/pianola-parts.js"></script>
+<script src="scripts/pianola.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* „Akkorde und Melodien“: Bühne, Stufen und Notenblatt. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--orange); }
+
+/* ---------- Bühne ---------- */
+
+body:not(.is-flat) #flat-keyboard { display: none; }
+.song-choice { display: grid; gap: 14px; pointer-events: auto; }
+.key-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* ---------- Tonleiter und Stufen ---------- */
+
+.scale-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 80px); align-items: end; margin-bottom: 32px; }
+.scale-notes { margin-top: 14px; white-space: pre-wrap; }
+.scale-notes b { margin-right: 10px; }
+.degrees { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 18px; overflow: hidden; border-radius: 12px; }
+.degrees button {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 16px 14px 18px;
+  border: 0;
+  background: var(--quality);
+  color: var(--aubergine);
+  text-align: left;
+  cursor: pointer;
+}
+.degrees button:hover { filter: brightness(1.07); }
+.degrees button:active { filter: brightness(0.94); }
+.degrees button:focus-visible { outline: 4px solid var(--aubergine); outline-offset: -6px; }
+.numeral { font: 900 clamp(38px, 5vw, 78px)/0.95 var(--display); font-stretch: 58%; }
+.symbol { font-size: 20px; }
+.tones { font-variant-numeric: tabular-nums; }
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); margin-top: 36px; }
+.roles b { display: block; margin-bottom: 4px; font: 800 clamp(20px, 1.7vw, 26px)/1.1 var(--display); font-stretch: 80%; }
+
+/* ---------- Notenblatt ---------- */
+
+#song-numerals { margin: 4px 0; font-weight: 700; }
+.score { overflow-x: auto; padding-bottom: 6px; }
+.score-sheet { --label: 46px; min-width: 780px; }
+.bars, .chord-roll { margin-left: var(--label); width: calc(100% - var(--label)); }
+.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bar { display: flex; align-items: center; gap: 10px; padding: 0 8px 10px 0; color: var(--bone-dim); font-size: 14.5px; white-space: nowrap; }
+.bar select { flex: 1; min-width: 0; border-color: var(--quality); color: var(--quality); }
+.chord-roll {
+  display: block;
+  height: 200px;
+  background:
+    repeating-linear-gradient(90deg, var(--aubergine-soft) 0 2px, transparent 2px 25%),
+    var(--aubergine-raised);
+}
+.chord-roll rect { fill: var(--quality); }
+
+.melody-grid { display: grid; gap: 3px; margin-top: 14px; }
+.melody-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; }
+.melody-label { position: sticky; left: 0; z-index: 2; align-self: stretch; padding-top: 5px; background: var(--aubergine); color: var(--bone-dim); font-weight: 700; font-size: 15px; }
+.melody-steps { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; }
+.cell { position: relative; height: 32px; padding: 0; border: 0; border-radius: 4px; background: var(--aubergine-raised); cursor: pointer; }
+/* Akkordtöne sind heller, die Kante trägt die Farbe des Akkords. */
+.cell[data-quality]:not([data-quality=""]) { background: #6b5261; box-shadow: inset 0 -3px 0 var(--quality); }
+.cell:nth-child(8n + 1):not(:first-child) { margin-left: 3px; }
+.cell:hover { outline: 2px solid var(--bone-dim); outline-offset: -2px; }
+.cell.is-current, .cell[data-quality].is-current { background: #8b7080; }
+.cell i { position: absolute; inset: 2px; border-radius: 3px; }
+.cell.is-on i { background: var(--bone); }
+.cell.is-floating i { background: #ff6f45; }
+.cell.is-on.is-current i { background: #fff; }
+.cell:focus-visible { z-index: 1; outline: 3px solid var(--mustard); outline-offset: 1px; }
+
+.lab-controls h3 { margin-bottom: 12px; }
+.lab-controls .switch + p { margin: 12px 0 26px; }
+.check-list { margin-bottom: 14px; list-style: none; }
+.check-list li { padding: 7px 0 7px 34px; border-top: 1px solid var(--aubergine-soft); background: radial-gradient(circle, transparent 5px, var(--bone-dim) 5.5px 7px, transparent 7.5px) -2px 50% / 28px 28px no-repeat; }
+.check-list .is-met { background-image: radial-gradient(circle, var(--mint) 7px, transparent 7.5px); }
+.tracks { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+.name-trap { max-width: 70ch; margin-top: 32px; padding: 18px 22px; border-radius: 12px; background: var(--rose); }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 860px) {
+  .scale-intro, .roles { grid-template-columns: minmax(0, 1fr); }
+  .degrees { grid-template-columns: minmax(0, 1fr); }
+  .degrees button { grid-template-columns: 62px 58px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 14px; }
+  .numeral { font-size: 34px; }
+  #flat-keyboard .piano-key span { font-size: 9px; }
+  #flat-keyboard .is-black span { display: none; }
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mashups und Übergänge in FL Studio</title>
+<meta name="description" content="Zwei Songs verbinden mit FL Studio: Tempo und Tonart prüfen, auf der Eins wechseln, acht Übergänge hören und mit Automation-Clips nachbauen. Mit zwei Gebissen am Trapez.">
+<meta name="theme-color" content="#8fbcd6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 15 von 15</p>
+    <h1>Mashup</h1>
+    <p class="lead">Zwei Songs, zwei Trapeze. Auf jeder Eins treffen sie sich in der Mitte, und nur dort klappt die Übergabe.</p>
+    <p class="lead">Die Eisenkugel ist der Bass. Zwei Bässe auf einmal klingen matschig, deshalb trägt am besten immer nur einer.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-trapeze"></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="play-row">
+        <button type="button" class="button play" id="play" data-sound="act" aria-pressed="false">Abspielen</button>
+        <label class="check"><input type="checkbox" id="clash"> Falsche Tonart</label>
+        <label class="check"><input type="checkbox" id="late"> Zwei Schläge daneben</label>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="choices" id="acts" role="group" aria-label="Übergang"></div>
+      <p class="trouble" id="trouble" aria-live="polite"></p>
+    </div>
+    <p class="hint"><span class="only-3d">Jede Lampe ist ein Takt, ein Klick springt hin. Ein Klick auf Song B verstimmt ihn, einer auf die Tafel wechselt die Nummer.</span> <span class="keyboard-hint">Leertaste: Abspielen und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="programm" aria-labelledby="program-title">
+  <h2 id="program-title">Acht Nummern im Programm</h2>
+  <p class="section-lead">Jeder Übergang ist nur ein Satz Reglerkurven. Genau diese Linien zeichnest du in FL Studio als Automation-Clips. Der Übergang läuft über acht Takte, von Takt 5 bis 12, die Phrasengrenze liegt vor Takt 9.</p>
+  <div class="choices" id="acts-again" role="group" aria-label="Übergang"></div>
+  <div class="curves" id="curves"></div>
+  <div class="act">
+    <div>
+      <h3 id="act-name"></h3>
+      <p id="act-story"></p>
+      <p class="overlap" id="act-overlap"></p>
+      <button type="button" class="button" data-sound="act" aria-pressed="false">Abspielen</button>
+    </div>
+    <div>
+      <h3>Wann?</h3>
+      <p id="act-when"></p>
+    </div>
+    <div>
+      <h3>In FL Studio</h3>
+      <ol id="act-steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="arten" aria-labelledby="kinds-title">
+  <h2 id="kinds-title">Übereinander oder nacheinander?</h2>
+  <p class="section-lead">Entscheide das zuerst. Davon hängt ab, wie genau die Songs zusammenpassen müssen.</p>
+  <table class="kinds">
+    <tbody>
+      <tr><th scope="row">A über B</th><td>Der Klassiker: der Gesang des einen Songs über der Musik des anderen. Tempo <b>und</b> Tonart müssen stimmen, denn beides klingt die ganze Zeit zusammen.</td></tr>
+      <tr><th scope="row">Medley</th><td>Songs nacheinander, wie bei einem DJ-Set. Hier zählt vor allem der Übergang. Passen Tempo oder Tonart nicht, hilft eine der Nummern von oben, bei der beide nie gleichzeitig klingen.</td></tr>
+      <tr><th scope="row">Schichten</th><td>Drums von hier, Hook von da, Bass vom Dritten. Die Königsdisziplin. Je mehr Teile, desto mehr musst du im Mix aufräumen.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="crate" id="passt-das" aria-labelledby="pair-title">
+  <h2 id="pair-title">Passen die beiden zusammen?</h2>
+  <p class="section-lead">Trag Tempo und Tonart deiner Songs ein. Wie du die Tonart findest, steht in <a href="../Remix/index.html#tonart">Station 14</a>.</p>
+  <div class="pair">
+    <div>
+      <div class="songs">
+        <fieldset class="is-a">
+          <legend>Song A</legend>
+          <label><span>Tempo in BPM</span><input type="number" id="a-bpm" min="40" max="250" step="0.1" inputmode="decimal"></label>
+          <label><span>Tonart</span><select id="a-key"></select></label>
+        </fieldset>
+        <fieldset class="is-b">
+          <legend>Song B</legend>
+          <label><span>Tempo in BPM</span><input type="number" id="b-bpm" min="40" max="250" step="0.1" inputmode="decimal"></label>
+          <label><span>Tonart</span><select id="b-key"></select></label>
+        </fieldset>
+      </div>
+      <div class="verdict" id="tempo-verdict" aria-live="polite"></div>
+      <div class="verdict" id="key-verdict" aria-live="polite"></div>
+      <div class="choices" role="group" aria-label="Grundakkorde anhören">
+        <button type="button" class="chip" data-chords="a">Akkord A</button>
+        <button type="button" class="chip" data-chords="b">Akkord B</button>
+        <button type="button" class="chip" data-chords="both">Beide zusammen</button>
+      </div>
+    </div>
+    <div>
+      <div id="key-wheel" role="group" aria-label="Tonart von Song B wählen"></div>
+      <p class="note">Außen Dur, innen Moll. Umrandete Felder passen zu Song A, ein Klick setzt Song B. Die Kennungen wie 8A zeigen auch viele DJ-Programme. Notennamen wie in FL Studio: B ist das deutsche H.</p>
+    </div>
+  </div>
+</section>
+
+<section id="phrasen" aria-labelledby="phrase-title">
+  <h2 id="phrase-title">Die Eins treffen</h2>
+  <div class="lab-intro">
+    <p class="section-lead">Die meisten Songs bestehen aus Blöcken von 4, 8, 16 oder 32 Takten, den <b>Phrasen</b>. Am Anfang eines Blocks passiert etwas Neues: ein Instrument, der Gesang, der Drop. Setz deinen Übergang auf so eine Grenze. Einen Takt daneben klingt er holprig, auch wenn das Tempo stimmt.</p>
+    <p class="section-lead">Probier es: Song A läuft, alle acht Takte schlägt ein Becken. Drück auf <b>Jetzt wechseln</b>, wenn eine neue Phrase beginnt. Wenn es klappt, blende die Zählhilfe aus.</p>
+  </div>
+  <div class="beats" id="beats" aria-hidden="true"></div>
+  <div class="play-row">
+    <button type="button" class="button" data-sound="count" aria-pressed="false">Song A starten</button>
+    <button type="button" class="button jump" id="jump" disabled>Jetzt wechseln</button>
+    <label class="check"><input type="checkbox" id="show-count" checked> Zählhilfe</label>
+  </div>
+  <p class="now" id="hit" aria-live="polite"></p>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Menünamen stehen hier englisch wie im Handbuch.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <div class="tasks">
+    <article>
+      <h3>Songs vorbereiten</h3>
+      <ul>
+        <li>Projekttempo festlegen, oft das des ersten Songs.</li>
+        <li>Beide Songs in die Playlist ziehen. Für „A über B“ vorher in Spuren trennen, siehe <a href="../Remix/index.html#fl-studio">Station 14</a>.</li>
+        <li>Im Menü jedes Clips <b>Fit to tempo</b> wählen, damit er dem Projekt folgt.</li>
+        <li>Jeder Song bekommt einen eigenen Mixer-Track. Dann wirkt ein Regler auf den ganzen Song.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Phrasen ausrichten</h3>
+      <ul>
+        <li>Die Eins einer Phrase von B gehört auf die Eins einer Phrase von A.</li>
+        <li><kbd data-windows="Alt">Option</kbd> <kbd>T</kbd> setzt eine Marke in die Zeitleiste. Eine je Phrasengrenze reicht.</li>
+        <li>Lass das Metronom mitlaufen und hör auch das Ende des Songs. Dort zeigt sich, ob das Tempo wirklich stimmt.</li>
+      </ul>
+    </article>
+    <article id="automation">
+      <h3>Automation-Clips</h3>
+      <ul>
+        <li>Rechtsklick auf einen Regler, <b>Create automation clip</b>. In der Playlist erscheint eine Linie, die diesen Regler bewegt.</li>
+        <li>Ist vorher ein Bereich der Playlist markiert, gilt der Clip nur dort.</li>
+        <li>Rechtsklick in den Clip setzt einen Punkt, gedrückt halten und ziehen verschiebt ihn. Rechtsklick auf den Punkt, <b>Delete</b> löscht ihn.</li>
+        <li>Rechtsklick auf den rechten Punkt eines Abschnitts wählt die Form: <b>Hold</b> springt, <b>Single curve</b> gleitet.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Tonart angleichen</h3>
+      <ul>
+        <li><kbd data-windows="Alt">Option</kbd> und Doppelklick auf den Clip öffnet seine Eigenschaften, dort <b>Pitch</b> in Halbtönen.</li>
+        <li>Verschieb alle Clips dieses Songs um denselben Wert. Getrennte Drums darfst du auslassen, sie haben kaum Tonhöhe.</li>
+        <li>Mehr als zwei Halbtöne hört man einer Stimme meist an.</li>
+      </ul>
+    </article>
+  </div>
+  <table class="act-table">
+    <caption>Welcher Übergang wann?</caption>
+    <thead><tr><th scope="col">Übergang</th><th scope="col">Wann</th><th scope="col">Bewegte Regler</th><td></td></tr></thead>
+    <tbody id="act-table"></tbody>
+  </table>
+  <p class="note">Automation-Clips gibt es in jeder Edition. Fruity erlaubt aber höchstens acht Audio-Clips und trennt keine Songs in Spuren. Für ein Mashup mit vielen Schnitten ist Producer die kleinste passende Edition. Alle Unterschiede stehen unter <a href="../Editionen/index.html">Editionen</a>.</p>
+</section>
+
+<section class="exercises" id="ablauf" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Dein erstes Mashup</h2>
+  <p class="section-lead">Acht Schritte in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>1. Zwei Songs wählen</b> Tempo und Tonart mit dem Rechner prüfen. Nachbarn im Rad sind ein guter Start.</span></label></li>
+    <li><label><input type="checkbox"><span><b>2. Spuren trennen</b> Nur nötig, wenn du Gesang und Musik einzeln brauchst.</span></label></li>
+    <li><label><input type="checkbox"><span><b>3. Projekttempo festlegen</b> Fertig, wenn beide Songs bis zum Ende mit dem Metronom laufen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>4. Tonart angleichen</b> Falls nötig einen Song um einen oder zwei Halbtöne verschieben.</span></label></li>
+    <li><label><input type="checkbox"><span><b>5. Phrasen ausrichten</b> Die Eins einer Phrase von B auf die Eins einer Phrase von A legen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>6. Übergang bauen</b> Fang mit dem Bass-Swap an, er passt am häufigsten.</span></label></li>
+    <li><label><input type="checkbox"><span><b>7. Gesang prüfen</b> Nie zwei Stimmen gleichzeitig, außer du willst genau das.</span></label></li>
+    <li><label><input type="checkbox"><span><b>8. Mischen und exportieren</b> Beide Songs gleich laut, Limiter auf den Master, WAV und MP3.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 15 ist geschafft. Applaus.</label>
+</section>
+
+<section class="crate" id="rechte" aria-labelledby="rights-title">
+  <h2 id="rights-title">Ohne Netz? Lieber nicht</h2>
+  <div class="rights">
+    <div>
+      <h3>Doppelt geliehen</h3>
+      <p>Ein Mashup enthält meist zwei fremde Aufnahmen und zwei fremde Kompositionen. Zum Veröffentlichen brauchst du die Erlaubnis von allen Beteiligten, und die ist schwer zu bekommen.</p>
+    </div>
+    <div>
+      <h3>Automatisch erkannt</h3>
+      <p>Viele Plattformen erkennen fremde Aufnahmen und sperren sie. Auch ein Mashup ohne Einnahmen bleibt eine Veröffentlichung.</p>
+    </div>
+    <div>
+      <h3>Mit eigenem Netz</h3>
+      <p>Verbinde zwei eigene Tracks, dann gehört dir alles. Einen baust du in <a href="../Erster-Song/index.html">Station 2</a>.</p>
+      <p>Das hier ist eine Orientierung, keine Rechtsberatung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm">Handbuch: Automation Clips</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm">Handbuch: Werkzeugleiste, Tempo automatisieren</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: Playlist, Marken und Schneidewerkzeug</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm">Handbuch: Audio Clips</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_sampler.htm">Handbuch: Sampler-Kanal, Time stretching</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_trackprops.htm">Handbuch: EQ im Mixer-Track</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm">Handbuch: Fruity Filter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm">Handbuch: Fruity Delay 3</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm">Handbuch: Gross Beat</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Editionen und Testversion</a></li>
+      <li><a href="https://www.image-line.com/fl-studio/compare-editions/">Image-Line: Editionen im Vergleich</a></li>
+    </ul>
+    <p>Quintenzirkel und Kennungen wie 8A sind gängige Musiktheorie und DJ-Praxis. Die Grenzen beim Strecken und Verschieben sind Faustregeln. Der Rechner vergleicht nur Tonleitern, ob zwei Melodien zusammen klingen, entscheidet dein Ohr. Beide Songs sind berechnet, der Gesang hat keinen Text. In der deutschen Oberfläche heißen manche Menüs anders.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/songs.js"></script>
+<script src="scripts/acts.js"></script>
+<script src="scripts/voices.js"></script>
+<script src="scripts/decks.js"></script>
+<script src="scripts/act-player.js"></script>
+<script src="scripts/pose.js"></script>
+<script src="scripts/pair-rules.js"></script>
+<script src="scripts/pair-check.js"></script>
+<script src="scripts/mash-store.js"></script>
+<script src="scripts/curves.js"></script>
+<script src="scripts/phrase-game.js"></script>
+<script src="scripts/flat-trapeze.js"></script>
+<script src="scripts/trapeze-parts.js"></script>
+<script src="scripts/trapeze.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

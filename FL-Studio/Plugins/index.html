@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins in FL Studio</title>
+<meta name="description" content="Plugins in FL Studio verstehen: sechs Effekte als Tiere auf einem Pedalbrett, elf Tricks mit einer Stimme zum Anhören und alle mitgelieferten Plugins nach Edition.">
+<meta name="theme-color" content="#efa3a6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 11 von 15</p>
+    <h1>Plugins</h1>
+    <p class="lead">Sechs Tiere, sechs Effekte. Jedes macht mit einem Klang genau das, was sein Plugin in FL Studio macht.</p>
+    <p class="lead">Weck sie, lass sie schlafen und steck sie um. Der Ton läuft von links nach rechts durch alle, die wach sind.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view"><svg id="flat-board" viewBox="0 0 1200 250" aria-hidden="true"></svg></div>
+  </div>
+
+  <div class="controls">
+    <div class="pedal-info">
+      <p class="now" id="now" aria-live="polite"></p>
+      <p id="pedal-text"></p>
+      <p class="in-fl" id="pedal-plugin"></p>
+      <div class="pedal-knob">
+        <label class="slider"><span id="knob-label"></span><input type="range" id="knob" min="0" max="1"><output id="knob-value"></output></label>
+        <button type="button" class="chip" id="earlier">← früher</button>
+        <button type="button" class="chip" id="later">später →</button>
+      </div>
+    </div>
+    <div class="board-controls">
+      <ol class="choices" id="chain" aria-label="Pedale in der Reihenfolge, in der der Ton sie durchläuft"></ol>
+      <div class="play-row">
+        <button type="button" class="button play" data-sound="device" data-idle="Abspielen">Abspielen</button>
+        <div class="choices" id="boards" role="group" aria-label="Fertige Ketten"></div>
+      </div>
+      <div class="play-row">
+        <span>Was spielt?</span>
+        <div class="choices" id="sources" role="group" aria-label="Klangquelle"></div>
+        <label class="chip file-button"><input type="file" id="file" accept="audio/*">Eigene Datei</label>
+        <span id="file-name" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Pedal antippen weckt oder schläfert ein, zur Seite ziehen steckt es um, am Knopf ziehen stellt es ein.</span> Eine eigene Datei bleibt in diesem Browserfenster. <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="sorten" aria-labelledby="kinds-title">
+  <h2 id="kinds-title">Drei Sorten, drei Orte</h2>
+  <p class="section-lead">Ein Plugin ist ein kleines Programm im Programm. FL Studio bringt 121 davon mit, und jedes gehört zu einer dieser Sorten.</p>
+  <dl class="kinds">
+    <div><dt>Instrumente</dt><dd>machen aus Noten einen Klang. FLEX, FPC, 3x Osc.</dd><dd><b>Channel Rack</b>, jede Zeile ist ein Instrument</dd></div>
+    <div><dt>Effekte</dt><dd>verändern einen Klang, der schon da ist. EQ, Hall, Verzerrung.</dd><dd><b>Mixer</b>, in den Slots einer Spur</dd></div>
+    <div><dt>Werkzeuge</dt><dd>klingen selbst nicht. Sie messen, steuern oder verbinden andere Plugins.</dd><dd><b>Mixer oder Channel Rack</b>, je nach Werkzeug</dd></div>
+  </dl>
+  <ol class="signal" aria-label="Weg eines Klangs">
+    <li>Noten</li><li>Instrument</li><li>Slot 1</li><li>Slot 2</li><li>Regler der Spur</li><li>Master</li>
+  </ol>
+  <div class="notes">
+    <p><b>Im Slot oder als Send?</b> Im Slot arbeitet ein Effekt nur für seine Spur. Hall und Echo liegen oft auf einer eigenen Spur, an die mehrere andere etwas schicken. Dann stehen alle im selben Raum, und dein Rechner muss ihn nur einmal ausrechnen.</p>
+    <p><b>Presets sind erlaubt.</b> Fast jedes Plugin bringt fertige Einstellungen mit. Klick sie durch, bis dir etwas gefällt, und dreh dann an einem einzigen Regler. So lernst du ein Plugin am schnellsten kennen.</p>
+  </div>
+</section>
+
+<section class="lab" id="reihenfolge" aria-labelledby="order-title">
+  <h2 id="order-title">Die Reihenfolge macht den Klang</h2>
+  <div class="lab-intro">
+    <p>Jeder Effekt bekommt, was der davor übrig lässt. Dieselben zwei Tiere klingen deshalb oft völlig anders, wenn sie die Plätze tauschen.</p>
+    <p>Oft, aber nicht immer. Bei einem der drei Paare ist die Reihenfolge egal. Hör erst zu, dann klapp die Auflösung auf.</p>
+  </div>
+  <ul class="methods">
+    <li>
+      <h3>Igel und Fledermaus</h3>
+      <details><summary>Auflösung</summary><p>Erst verzerren, dann Hall: eine kratzige Stimme in einer sauberen Höhle. Andersherum verzerrt der Igel die Höhle gleich mit, und alles wird zu einer Wand.</p></details>
+      <div class="compare" role="group" aria-label="Verzerrung und Hall"><button type="button" class="chip" data-sound="order:dirt-first">Igel zuerst</button><button type="button" class="chip" data-sound="order:cave-first">Fledermaus zuerst</button></div>
+    </li>
+    <li>
+      <h3>Specht und Fledermaus</h3>
+      <details><summary>Auflösung</summary><p>Hackt der Specht zuerst, legt sich der Hall über die Lücken. Hackt er zuletzt, zerhackt er auch den Nachhall.</p></details>
+      <div class="compare" role="group" aria-label="Stottern und Hall"><button type="button" class="chip" data-sound="order:peck-first">Specht zuerst</button><button type="button" class="chip" data-sound="order:peck-last">Fledermaus zuerst</button></div>
+    </li>
+    <li>
+      <h3>Wal und Papageien</h3>
+      <details><summary>Auflösung</summary><p>Ob du vor oder nach dem Echo filterst, hörst du nicht. Beide behandeln leise und laute Töne genau gleich, darum dürfen sie tauschen. Verzerrer und Kompressoren tun das nicht.</p></details>
+      <div class="compare" role="group" aria-label="Filter und Echo"><button type="button" class="chip" data-sound="order:sieve-first">Wal zuerst</button><button type="button" class="chip" data-sound="order:sieve-last">Papageien zuerst</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="paper" id="stimme" aria-labelledby="voice-title">
+  <h2 id="voice-title">Elf Tricks mit einer Stimme</h2>
+  <div class="voice-start">
+    <p class="section-lead">Es singt immer dieselbe Zeile über denselben zwei Akkorden. Hör erst das Original, dann weißt du, was jeder Trick verändert.</p>
+    <button type="button" class="button" data-sound="trick:voice" data-idle="Original anhören">Original anhören</button>
+  </div>
+  <ul class="methods tricks">
+    <li>
+      <h3>Autotune <small>ab Producer</small></h3>
+      <p>Zieht jeden schiefen Ton auf den nächsten passenden. Ganz schnell eingestellt springt die Stimme von Ton zu Ton, das ist der bekannte Effekt.</p>
+      <p class="in-fl"><b>In FL:</b> Pitcher als ersten Effekt laden, Grundton und Tonleiter des Songs einstellen, <b>Correction Speed</b> auf schnell.</p>
+      <div class="compare" role="group" aria-label="Autotune"><button type="button" class="chip" data-sound="trick:offkey">schief</button><button type="button" class="chip" data-sound="trick:autotune">Autotune</button></div>
+    </li>
+    <li>
+      <h3>Neue Melodie <small>ab Signature</small></h3>
+      <p>Dieselbe Aufnahme, aber andere Töne. Nützlich, wenn der Text sitzt und die Melodie nicht.</p>
+      <p class="in-fl"><b>In FL:</b> NewTone zeigt jeden gesungenen Ton als Block. Block nach oben oder unten ziehen, dann das Ergebnis als Audio-Clip in die Playlist schicken.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:notes">neue Töne</button></div>
+    </li>
+    <li>
+      <h3>Chor aus einer Stimme <small>ab Producer</small></h3>
+      <p>Aus einer Aufnahme werden drei Stimmen, eine darüber und eine darunter.</p>
+      <p class="in-fl"><b>In FL:</b> in Pitcher <b>MIDI</b>, <b>Octaves</b> und <b>Harmonize</b> einschalten. Bis zu vier Töne spielst du ihm aus der Piano Roll eines Kanals mit <b>MIDI Out</b> zu, bei gleicher Port-Nummer.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:harmony">dreistimmig</button></div>
+    </li>
+    <li>
+      <h3>Höher singen <small>All Plugins</small></h3>
+      <p>Schiebst du alles nach oben, wird auch der Mund kleiner: Mickymaus. Bleiben die Resonanzen des Mundraums stehen, klingt es nach derselben Person.</p>
+      <p class="in-fl"><b>In FL:</b> Pitch Shifter, Reiter <b>Voice</b>. <b>Formant Correction</b> auf 0 % hält die Stimme natürlich, 100 % lässt sie mitwandern.</p>
+      <div class="compare" role="group" aria-label="Höher singen"><button type="button" class="chip" data-sound="trick:mickey">Mickymaus</button><button type="button" class="chip" data-sound="trick:high">natürlich</button></div>
+    </li>
+    <li>
+      <h3>Anderer Mensch, gleiche Töne <small>ab Producer</small></h3>
+      <p>Nur die Resonanzen wandern, die Melodie bleibt. Aus einer Stimme wird eine zweite.</p>
+      <p class="in-fl"><b>In FL:</b> in Pitcher am Regler <b>Gender</b> drehen.</p>
+      <div class="compare" role="group" aria-label="Andere Stimme"><button type="button" class="chip" data-sound="trick:small">heller</button><button type="button" class="chip" data-sound="trick:large">dunkler</button></div>
+    </li>
+    <li>
+      <h3>Vocoder <small>jede Edition</small></h3>
+      <p>Der Synthesizer spricht. Die Stimme liefert die Silben, die Töne kommen aus dem Akkord.</p>
+      <p class="in-fl"><b>In FL:</b> Fruity Vocoder, die Verkabelung steht <a href="#fl-studio">weiter unten</a>. Vocodex kann mehr, ab Producer.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:vocoder">Roboter</button></div>
+    </li>
+    <li>
+      <h3>Telefon <small>jede Edition</small></h3>
+      <p>Ohne Tiefen und Höhen bleibt ein kleiner Lautsprecher übrig. Gut für Intros oder die zweite Hälfte einer Strophe.</p>
+      <p class="in-fl"><b>In FL:</b> Fruity Parametric EQ 2, alles unter 450 Hz und über 3 kHz weg. Danach ein wenig Fruity Fast Dist.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:telephone">am Hörer</button></div>
+    </li>
+    <li>
+      <h3>Vocal Chops <small>jede Edition</small></h3>
+      <p>Silben ausschneiden und wie ein Instrument neu spielen.</p>
+      <p class="in-fl"><b>In FL:</b> Fruity Slicer zerlegt die Aufnahme und legt die Stücke auf Tasten. Slicex kann mehr, ab Producer.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:chops">zerhackt</button></div>
+    </li>
+    <li>
+      <h3>Stottern <small>ab Signature</small></h3>
+      <p>Das Ende der Zeile hängt fest. Setz es sparsam ein, einmal alle vier Takte reicht.</p>
+      <p class="in-fl"><b>In FL:</b> Gross Beat auf die Gesangsspur laden und die Presets der grünen <b>Time</b>-Slots durchklicken.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:stutter">st-st-stottern</button></div>
+    </li>
+    <li>
+      <h3>Rückwärts <small>jede Edition</small></h3>
+      <p>Die ganze Zeile von hinten, oder nur ihr Hall: Dann saugt es dich in die zweite Zeile hinein.</p>
+      <p class="in-fl"><b>In FL:</b> in den Kanal-Einstellungen unter „Vorberechnete Effekte“ <b>Rückwärts</b> einschalten. Für den Anlauf ein Wort mit viel Hall exportieren, umdrehen und vor das Original legen.</p>
+      <div class="compare" role="group" aria-label="Rückwärts"><button type="button" class="chip" data-sound="trick:reverse">ganz</button><button type="button" class="chip" data-sound="trick:swell">als Anlauf</button></div>
+    </li>
+    <li>
+      <h3>Echo auf dem letzten Wort <small>jede Edition</small></h3>
+      <p>Nur das Ende der Zeile hallt nach. Dazwischen bleibt die Stimme trocken und verständlich.</p>
+      <p class="in-fl"><b>In FL:</b> Fruity Delay 3 auf eine Send-Spur legen und den Send nur beim letzten Wort aufdrehen, mit einem Automation Clip.</p>
+      <div class="compare"><button type="button" class="chip" data-sound="trick:throw">mit Echo</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="crate" id="anfang" aria-labelledby="starter-title">
+  <h2 id="starter-title">Zwölf reichen für den Anfang</h2>
+  <p class="section-lead">Alle zwölf stecken in jeder Edition. Wer sie kennt, braucht lange nichts anderes.</p>
+  <ul class="starter">
+    <li><b>FLEX</b> Fertige Sounds für Bass, Flächen und Melodien</li>
+    <li><b>FPC</b> Drums auf Pads</li>
+    <li><b>Channel Sampler</b> Macht aus jedem Sample ein Instrument</li>
+    <li><b>FL Keys</b> Klavier zum Komponieren</li>
+    <li><b>3x Osc</b> Klein genug, um Synthesizer zu verstehen</li>
+    <li><b>Fruity Parametric EQ 2</b> Schafft Platz zwischen den Spuren</li>
+    <li><b>Fruity Compressor</b> Macht Lautes und Leises gleichmäßiger</li>
+    <li><b>Fruity Limiter</b> Schützt den Master und pumpt per Sidechain</li>
+    <li><b>Fruity Reeverb 2</b> Der Hall</li>
+    <li><b>Fruity Delay 3</b> Das Echo</li>
+    <li><b>Fruity Filter</b> Für Anläufe und Übergänge</li>
+    <li><b>Soundgoodizer</b> Ein Regler, sofort dichter. Sparsam nehmen</li>
+  </ul>
+  <h3>So stecken viele ihre Slots</h3>
+  <p class="section-lead">Zum Loslegen, nicht zum Auswendiglernen. Was gestrichelt ist, liegt besser auf einer Send-Spur.</p>
+  <dl class="chains">
+    <div><dt>Gesang</dt><dd><span>Parametric EQ 2</span><span>Compressor</span><span class="is-send">Reeverb 2</span><span class="is-send">Delay 3</span></dd></div>
+    <div><dt>Drums</dt><dd><span>Parametric EQ 2</span><span>Compressor</span><span>etwas Blood Overdrive</span></dd></div>
+    <div><dt>Bass</dt><dd><span>Parametric EQ 2</span><span>wenig Blood Overdrive</span><span>Limiter, Sidechain von der Kick</span></dd></div>
+    <div><dt>Fläche</dt><dd><span>Parametric EQ 2, Tiefen weg</span><span>Chorus</span><span class="is-send">Reeverb 2</span></dd></div>
+    <div><dt>Master</dt><dd><span>Parametric EQ 2, nur ein Hauch</span><span>Limiter, immer zuletzt</span></dd></div>
+  </dl>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Anleitung für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Plugin laden</h3>
+      <ul>
+        <li><b>Instrument:</b> unten im Channel Rack auf <b>+</b> klicken und eines wählen.</li>
+        <li><b>Effekt:</b> mit <kbd>F9</kbd> den Mixer öffnen, die Spur anklicken und rechts im leeren Slot auf den Pfeil.</li>
+        <li>Eine Spur hat 25 Slots. Der Ton läuft von oben nach unten durch.</li>
+        <li>Läuft das Instrument noch auf den Master? Kanal und Spur auswählen, dann <kbd data-windows="Strg">Cmd</kbd> <kbd>L</kbd>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Reihenfolge ändern</h3>
+      <ul>
+        <li>Den Effekt im Slot anfassen und an die neue Stelle ziehen.</li>
+        <li>Oder mit der Maus darauf zeigen und mit <kbd>Shift</kbd> am Mausrad drehen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Mit und ohne vergleichen</h3>
+      <ul>
+        <li>Der <b>FX master switch</b> der Spur schaltet alle Effekte auf einmal aus und wieder ein.</li>
+        <li>Der Knopf rechts am Slot regelt, wie viel vom Effekt durchkommt. Lass ihn auf 100 % und mische lieber im Plugin selbst, sonst kann es dünn klingen.</li>
+        <li>Lauter wirkt immer besser. Gleich die Lautstärke an, bevor du urteilst.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Presets benutzen</h3>
+      <ul>
+        <li>Im Menü des Plugin-Fensters steht <b>Presets</b> mit den fertigen Einstellungen.</li>
+        <li><b>Save presets as</b> sichert deine eigene. Du findest sie später im Browser wieder.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Sidechain: Kick drückt den Bass weg</h3>
+      <ul>
+        <li>Fruity Limiter auf die Bassspur laden, Reiter <b>COMP</b>.</li>
+        <li>Die Kickspur auswählen. Dann unten an der Bassspur mit rechts auf den Send-Schalter klicken und <b>Sidechain to this track</b> wählen.</li>
+        <li>Im Limiter mit rechts auf <b>SIDECHAIN</b> klicken und die Kickspur wählen.</li>
+        <li><b>THRESH</b> senken und <b>RATIO</b> erhöhen, bis der Bass bei jeder Kick hörbar nachgibt.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Vocoder verkabeln</h3>
+      <ul>
+        <li>Fruity Vocoder auf eine eigene Mixerspur laden, nicht auf den Master.</li>
+        <li>Stimme und Synthesizer beide auf diese Spur schicken.</li>
+        <li>Am Kanal die Stimme ganz nach links, den Synthesizer ganz nach rechts drehen. Links steuert, rechts klingt.</li>
+        <li>Nimm eine breite Fläche als Synthesizer. Etwas Rauschen dazu macht S und T verständlich.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Plugins anderer Hersteller</h3>
+      <ul>
+        <li>Mit dem Installer des Herstellers installieren und den vorgeschlagenen Ordner lassen.</li>
+        <li><b>Options › File settings › Manage plugins</b> öffnen, <b>Verify plugins</b> einschalten und <b>Find installed plugins</b> starten.</li>
+        <li>Neue Plugins liegen danach im Browser unter <b>Plugin database › Installed</b>, jeweils im Ordner <b>New</b>.</li>
+        <li><b>FL Cloud Plugins</b> sind für alle Kunden kostenlos, mit Abo kommen weitere dazu.</li>
+        <li>Finger weg von gecrackten Plugins. Sie sind nicht erlaubt und oft steckt Schadsoftware darin.</li>
+        <li data-only="macOS">Auf dem Mac gehen VST, AU und CLAP. Willst du Projekte mit Windows tauschen, nimm die VST-Fassung.</li>
+        <li data-only="Windows">Unter Windows gehen VST und CLAP. AU gibt es nur auf dem Mac.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Testversion ohne böse Überraschung</h3>
+      <ul>
+        <li>Beim Start wählst du, welche Edition du testest. Nimm die, die du kaufen willst, dann gewöhnst du dich an nichts Fremdes.</li>
+        <li>Speichern und exportieren geht, wieder öffnen erst nach dem Kauf. Exportier deshalb immer auch eine Hörfassung.</li>
+        <li>Plugins, die nicht zu deiner Edition gehören, werden beim nächsten Öffnen zu leeren Slots. Speicherst du dann noch einmal, sind ihre Einstellungen endgültig weg.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="catalog" id="katalog" aria-labelledby="catalog-title">
+  <h2 id="catalog-title">Alle zum Nachschlagen</h2>
+  <p class="section-lead">Jeder Name führt zur Handbuchseite. Blass ist, was in deiner Edition fehlt. Die Liste zählt etwas anders als Image-Line, zum Beispiel stehen die sieben VFX-Werkzeuge hier in einer Zeile.</p>
+  <div class="catalog-bar">
+    <label class="search"><span>Suchen</span><input type="search" id="search" placeholder="Hall, Bass, Gross Beat …" autocomplete="off"></label>
+    <div class="choices" id="kinds" role="group" aria-label="Sorte"></div>
+    <div class="switch" id="editions" role="radiogroup" aria-label="Edition"></div>
+  </div>
+  <p id="edition-text"></p>
+  <p id="count" aria-live="polite"></p>
+  <div id="catalog-list"></div>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt dein Zoo</h2>
+  <p class="section-lead">Acht kleine Aufgaben in FL Studio, jede dauert ein paar Minuten. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Instrument und Effekt laden</b> Ein FLEX im Channel Rack, ein Hall in seiner Mixerspur.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Plätze tauschen</b> Blood Overdrive und Reeverb 2 auf eine Spur. Beide Reihenfolgen anhören.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Filter öffnen</b> Den Cutoff von Fruity Filter über acht Takte automatisieren.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Einen Raum teilen</b> Hall auf eine Send-Spur legen und zwei Spuren dorthin schicken.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Kick und Bass trennen</b> Sidechain einrichten, bis der Bass Platz macht.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Jemanden anrufen</b> Eine Stimme oder ein Sample nach Telefon klingen lassen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Eigenes Preset sichern</b> Eine Einstellung, die dir gefällt, unter deinem Namen speichern.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Ausmisten</b> In einem Projekt jeden Effekt aus- und einschalten. Was du nicht hörst, fliegt raus.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 11 ist geschafft. Das Arpeggio gehört jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_editions.htm">Handbuch: FL Studio Editions Compared</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: FL Studio Editions &amp; Features</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm">Handbuch: Mixer Explained</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/wrapper.htm">Handbuch: Plugin Wrapper</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm">Handbuch: Installing Plugins</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm">Handbuch: Pitcher</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm">Handbuch: NewTone</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitch%20Shifter.htm">Handbuch: Pitch Shifter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Vocoder.htm">Handbuch: Fruity Vocoder</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm">Handbuch: Gross Beat</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm">Handbuch: Fruity Limiter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm">Handbuch: Fruity Filter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Chorus.htm">Handbuch: Fruity Chorus</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_sampler.htm">Handbuch: Sampler-Kanal</a></li>
+    </ul>
+    <p>Starter-Set, Ketten und Frequenzen sind Erfahrungswerte, keine Handbuch-Vorgaben. Die Effekte dieser Seite sind im Browser nachgebaut und klingen nicht genau wie die Plugins von FL Studio. Bei Autotune, Tonhöhe, Chor und Stimmfarbe singt die berechnete Stimme die Zeile neu, statt eine Aufnahme zu verbiegen. Echte Plugins hinterlassen dabei mehr Spuren.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/backing.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/audio-file.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/pedals.js"></script>
+<script src="scripts/sources.js"></script>
+<script src="scripts/effects.js"></script>
+<script src="scripts/effect-chain.js"></script>
+<script src="scripts/voice-tricks.js"></script>
+<script src="scripts/animal-parts.js"></script>
+<script src="scripts/board-parts.js"></script>
+<script src="scripts/pedalboard.js"></script>
+<script src="scripts/flat-board.js"></script>
+<script src="scripts/catalog.js"></script>
+<script src="scripts/catalog-view.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

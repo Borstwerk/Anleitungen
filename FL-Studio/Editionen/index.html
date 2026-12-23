@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editionen: Welches FL Studio brauchst du?</title>
+<meta name="description" content="Fruity, Producer, Signature oder All Plugins? Vier singende Matroschkas zeigen, was jede Edition von FL Studio dazubringt. Mit Ziel-Wähler, Preisen und Hinweisen zur Testversion.">
+<meta name="theme-color" content="#b99fb0">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Zum Nachschlagen</p>
+    <h1 aria-label="Editionen">Edi&shy;<wbr>tionen</h1>
+    <p class="lead">FL Studio gibt es in vier Größen, und jede steckt in der nächsten. Was die Kleine kann, können die Großen auch.</p>
+    <p class="lead">Klick eine Puppe an und hör, was sie dazubringt.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-dolls" role="group" aria-label="Edition wählen"></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk readout" aria-live="polite">
+      <p class="now" id="edition-name"></p>
+      <p id="edition-text"></p>
+      <p id="edition-price"></p>
+    </div>
+    <div class="desk">
+      <div class="switch" id="editions" role="radiogroup" aria-label="Edition"></div>
+      <div class="play-row">
+        <button type="button" class="button play" id="play">Singen lassen</button>
+        <button type="button" class="chip" id="nest"></button>
+      </div>
+      <p id="edition-part"></p>
+    </div>
+    <p class="hint"><span class="only-3d">Zum Drehen neben den Puppen ziehen.</span> Das Lied ist ein Vergleich, keine Aufnahme aus FL Studio.</p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="ziele" aria-labelledby="goals-title">
+  <div class="goal-layout">
+    <div>
+      <h2 id="goals-title">Was hast du vor?</h2>
+      <p class="section-lead">Hak an, was du wirklich machen willst. Daraus ergibt sich die kleinste Edition, die alles davon kann.</p>
+      <div id="goals"></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <p>Du brauchst mindestens</p>
+      <p class="verdict-name" id="verdict-name"></p>
+      <p id="verdict-price"></p>
+      <div id="verdict-reason"></div>
+      <button type="button" class="button" id="show-verdict">Auf der Bühne zeigen</button>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="inhalt" aria-labelledby="content-title">
+  <div class="lab-intro">
+    <h2 id="content-title">Was jede Größe dazubringt</h2>
+    <div>
+      <p class="section-lead">Jede Spalte nennt nur das Neue. Alles links davon ist auch dabei.</p>
+      <p class="section-lead">Fast jedes Plugin kannst du auch einzeln kaufen. Fehlt dir nur eins, lohnt sich ein Blick auf beide Preise.</p>
+    </div>
+  </div>
+  <div class="additions" id="additions"></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Editionen in Zahlen">
+    <table id="numbers">
+      <caption>In Zahlen</caption>
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Wozu die einzelnen Plugins gut sind, steht im <a href="../Plugins/index.html#katalog">Katalog der Station Plugins</a>.</p>
+</section>
+
+<section id="lernpfad" aria-labelledby="course-title">
+  <h2 id="course-title">Welche Edition brauchen diese Stationen?</h2>
+  <div class="course">
+    <article>
+      <h3>Fruity genügt</h3>
+      <p>Für die Stationen 1 bis 8, von Grundkurs bis Genre-Projekte, und für Mischen und Mastern.</p>
+    </article>
+    <article>
+      <h3>Ab Producer</h3>
+      <p>Für <a href="../Aufnahme/index.html">Stimme aufnehmen</a>, <a href="../Gesang-bearbeiten/index.html">Gesang bearbeiten</a>, <a href="../Remix/index.html">Remix</a> und <a href="../Mashup/index.html">Mashup</a>. Beim <a href="../Sampling/index.html">Sampling</a> brauchst du Producer nur für Slicex, mit Fruity Slicer kommst du auch weit.</p>
+    </article>
+    <article>
+      <h3>Nichts zwingend darüber</h3>
+      <p>NewTone und Gross Beat aus Signature kommen vor, sind aber Zugaben. Die Station <a href="../Plugins/index.html">Plugins</a> stellt Werkzeuge aus allen vier Größen vor. Zum Mitmachen reicht auch die Testversion.</p>
+    </article>
+  </div>
+</section>
+
+<section class="paper" id="preise" aria-labelledby="price-title">
+  <h2 id="price-title">Bezahlen und wechseln</h2>
+  <p class="section-lead">Preise ändern sich, und Aktionen enden. Schau vor dem Kauf auf die <a id="price-source">Preisseite von Image-Line</a>.</p>
+  <table id="prices">
+    <caption>Einmaliger Preis am <span id="price-date"></span></caption>
+    <thead><tr><th scope="col">Edition</th><th scope="col">Jetzt</th><th scope="col">Regulär</th><th scope="col">Mehr als die Größe davor</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="rules">
+    <article>
+      <h3>Updates kosten nichts</h3>
+      <p>Du kaufst einmal und bekommst jede künftige Version deiner Edition. Nicht dabei sind der Wechsel in eine größere Edition, einzeln verkaufte Plugins und neue Plugins, die nur in größere Editionen kommen.</p>
+    </article>
+    <article>
+      <h3>Größer werden geht später</h3>
+      <p>Laut Image-Line zahlst du beim Wechsel nur den Unterschied. Welcher Preis dann gilt, siehst du angemeldet im Shop. Ob ein Wechsel nach der Aktion teurer wird, steht nirgends ausdrücklich.</p>
+    </article>
+    <article>
+      <h3>Eine Lizenz für Mac und Windows</h3>
+      <p>Wechselst du den Computer oder das System, nimmst du sie mit. FL Studio gibt es nicht im Abo, FL Cloud schon: Die kostenlose Stufe ist immer dabei, Plus und Pro kosten monatlich.</p>
+    </article>
+    <article>
+      <h3>In zwölf Raten</h3>
+      <p>„Rent-to-Own“ gibt es ab Producer. Nach der zwölften Zahlung gehört dir die Lizenz. Es kostet insgesamt mehr, weil FL Cloud Plus dazugehört. Dieses Abo läuft danach zum normalen Preis weiter, bis du es kündigst. Brichst du vorher ab, wird FL Studio wieder zur Testversion. Geld gibt es nicht zurück, aber deine Zahlungen zählen weiter, falls du später fortsetzt.</p>
+    </article>
+    <article>
+      <h3>Schule und Studium</h3>
+      <p>Für Lernende und Lehrende gibt es Signature vergünstigt, aber nur bei Händlern. Deine Musik darfst du mit dieser Lizenz nicht kommerziell nutzen.</p>
+    </article>
+  </div>
+</section>
+
+<section id="testen" aria-labelledby="trial-title">
+  <h2 id="trial-title">Erst testen, dann kaufen</h2>
+  <ol class="trial">
+    <li><h3>Stell die Größe ein</h3><p>Beim Start wählst du, welche Edition du testest. Nimm die, die du kaufen willst. Dann merkst du früh, ob etwas fehlt.</p></li>
+    <li><h3>Exportier, bevor du schließt</h3><p>Speichern geht, wieder öffnen erst nach dem Kauf. Eine WAV oder MP3 kannst du dir vorher ziehen.</p></li>
+    <li><h3>Achte auf das Warnfenster</h3><p>Meldet FL Studio beim Speichern Plugins im Testmodus, gehören sie nicht zu deiner Edition. Beim nächsten Öffnen sind ihre Plätze leer. Speicherst du dann noch einmal, sind die Einstellungen weg.</p></li>
+    <li><h3>Schalt frei</h3><p>Du musst nichts neu installieren. Melde dich in FL Studio mit deinem Image-Line-Konto an. Deine Testprojekte öffnen sich danach wieder.</p></li>
+  </ol>
+  <p class="note">Mehr dazu, mit einem Schloss zum Ausprobieren: <a href="../Projekte-organisieren/index.html">Projekte organisieren</a>.</p>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Hinweise</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio/pricing">Image-Line: Preise</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_editions.htm">Handbuch: Editionen im Vergleich</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Editionen und Testversion</a></li>
+      <li><a href="https://www.image-line.com/fl-studio/lifetime-free-updates">Image-Line: Lifetime Free Updates</a></li>
+      <li><a href="https://www.image-line.com/fl-studio/pricing/rent-to-own">Image-Line: Rent-to-Own</a> und <a href="https://www.image-line.com/legal/rent-to-own">Bedingungen</a></li>
+      <li><a href="https://www.image-line.com/academic-educational-licenses">Image-Line: Bildungslizenzen</a></li>
+    </ul>
+    <p>Die Tabelle im Handbuch ist vom 6. Dezember 2026. Was welche Station braucht, ist eine eigene Einschätzung. Diese Seite verkauft nichts und bekommt für keinen Link Geld.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/prices.js"></script>
+<script src="scripts/editions.js"></script>
+<script src="scripts/goals.js"></script>
+<script src="scripts/edition-store.js"></script>
+<script src="scripts/nesting.js"></script>
+<script src="scripts/choir.js"></script>
+<script src="scripts/doll-shape.js"></script>
+<script src="scripts/doll-parts.js"></script>
+<script src="scripts/doll-choir.js"></script>
+<script src="scripts/flat-dolls.js"></script>
+<script src="scripts/tables.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

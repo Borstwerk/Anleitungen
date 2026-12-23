@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekte organisieren in FL Studio</title>
+<meta name="description" content="Pack einen Koffer pro Song: Was in der Projektdatei steckt, was fehlt, wenn du umziehst, und wie du Namen, Backups und Exporte in FL Studio in Ordnung hältst.">
+<meta name="theme-color" content="#f0e2c4">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 2 von 15</p>
+    <h1><span>Projekte</span><span>organisieren</span></h1>
+    <p class="lead">Ein Song ist ein Koffer. In der Projektdatei steht nur, wo deine Samples liegen. Einpacken musst du sie selbst.</p>
+    <p class="lead">Starte den Song und schick ihn auf Reisen. Du hörst, was du vergessen hast.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view">
+      <div class="flat-case" id="flat-case" role="group" aria-label="Koffer packen"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <div class="play-row">
+        <button type="button" class="button play" id="play" aria-pressed="false">Abspielen</button>
+        <button type="button" class="button" id="pack-all">Alles einpacken</button>
+        <button type="button" class="button" id="go-home" hidden>Zurück nach Hause</button>
+      </div>
+      <div class="choices only-3d" id="items" role="group" aria-label="Einpacken"></div>
+    </div>
+    <div class="desk">
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="choices" id="trips" role="group" aria-label="Wohin geht die Reise?"></div>
+      <div class="extras">
+        <label class="check"><input type="checkbox" id="has-export"> WAV fürs Handgepäck</label>
+        <label class="check"><input type="checkbox" id="is-installed"> Plugin auch am Ziel installiert</label>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Zieh neben dem Koffer, um ihn zu drehen.</span> <span class="keyboard-hint">Leertaste: Start und Stopp. Tasten 1 bis 3: ein- und auspacken.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="koffer" aria-labelledby="case-title">
+  <h2 id="case-title">Ein Koffer pro Song</h2>
+  <div class="lesson">
+    <div>
+      <p>Die Projektdatei endet auf <b>.flp</b>. Darin stehen Noten, Mixer und alle Einstellungen. Samples und Aufnahmen sind nicht dabei, nur ihr Speicherort.</p>
+      <p>Beim Öffnen sieht FL Studio zuerst dort nach, dann in allen Ordnern, die du dem Browser gezeigt hast. Liegt ein Sample nirgends, bleibt die Spur stumm.</p>
+      <p>Mit einem <b>Projektordner</b> bekommt jeder Song seinen eigenen Koffer mit drei Fächern.</p>
+    </div>
+    <div class="folder" role="img" aria-label="Ordner Sommernacht mit der Projektdatei Sommernacht.flp und den Unterordnern Audio, Renders und Backups">
+      <b class="folder-name">Sommernacht</b>
+      <p class="folder-file"><b>Sommernacht.flp</b> Noten, Mixer, Einstellungen</p>
+      <p><b>Audio</b> Aufnahmen und Samples</p>
+      <p><b>Renders</b> fertige Exporte</p>
+      <p><b>Backups</b> Sicherungen</p>
+    </div>
+  </div>
+  <div class="fl-intro">
+    <h3>So packst du in FL Studio</h3>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <ol class="steps-list">
+    <li><h4>Vorlage öffnen</h4><p><b>File › New from template</b>. Hast du ein Lieblings-Setup mit Mixer und Instrumenten, sichere es mit <b>File › Save as template</b>. Dann steht es im selben Menü.</p></li>
+    <li><h4>Koffer anlegen</h4><p>In <b>Options › Project general settings</b> beim <b>Data folder</b> die Option <b>Store relative to the project file</b> wählen. Das Handbuch nennt das die sauberste Lösung auf Dauer.</p></li>
+    <li><h4>Erst speichern, dann aufnehmen</h4><p><kbd>Umschalt</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>S</kbd>. Ab jetzt landen Aufnahmen und Schnitte beim Song statt im Sammelordner.</p></li>
+    <li><h4>Samples einpacken</h4><p>In denselben Einstellungen: <b>Copy used samples to the project folder</b>. Das holt auch, was du aus Downloads oder vom Stick gezogen hast. Mach das am Ende noch einmal.</p></li>
+    <li><h4>Notizzettel schreiben</h4><p><kbd>F11</kbd> öffnet <b>Project info</b> für Titel, Genre und Text. Schreib dazu, was du als Nächstes vorhattest.</p></li>
+    <li><h4>Eigene Ordner zeigen</h4><p>Zieh deinen Sample-Ordner aus <span data-only="macOS">dem Finder</span><span data-only="Windows">dem Explorer</span> in den Browser von FL Studio. Nur was dort steht, findet die Suche mit <kbd data-windows="Strg">Cmd</kbd> <kbd>F</kbd>.</p></li>
+  </ol>
+  <div class="warning">
+    <h3>Nicht in iCloud, OneDrive oder Dropbox</h3>
+    <p>FL Studio sammelt deine Daten im <b>User data folder</b>, normalerweise unter Dokumente › Image-Line. Das Handbuch warnt davor, ihn in einen Cloud-Ordner, auf einen Stick oder ins Netzwerk zu legen. Solche Dienste sperren oder verschieben Dateien, während FL Studio damit arbeitet. Bei neuen Macs und Windows-Rechnern liegt „Dokumente“ oft selbst in der Cloud. Prüf den Pfad in <b>Options › File settings</b>.</p>
+  </div>
+</section>
+
+<section class="crate" id="schloss" aria-labelledby="lock-title">
+  <h2 id="lock-title">Die Testversion hat ein Schloss</h2>
+  <div class="lesson">
+    <div>
+      <p>In der Testversion kannst du alles ausprobieren und auch speichern. <b>Wieder öffnen</b> lässt sich ein gespeichertes Projekt erst nach dem Kauf.</p>
+      <p>Der Klang kommt trotzdem heraus: <b>WAV, MP3, OGG und MIDI</b> darfst du exportieren. Ein Abo bei FL Cloud öffnet das Schloss nicht.</p>
+    </div>
+    <div class="in-studio">
+      <h3>So arbeitest du damit</h3>
+      <ul>
+        <li>Bau einen Song möglichst in einer Sitzung. FL Studio darf offen bleiben, während der Computer schläft.</li>
+        <li>Exportiere, bevor du schließt: <a href="#handgepaeck">Mix, Einzelspuren und MIDI</a>.</li>
+        <li>Speichere trotzdem. Nach dem Kauf geht das Projekt wieder auf.</li>
+        <li>Welche Edition passt, steht unter <a href="../Editionen/index.html">Editionen</a>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="plugin-lab">
+    <div>
+      <h3>Das Testplugin und der zweite Klick</h3>
+      <p>Auch mit gekauftem FL Studio läuft ein Plugin nur als Testversion, wenn es nicht zu deiner Edition gehört. Dann kann ein einziges Speichern deine Einstellungen löschen. Finde heraus, wann.</p>
+      <div class="choices">
+        <button type="button" class="chip" data-plugin-step="save">Speichern</button>
+        <button type="button" class="chip" data-plugin-step="reopen">Schließen und neu öffnen</button>
+        <button type="button" class="chip" data-plugin-step="buy">Plugin kaufen</button>
+        <button type="button" class="text-button" id="plugin-restart">Von vorn</button>
+      </div>
+      <p class="plugin-text" id="plugin-text" aria-live="polite"></p>
+    </div>
+    <dl class="plugin-places">
+      <div><dt>Im Programm</dt><dd id="plugin-slot"></dd></div>
+      <div><dt>In der Datei</dt><dd id="plugin-file"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="paper" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">Namen, die du wiederfindest</h2>
+  <div class="lesson">
+    <div>
+      <p>„Beat neu 3 final“ sagt dir in einem Jahr nichts mehr. Leg ein Schema fest und bleib dabei. Was vorne steht, bestimmt die Reihenfolge im Ordner.</p>
+      <p>Den Anhänger am Koffer oben beschriftest du hier gleich mit.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li><kbd data-windows="Strg">Cmd</kbd> <kbd>N</kbd> speichert eine <b>neue Version</b>: Aus Song wird Song_2, dann Song_3. Das Original bleibt, wie es war.</li>
+        <li>Mach das vor jeder großen Änderung, etwa vor einem neuen Arrangement oder dem Mix.</li>
+        <li><kbd data-windows="Alt">Option</kbd> <kbd>1</kbd> öffnet das zuletzt benutzte Projekt.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="name-lab">
+    <div class="name-form">
+      <label>Song<input type="text" id="name-title" maxlength="40" autocomplete="off"></label>
+      <label>Tempo und Tonart<input type="text" id="name-info" maxlength="20" autocomplete="off"></label>
+      <div class="choices" id="name-stages" role="group" aria-label="Stand"><span>Stand</span></div>
+      <div class="choices" id="name-orders" role="group" aria-label="Reihenfolge"><span>Reihenfolge</span></div>
+      <button type="button" class="button" id="add-version">Neue Version speichern</button>
+    </div>
+    <div>
+      <p class="name-result" id="name-result" aria-live="polite"></p>
+      <ol class="name-files" id="name-files" aria-label="So sortiert sich dein Ordner"></ol>
+    </div>
+  </div>
+  <p class="note">Umlaute, Leerzeichen und Sonderzeichen ersetzt das Schema, weil manche Programme und Server darüber stolpern.</p>
+</section>
+
+<section class="crate" id="sicherung" aria-labelledby="backup-title">
+  <h2 id="backup-title">Wenn FL Studio abstürzt</h2>
+  <div class="lesson">
+    <div>
+      <p>FL Studio sichert von selbst, aber nur so oft, wie du es einstellst. Und in drei der sechs Stufen wartet es, <b>solange der Song läuft</b>.</p>
+      <p>Stell eine Stufe ein und lass es abstürzen.</p>
+    </div>
+    <div class="in-studio">
+      <h3>In FL Studio</h3>
+      <ul>
+        <li><b>Options › File settings</b>, Abschnitt <b>Backup</b>. Für den Anfang passt <b>Frequently</b>.</li>
+        <li>Nach einem Absturz: <b>File › Revert to last backup</b>. Ältere Stände stehen im Browser im Ordner <b>Backup</b>.</li>
+        <li>Mit <b>Save to the project data folder if there is one</b> liegen die Sicherungen beim Song.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="choices" id="backup-levels" role="group" aria-label="Automatische Backups"></div>
+  <div class="backup-lab">
+    <div class="timeline-frame"><div class="timeline" id="timeline" aria-hidden="true"></div></div>
+    <div class="lab-bar">
+      <label class="slider"><span>Absturz nach</span><input type="range" id="crash" min="0" max="60" value="38"><output id="crash-value"></output></label>
+      <label class="check"><input type="checkbox" id="was-playing"> Der Song lief die letzten 12 Minuten</label>
+    </div>
+    <p class="backup-loss" id="backup-loss" aria-live="polite"></p>
+    <p id="backup-note"></p>
+  </div>
+  <div class="rules">
+    <div><b>3</b><p><strong>Kopien</strong> von jedem Song, der dir wichtig ist. Das Original zählt mit.</p></div>
+    <div><b>2</b><p><strong>Geräte</strong>, etwa dein Computer und eine externe Festplatte. <span data-only="macOS">Time Machine</span><span data-only="Windows">Der Dateiversionsverlauf</span> kann das übernehmen.</p></div>
+    <div><b>1</b><p><strong>Kopie außer Haus</strong>. FL Cloud nimmt sie mit <b>File › Save and back up to FL Cloud</b>. Gleicher Name überschreibt dort die alte Fassung.</p></div>
+  </div>
+</section>
+
+<section class="paper" id="handgepaeck" aria-labelledby="export-title">
+  <h2 id="export-title">Handgepäck: exportieren</h2>
+  <p class="section-lead">Ein Export spielt überall, auch ohne FL Studio und noch in zehn Jahren. Ein Ersatz für das Projekt ist er nicht, umbauen lässt er sich kaum. Kreuz an, was du vorhast.</p>
+  <div class="export-lab">
+    <div class="plans" id="plans" role="group" aria-label="Was hast du vor?"></div>
+    <div>
+      <ul class="exports" id="exports" aria-live="polite"></ul>
+      <p class="note" id="trial-note" hidden>In der Testversion nennt das Handbuch nur WAV, MP3, OGG und MIDI als Export. Eine ZIP mit Projektdatei könntest du dort auch erst nach dem Kauf öffnen.</p>
+    </div>
+  </div>
+  <p class="note">Alle Exporte stehen unter <b>File › Export</b>.</p>
+</section>
+
+<section class="paper" id="ausmisten" aria-labelledby="tidy-title">
+  <h2 id="tidy-title">Ausmisten</h2>
+  <p class="section-lead">Mit der Zeit sammeln sich alte Takes und leere Kanäle. Unter <b>Tools › Macros</b> gibt es Helfer. Speicher vorher eine neue Version.</p>
+  <table class="macros">
+    <thead><tr><th scope="col">Makro</th><th scope="col">Macht</th><th scope="col">Pass auf</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Select unused channels</th><td>Markiert alle Kanäle ohne Noten. Löschen musst du selbst.</td><td>Es sieht nur nach Noten. Prüf vor dem Löschen, ob ein Kanal als Audio-Clip in der Playlist liegt.</td></tr>
+      <tr><th scope="row">Purge unused audio clips</th><td>Entfernt Audio-Clips, die weder Noten haben noch in der Playlist liegen.</td><td>Auch alte Takes sind dann aus dem Projekt verschwunden.</td></tr>
+      <tr><th scope="row">Remove all Edison instances</th><td>Löscht jedes Edison im Mixer. Dessen Aufnahmen machen die Projektdatei groß.</td><td>Zieh erst alles Brauchbare aus Edison in die Playlist.</td></tr>
+      <tr><th scope="row">Delete unused files and save project</th><td>Löscht unbenutzte Dateien aus dem Projektordner und speichert.</td><td>Teilen sich zwei Projekte einen Ordner, können dem anderen danach Dateien fehlen. Noch ein Grund für einen Koffer pro Song.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Koffer packen</h2>
+  <p class="section-lead">Einmal einrichten, dann läuft es nebenbei. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Testversion verstanden</b> Du exportierst, bevor du schließt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Musikordner angelegt</b> Ein Ordner für alle Songs, außerhalb der Cloud.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Projektordner eingestellt</b> Data folder auf „Store relative to the project file“.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Eigene Vorlage gespeichert</b> Dein Lieblings-Setup steht unter „New from template“.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Sample-Ordner im Browser</b> Du findest ein eigenes Sample über die Suche.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Backup auf Frequently</b> Und einmal nachgesehen, wo die Sicherungen liegen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Zweite Kopie läuft</b> Auf einer Festplatte oder einem anderen Gerät.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Namensschema festgelegt</b> Drei alte Projekte sind schon umbenannt.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 2 ist geschafft. Der Koffer ist gepackt.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Editionen und Testversion</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm">Handbuch: File-Menü</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm">Handbuch: Project general settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm">Handbuch: File settings, Backup und User data folder</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm">Handbuch: Browser und Projektdateien</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm">Handbuch: Export</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm">Handbuch: Tools und Makros</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Tastenkürzel</a></li>
+    </ul>
+    <p>Menünamen stehen hier englisch wie im Handbuch, in der deutschen Oberfläche heißen manche anders. Der Koffer vereinfacht: Er kennt nur Plugins, die nicht zu FL Studio gehören, und nimmt an, dass ein leerer Computer kein einziges deiner Samples hat. Die Rechnung zum Absturz zählt keine Backups vor riskanten Schritten mit. Ob „Very frequently“ auch bei laufendem Song sichert, sagt das Handbuch nicht ausdrücklich. Namensschema und 3-2-1-Regel sind Empfehlungen, keine Vorgaben von Image-Line.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/luggage.js"></script>
+<script src="scripts/project-store.js"></script>
+<script src="scripts/case-player.js"></script>
+<script src="scripts/case-items.js"></script>
+<script src="scripts/case-parts.js"></script>
+<script src="scripts/suitcase.js"></script>
+<script src="scripts/flat-case.js"></script>
+<script src="scripts/plugin-lab.js"></script>
+<script src="scripts/name-lab.js"></script>
+<script src="scripts/backup-lab.js"></script>
+<script src="scripts/export-list.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

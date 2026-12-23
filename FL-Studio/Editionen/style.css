@@ -1,0 +1,101 @@
+/* „Editionen“: Puppen, Ziele, Neuzugänge und Preise. Alles Übrige steht in shared/guide.css. */
+body { --plum: #b99fb0; --page: var(--plum); }
+
+/* ---------- Bühne ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(270px, 0.55fr) minmax(0, 1.45fr); } }
+h1 { font-size: clamp(70px, 9.4vw, 176px); }
+.controls { align-items: start; }
+.desk { display: grid; gap: 10px; justify-items: start; }
+.desk > * { pointer-events: auto; }
+.readout { min-height: 10.5em; align-content: start; }
+.readout .now { min-height: 0; margin: 0; font-size: clamp(30px, 3.2vw, 50px); font-stretch: 66%; line-height: 1; }
+.readout p { max-width: 58ch; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+#play { min-width: 152px; }
+#nest { min-width: 176px; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+#edition-part { min-height: 3em; max-width: 54ch; }
+
+/* ---------- Flache Puppen ---------- */
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; max-width: 900px; pointer-events: auto; }
+.flat-view svg { display: block; width: 100%; overflow: visible; }
+.doll { cursor: pointer; transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1); }
+.doll text { fill: var(--aubergine); font: 850 0.42px var(--display); font-stretch: 70%; text-anchor: middle; }
+.doll .line { fill: none; stroke: var(--aubergine); stroke-width: 0.06; }
+.doll .paint { transition: opacity 0.4s; }
+.doll.is-asleep .paint { opacity: 0.35; }
+.doll.is-asleep .eyes { transform: scaleY(0.2); }
+.doll:focus-visible { outline: none; }
+.doll:focus-visible .line { stroke: #fff; stroke-width: 0.14; }
+
+/* ---------- Ziele ---------- */
+
+.goal-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 36px clamp(28px, 6vw, 110px); align-items: start; }
+#goals fieldset { min-width: 0; margin-top: 34px; }
+#goals legend { padding: 0 0 8px; font: 800 clamp(23px, 2vw, 30px)/1.05 var(--display); font-stretch: 80%; }
+.goal { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--aubergine); cursor: pointer; }
+.goal b { display: block; }
+.goal small, .verdict small { font-size: 15px; font-weight: 650; }
+.verdict { position: sticky; top: 20px; padding: clamp(22px, 2.4vw, 36px); border-radius: 12px; background: var(--aubergine); color: var(--bone); }
+.verdict-name { margin: 6px 0 10px; color: var(--mustard); font: 900 clamp(46px, 5.4vw, 88px)/0.9 var(--display); font-stretch: 60%; }
+.verdict ul { margin: 6px 0 12px; padding-left: 1.15em; }
+#verdict-reason { min-height: 7em; margin: 18px 0; }
+.verdict .button { background: var(--mustard); color: var(--aubergine); }
+.verdict .button:hover { background: #f4bd43; }
+.verdict .button:focus-visible { outline-color: var(--mustard); }
+
+/* ---------- Neuzugänge und Zahlen ---------- */
+
+.lab .section-lead + .section-lead { margin-top: 12px; }
+.additions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 72px); margin: 20px 0 64px; }
+.additions h3 { padding-bottom: 14px; border-bottom: 2px solid var(--bone); color: var(--mustard); font-size: clamp(32px, 3.6vw, 56px); font-stretch: 62%; }
+.additions h4 { margin: 22px 0 6px; font-size: 15px; font-weight: 650; }
+.additions ul { margin: 0; padding: 0; list-style: none; }
+.additions li { padding: 4px 0; color: var(--bone-dim); }
+.additions b { color: var(--bone); }
+.table-scroll { overflow-x: auto; }
+.lab table { max-width: 1100px; }
+.lab th, .lab td { border-color: var(--aubergine-soft); font-variant-numeric: tabular-nums; }
+.lab thead td, .lab thead th { border-top: 0; }
+.note { max-width: 62ch; margin-top: 28px; }
+
+/* ---------- Lernpfad, Preise, Testversion ---------- */
+
+.course { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 5vw, 80px); margin-top: 30px; }
+.course h3, .rules h3 { margin-bottom: 10px; }
+#prices { max-width: 1000px; margin: 38px 0 56px; }
+#prices td:first-child { width: auto; }
+#prices td b { font: 850 clamp(24px, 2.4vw, 36px)/1 var(--display); font-stretch: 70%; }
+.rules { columns: 2; column-gap: clamp(28px, 6vw, 96px); }
+.rules article { break-inside: avoid; padding-bottom: 32px; }
+.trial { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 52px); margin-top: 36px; list-style: none; counter-reset: step; }
+.trial li { counter-increment: step; }
+.trial li::before { content: counter(step); display: block; margin-bottom: 10px; font: 900 clamp(46px, 5vw, 80px)/0.9 var(--display); font-stretch: 60%; }
+.trial h3 { margin-bottom: 10px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1100px) { .trial { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  h1 { font-size: 23vw; }
+  .device-slot { height: 62vw; min-height: 0; }
+  .is-flat .device-slot { height: auto; }
+  .goal-layout, .additions, .course { grid-template-columns: minmax(0, 1fr); }
+  .verdict { position: static; }
+  .rules { columns: 1; }
+}
+@media (max-width: 600px) {
+  .trial { grid-template-columns: minmax(0, 1fr); }
+  #editions { width: 100%; }
+  #editions label { flex: 1 1 auto; }
+  #editions span { padding: 0 6px; font-size: 15px; }
+  .play-row .button, .play-row .chip { flex: 1; }
+  .play-row { width: 100%; }
+  th, td { padding-right: 12px; }
+  .lab table { min-width: 560px; }
+  .goal { gap: 4px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .doll, .doll .paint { transition: none; } }

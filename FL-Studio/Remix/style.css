@@ -1,0 +1,131 @@
+/* „Remix“: Tresor, Tonart-Ring und Aufträge. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--sky); }
+
+/* ---------- Tresor ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(290px, 0.52fr) minmax(0, 1.48fr); } }
+h1 { font-size: clamp(84px, 11vw, 200px); }
+.controls { align-items: end; }
+.desk { display: grid; gap: 12px; }
+.desk > * { pointer-events: auto; }
+.desk .now { min-height: 2.4em; margin: 0; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mode-note { min-height: 3em; max-width: 52ch; }
+.desk .slider span { width: 4.6em; }
+.desk .slider output { min-width: 6.4em; }
+.note { max-width: 78ch; font-size: 15.5px; }
+
+/* ---------- Ring mit zwölf Tönen ---------- */
+
+.note-ring { --radius: calc(var(--size) * 0.41); position: relative; width: var(--size); height: var(--size); margin-inline: auto; border-radius: 50%; background: var(--aubergine-soft); }
+.gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: calc(var(--size) * 0.15);
+  height: calc(var(--size) * 0.15);
+  margin: auto;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--bone);
+  font: 800 calc(var(--size) * 0.052)/1 var(--display);
+  transform: rotate(calc(var(--at) * 30deg)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--at) * -30deg));
+}
+.ring-center { position: absolute; inset: 0; display: grid; place-items: center; width: 40%; height: 40%; margin: auto; font: 850 calc(var(--size) * 0.07)/1.05 var(--display); font-stretch: 70%; text-align: center; }
+
+body:not(.is-flat) .flat-view { display: none; }
+#flat-ring { --size: min(520px, 84vw); }
+#flat-ring .note-ring { background: var(--aubergine); }
+#flat-ring .gate { opacity: 0.45; }
+#flat-ring .gate.is-open { background: var(--mint); color: var(--aubergine); opacity: 1; }
+#flat-ring .ring-center { border-radius: 50%; background: var(--orange); color: var(--aubergine); }
+.is-unlocked .ring-center { background: var(--mustard) !important; }
+.ring-wheel { position: absolute; inset: 0; transform: rotate(calc(var(--shift, 0) * 30deg)); transition: transform 0.5s; }
+.ring-wheel i {
+  position: absolute;
+  top: calc(50% - var(--size) * 0.325);
+  left: calc(50% - var(--size) * 0.025);
+  width: calc(var(--size) * 0.05);
+  height: calc(var(--size) * 0.325);
+  border-radius: 6px;
+  background: var(--mustard);
+  transform: rotate(calc(var(--at) * 30deg));
+  transform-origin: 50% 100%;
+}
+.ring-wheel .is-root { width: calc(var(--size) * 0.08); left: calc(50% - var(--size) * 0.04); background: var(--bone); }
+.ring-wheel .is-blocked { background: #d9423f; }
+
+/* ---------- Aufträge ---------- */
+
+.jobs { margin-top: 40px; list-style: none; counter-reset: job; }
+.jobs li {
+  display: grid;
+  grid-template-columns: clamp(52px, 7vw, 110px) minmax(200px, 0.8fr) minmax(0, 1.6fr) 10em;
+  gap: 12px clamp(18px, 3vw, 48px);
+  align-items: start;
+  padding: 28px 0;
+  border-top: 2px solid var(--aubergine-soft);
+  counter-increment: job;
+}
+.jobs li::before { content: counter(job); font: 900 clamp(64px, 7.4vw, 116px)/0.8 var(--display); font-stretch: 62%; color: var(--bone-dim); }
+.jobs h3 { font-size: clamp(27px, 2.8vw, 42px); font-stretch: 68%; }
+.jobs p { max-width: 56ch; }
+.jobs .job-answer:not(:empty) { margin-top: 12px; color: var(--mustard); font-weight: 600; }
+.jobs .is-solved::before { content: "✓"; color: var(--mustard); }
+.jobs .is-active::before { color: var(--orange); }
+.jobs .button { justify-self: end; }
+
+/* ---------- Material, Tonart ---------- */
+
+.sources, .modes { max-width: 1100px; margin-top: 30px; }
+.sources th { width: 34%; font: 800 clamp(20px, 1.9vw, 28px)/1.15 var(--display); font-stretch: 76%; }
+.sources + .note { margin-top: 30px; }
+.modes th { width: 34%; }
+.modes + .modes { margin-top: 52px; }
+.modes + .note { margin-top: 28px; }
+
+.finder { --size: min(600px, 42vw); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px clamp(28px, 6vw, 96px); align-items: center; }
+.finder .play-row { margin: 26px 0; }
+.finder .note { margin-top: 22px; }
+.found { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-bottom: 12px; list-style: none; color: var(--mustard); font: 800 clamp(19px, 1.7vw, 25px)/1.2 var(--display); font-stretch: 78%; }
+.finder .gate { cursor: pointer; }
+.finder .gate.is-possible { border-color: var(--bone-dim); }
+.finder .gate:hover { background: var(--aubergine-raised); }
+.finder .gate[aria-pressed=true] { background: var(--mustard); color: var(--aubergine); }
+.shortcut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 6vw, 96px); margin: 56px 0 28px; }
+.shortcut h3 { margin-bottom: 10px; color: var(--mustard); }
+
+.methods .compare .chip:not(:first-child, :last-child) { border-right-width: 0; border-radius: 0; }
+
+/* ---------- Rechte ---------- */
+
+.rights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 5vw, 80px); margin-top: 36px; }
+.rights h3 { margin-bottom: 12px; color: var(--mustard); }
+.rights ul { padding-left: 1.15em; }
+.rights li + li, .rights p + p { margin-top: 10px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1240px) { .methods li { grid-template-columns: minmax(0, 1fr) auto; } .methods li > p { grid-column: 1 / -1; } .methods li > .compare { grid-area: 1 / 2; } }
+@media (max-width: 860px) {
+  h1 { font-size: 31vw; }
+  .device-slot { height: 118vw; }
+  .controls { gap: 28px; }
+  .desk .now, .mode-note { min-height: 0; }
+  .finder { --size: min(560px, 88vw); }
+  .finder, .shortcut, .rights { grid-template-columns: minmax(0, 1fr); }
+  .jobs li { grid-template-columns: 52px minmax(0, 1fr); }
+  .jobs li > div, .jobs .button { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 600px) {
+  .desk .slider { flex-wrap: wrap; gap: 0 14px; }
+  .desk .slider input { order: 1; flex-basis: 100%; }
+  .desk .slider span { flex: 1; }
+  .play-row .play { flex: 1 1 100%; }
+  .methods li { grid-template-columns: minmax(0, 1fr); }
+  .methods li > .compare { grid-area: auto; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .ring-wheel { transition: none; } }

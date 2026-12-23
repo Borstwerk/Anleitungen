@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimme aufnehmen in FL Studio</title>
+<meta name="description" content="Die eigene Stimme in FL Studio aufnehmen: Abstand, Raum, Pegel und Latenz ausprobieren und hören, alles einrichten und die erste Aufnahme machen.">
+<meta name="theme-color" content="#efa3a6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 9 von 15</p>
+    <h1>Stimme<span>aufnehmen</span></h1>
+    <p class="lead">Das Gebiss singt, das Mikrofon hört zu, die Nadel schreibt mit. Ob die Aufnahme gut wird, entscheidet sich vor dem Computer.</p>
+    <p class="lead">Schieb das Gebiss vom Mikrofon weg und dreh am Gain. Du hörst, was am Ende auf der Spur liegt.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view">
+      <svg id="flat-booth" viewBox="0 0 1200 190" aria-hidden="true">
+        <defs><pattern id="foam-pattern" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40 20 0 40 40z"/></pattern></defs>
+        <g data-part="foam"><rect class="foam-back" width="1200" height="80" rx="8"/><rect width="1200" height="80" fill="url(#foam-pattern)"/></g>
+        <path class="rail" d="M20 176H1180"/>
+        <g data-part="singer"></g>
+        <g data-part="filter"><path class="filter" d="M1020 70V152M1020 152V176"/><ellipse class="filter-cloth" cx="1020" cy="112" rx="9" ry="42"/></g>
+        <g><rect class="mic" x="1062" y="60" width="64" height="94" rx="28"/><path class="mic-grille" d="M1062 88H1126M1062 104H1126M1062 120H1126"/><path class="mic-foot" d="M1094 154V176M1062 176H1126"/></g>
+      </svg>
+      <div class="paper-strip"><canvas id="flat-strip" width="1200" height="520" role="img" aria-label="Wellenform der Aufnahme"></canvas><div id="playhead" hidden></div></div>
+      <p class="legend"><span><i class="is-target"></i>Zielbereich, −18 bis −6 dB</span><span><i class="is-clipped"></i>abgeschnitten, 0 dB</span></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="choices" id="presets" role="group" aria-label="Beispiel wählen"></div>
+      <p class="now" id="now" aria-live="polite">Die Phrase wird berechnet</p>
+      <p class="verdict-line"><span id="verdict"></span> <b id="peak"></b></p>
+    </div>
+    <div>
+      <div class="booth-controls">
+        <button type="button" class="button play">Abspielen</button>
+        <label class="slider"><span>Abstand</span><input type="range" id="distance" min="0" max="100"><output id="distance-value"></output></label>
+        <label class="slider"><span>Gain</span><input type="range" id="gain" min="-24" max="30"><output id="gain-value"></output></label>
+      </div>
+      <div class="switches" role="group" aria-label="Raum und Mikrofon">
+        <button type="button" class="chip" id="foam">Schaumstoff an der Wand</button>
+        <button type="button" class="chip" id="filter">Popschutz</button>
+      </div>
+    </div>
+    <p class="hint">Alle Beispiele klingen gleich laut, weil man leise Aufnahmen später lauter macht. <span class="only-3d">Gebiss und Knopf ziehen, Tasten drücken. Ziehen neben dem Gerät dreht es.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="ausruestung" aria-labelledby="gear-title">
+  <h2 id="gear-title">Fang mit dem an, was du hast</h2>
+  <p class="section-lead">Kopfhörer mit Kabel und ein ruhiger Raum bringen am Anfang mehr als ein teures Mikrofon.</p>
+  <div class="gear">
+    <article>
+      <h3>Mikrofon im Laptop</h3>
+      <p>Reicht für Ideen und für Stimmen, die du ohnehin zerschneidest.</p>
+      <p>Es nimmt viel Raum, Lüfter und Tastatur mit auf.</p>
+    </article>
+    <article>
+      <h3>USB-Mikrofon</h3>
+      <p>Ein Kabel, deutlich klarer. Achte auf eine Kopfhörerbuchse am Mikrofon, dann hörst du dich ohne Verzögerung.</p>
+      <p>FL Studio braucht dabei Mikrofon und Kopfhörer als zwei getrennte Geräte, siehe <a href="#einrichten">Einrichten</a>.</p>
+    </article>
+    <article>
+      <h3>Interface und Mikrofon</h3>
+      <p>Der Gain-Knopf sitzt am Gerät, ein guter Treiber ist dabei, und oft gibt es <b>Direct Monitoring</b>.</p>
+      <p>Diese Lösung empfiehlt auch das Handbuch. Sie kostet am meisten.</p>
+    </article>
+  </div>
+  <p class="notice"><b>Welche Edition?</b> Audio aufnehmen geht erst ab der <b>Producer Edition</b>. In der Testversion kannst du es ausprobieren, gespeicherte Projekte aber erst nach dem Kauf wieder öffnen. Die Aufnahmen selbst liegen als WAV auf der Festplatte.</p>
+</section>
+
+<section class="paper" id="vergleich" aria-labelledby="compare-title">
+  <h2 id="compare-title">Fünf Fehler, die du hören kannst</h2>
+  <p class="section-lead">Jeder Fehler steht neben derselben guten Aufnahme. Am besten mit Kopfhörern hören.</p>
+  <ul class="methods">
+    <li>
+      <h3>Zu weit weg</h3>
+      <p>Mit doppeltem Abstand kommt nur noch halb so viel Stimme an. Der Raum bleibt gleich laut. <b>Besser:</b> 15 bis 20 cm, etwa eine gespreizte Hand.</p>
+      <canvas class="strip" data-strip="far:bad" width="480" height="150" aria-hidden="true"></canvas>
+      <div class="compare" role="group" aria-label="Zu weit weg vergleichen"><button type="button" class="chip" data-take="far:bad">Fehler</button><button type="button" class="chip" data-take="far:good">besser</button></div>
+    </li>
+    <li>
+      <h3>Kahles Zimmer</h3>
+      <p>Harte Wände werfen die Stimme zurück. Diesen Hall bekommst du kaum wieder heraus. <b>Besser:</b> vor dem offenen Kleiderschrank oder mit einer Decke im Rücken.</p>
+      <canvas class="strip" data-strip="room:bad" width="480" height="150" aria-hidden="true"></canvas>
+      <div class="compare" role="group" aria-label="Kahles Zimmer vergleichen"><button type="button" class="chip" data-take="room:bad">Fehler</button><button type="button" class="chip" data-take="room:good">besser</button></div>
+    </li>
+    <li>
+      <h3>Ploppen</h3>
+      <p>Bei P und B trifft ein Luftstoß das Mikrofon. <b>Besser:</b> Popschutz davor. Ohne hilft es, leicht am Mikrofon vorbei zu singen.</p>
+      <canvas class="strip" data-strip="pop:bad" width="480" height="150" aria-hidden="true"></canvas>
+      <div class="compare" role="group" aria-label="Ploppen vergleichen"><button type="button" class="chip" data-take="pop:bad">Fehler</button><button type="button" class="chip" data-take="pop:good">besser</button></div>
+    </li>
+    <li>
+      <h3>Zu laut</h3>
+      <p>Über 0 dB wird abgeschnitten, das kratzt und bleibt so. <b>Besser:</b> an der lautesten Stelle zwischen −18 und −6 dB bleiben.</p>
+      <canvas class="strip" data-strip="loud:bad" width="480" height="150" aria-hidden="true"></canvas>
+      <div class="compare" role="group" aria-label="Zu laut vergleichen"><button type="button" class="chip" data-take="loud:bad">Fehler</button><button type="button" class="chip" data-take="loud:good">besser</button></div>
+    </li>
+    <li>
+      <h3>Zu leise</h3>
+      <p>Machst du die Stimme später lauter, wird das Rauschen mit lauter. <b>Besser:</b> mehr Gain am Interface oder in den Toneinstellungen des Computers.</p>
+      <canvas class="strip" data-strip="quiet:bad" width="480" height="150" aria-hidden="true"></canvas>
+      <div class="compare" role="group" aria-label="Zu leise vergleichen"><button type="button" class="chip" data-take="quiet:bad">Fehler</button><button type="button" class="chip" data-take="quiet:good">besser</button></div>
+    </li>
+  </ul>
+
+  <h3 class="room-title">Bevor du singst</h3>
+  <ul class="room" id="room">
+    <li><label><input type="checkbox"><span><b>Eine Handspanne Abstand</b> Näher klingt es dumpf, weiter weg nach Zimmer.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Popschutz oder leicht seitlich</b> Sprich zur Probe „Papa packt“.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Weiches um dich herum</b> Kleider, Vorhänge, Sofa, Teppich.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Ruhe</b> Fenster zu, Handy stumm, Finger weg von der Tastatur.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Immer gleich aufbauen</b> Dann passen Aufnahmen von verschiedenen Tagen zusammen.</span></label></li>
+  </ul>
+</section>
+
+<section class="lab" id="labor" aria-labelledby="lab-title">
+  <h2 id="lab-title">Warum du dich zu spät hörst</h2>
+  <div class="lab-intro">
+    <p>Der Computer verarbeitet Ton in Päckchen, dem <b>Puffer</b>. Erst ein volles Päckchen geht weiter. Ein großer Puffer läuft stabil, aber deine Stimme kommt verspätet im Kopfhörer an.</p>
+    <p>Ein kleiner Puffer reagiert schnell, kann aber knacken. FL Studio zählt solche Aussetzer als <b>underruns</b>. Nimm zum Singen den kleinsten Puffer, bei dem es nicht knackt.</p>
+  </div>
+  <div class="latency" id="latency">
+    <div class="latency-controls">
+      <label class="slider"><span>Puffer</span><input type="range" id="buffer" min="0" max="5" value="1"><output id="buffer-value"></output></label>
+      <fieldset>
+        <legend>Kopfhörer</legend>
+        <div class="switch">
+          <label><input type="radio" name="headphones" value="cable" checked><span>Kabel</span></label>
+          <label><input type="radio" name="headphones" value="bluetooth"><span>Bluetooth</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Du hörst dich</legend>
+        <div class="switch">
+          <label><input type="radio" name="monitoring" value="software" checked><span>über FL Studio</span></label>
+          <label><input type="radio" name="monitoring" value="direct"><span>Direct Monitoring</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="button" id="echo-play">So hörst du dich</button>
+    </div>
+    <div>
+      <p id="delay"></p>
+      <div aria-live="polite">
+        <p id="delay-title"></p>
+        <p id="delay-text"></p>
+      </div>
+      <div class="echo" aria-hidden="true">
+        <div><span>Dein Mund</span><i></i></div>
+        <div class="is-late"><span>Dein Kopfhörer</span><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-split">
+    <h2>Und wie laut bist du?</h2>
+    <p class="section-lead">Sing die lauteste Stelle deines Songs. Das Papier zeigt, was dein Mikrofon liefert. Der Ton bleibt in diesem Browserfenster, nichts wird gespeichert oder verschickt.</p>
+    <div class="mic-bar">
+      <button type="button" class="button" id="mic-test" aria-pressed="false">Mikrofon testen</button>
+      <span id="mic-name"></span>
+    </div>
+    <canvas class="strip" id="mic-strip" width="1200" height="260" role="img" aria-label="Pegel deines Mikrofons"></canvas>
+    <p id="mic-verdict" aria-live="polite">Der Browser fragt, ob er das Mikrofon benutzen darf.</p>
+    <p>Der Wert ist eine Annäherung. Maßgeblich ist die Anzeige im Mixer von FL Studio.</p>
+  </div>
+</section>
+
+<section class="paper" id="einrichten" aria-labelledby="setup-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="setup-title">Einmal einrichten</h2>
+      <p class="section-lead">Das dauert etwa 20 Minuten, danach geht jede Aufnahme schnell. Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Anleitung für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <ol class="setup" id="setup">
+    <li>
+      <input type="checkbox" id="setup-1"><h3><label for="setup-1">Zugriff erlauben</label></h3>
+      <div>
+        <p data-only="macOS">Systemeinstellungen, <b>Datenschutz &amp; Sicherheit › Mikrofon</b>, dort FL Studio einschalten und FL Studio neu starten. Lässt sich ein Mikrofonmodus wählen, nimm <b>Standard</b>.</p>
+        <p data-only="Windows">Windows-Einstellungen, <b>Datenschutz und Sicherheit › Mikrofon</b>. Schalte den Mikrofonzugriff und den Zugriff für Desktop-Apps ein.</p>
+      </div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-2"><h3><label for="setup-2">Mikrofon anschließen</label></h3>
+      <div>
+        <p>USB-Mikrofon oder Interface einstecken, bevor du FL Studio startest.</p>
+        <p data-only="Windows">Für ein Interface den Treiber des Herstellers installieren.</p>
+      </div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-3"><h3><label for="setup-3">Gerät wählen</label></h3>
+      <div>
+        <p>Mit <kbd>F10</kbd> die Einstellungen öffnen, Reiter <b>Audio</b>.</p>
+        <p data-only="macOS">Bei <b>Input</b> dein Mikrofon wählen, bei <b>Output</b> das Gerät, in dem die Kopfhörer stecken. Das dürfen zwei verschiedene sein.</p>
+        <p data-only="Windows">Als Gerät den <b>ASIO</b>-Treiber deines Interfaces wählen. Ohne ASIO zeigt der Mixer keine Eingänge. Hast du keinen, nimm <b>FL Studio ASIO</b>, öffne <b>Show ASIO panel</b> und wähl dort Mikrofon und Kopfhörer.</p>
+      </div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-4"><h3><label for="setup-4">Samplerate prüfen</label></h3>
+      <div><p><b>44100 Hz</b> stehen lassen. Das empfiehlt das Handbuch.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-5"><h3><label for="setup-5">Puffer verkleinern</label></h3>
+      <div>
+        <p data-only="macOS">Mit Apple-Chip <b>Buffer length</b> auf 128 Samples stellen, bei Knacksern auf 192. Mit Intel-Chip bei 440 anfangen und so weit herunter, wie es sauber läuft.</p>
+        <p data-only="Windows">Über <b>Show ASIO panel</b>. Rund 10 ms sind ein gutes Ziel, 5 bis 10 ms nennt das Handbuch ausgezeichnet.</p>
+        <p>Dann abspielen und die Zahl der <b>Underruns</b> beobachten. Steigt sie und knackt es, eine Stufe höher gehen.</p>
+      </div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-6"><h3><label for="setup-6">Kopfhörer mit Kabel</label></h3>
+      <div><p>Bluetooth ist zum Singen zu langsam. Über Lautsprecher landet der Beat mit auf deiner Spur.</p></div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-7"><h3><label for="setup-7">Pegel einstellen</label></h3>
+      <div>
+        <p>Am Interface mit dem Gain-Knopf. FL Studio selbst kann den Aufnahmepegel nicht ändern.</p>
+        <p data-only="macOS">Beim eingebauten Mikrofon unter Systemeinstellungen, <b>Ton › Eingabe</b>.</p>
+        <p data-only="Windows">Bei USB-Mikrofonen in den Windows-Einstellungen unter <b>System › Sound</b> beim Eingabegerät.</p>
+      </div>
+    </li>
+    <li>
+      <input type="checkbox" id="setup-8"><h3><label for="setup-8">Probeaufnahme</label></h3>
+      <div><p>Zehn Sekunden aufnehmen, wie es unten steht, und mit Kopfhörern anhören. Klingt sie sauber und sitzt im Takt, bist du startklar.</p></div>
+    </li>
+  </ol>
+  <p id="setup-count" aria-live="polite"></p>
+</section>
+
+<section class="paper" id="aufnehmen" aria-labelledby="record-title">
+  <h2 id="record-title">Aufnahme läuft</h2>
+  <p class="section-lead">Leg zuerst einen Beat in die Playlist und schalte mit <kbd>L</kbd> auf Song. Nur im Song-Modus landet die Aufnahme von selbst als Clip in der Playlist.</p>
+  <div class="ways">
+    <article>
+      <h3>Schnell: One-Click</h3>
+      <ol>
+        <li>In der Werkzeugleiste auf das <b>Mikrofon</b> klicken.</li>
+        <li><b>Into playlist as an audio clip</b> wählen. FL Studio legt eine Audiospur an.</li>
+        <li>Dein Mikrofon als Eingang wählen, am besten aus der unteren Liste mit den Mono-Eingängen.</li>
+        <li>Nach vier Klicks Vorzähler singen. <kbd>Leertaste</kbd> beendet die Aufnahme.</li>
+      </ol>
+    </article>
+    <article>
+      <h3>Gründlich: über den Mixer</h3>
+      <ol>
+        <li>Mit <kbd>F9</kbd> den Mixer öffnen und eine freie Spur wählen, nie den Master.</li>
+        <li>Oben rechts den Eingang aus der <b>Mono</b>-Liste wählen. Die Spur ist damit scharf, zu sehen am roten Aufnahmesymbol.</li>
+        <li>Davor muss <b>EXT</b> stehen. So kommt nur das Mikrofon auf die Aufnahme, ohne Effekte.</li>
+        <li>Rechtsklick auf den Aufnahmeknopf, bei <b>Audio</b> muss ein Haken sein.</li>
+        <li><kbd>R</kbd> schaltet die Aufnahme ein, <kbd>Leertaste</kbd> startet und beendet sie.</li>
+      </ol>
+    </article>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Mehrere Versuche</h3>
+      <ul>
+        <li>Bei gedrückter <kbd data-windows="Strg">Cmd</kbd>-Taste oben über das Taktlineal der Playlist ziehen. Damit wählst du die Stelle aus.</li>
+        <li><b>Loop record</b> einschalten und <b>Blend recording</b> (<kbd data-windows="Strg">Cmd</kbd> <kbd>B</kbd>) aus. FL Studio nimmt die Stelle immer wieder auf und schaltet frühere Runden stumm.</li>
+        <li>Sing vier bis sechs Durchgänge. Wie du die besten Stellen zusammensetzt, zeigt <a href="../Gesang-bearbeiten/index.html">Gesang bearbeiten</a>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Versuche in Edison</h3>
+      <ul>
+        <li><kbd>Shift</kbd> <kbd>E</kbd> lädt Edison auf die gewählte Mixerspur, bereit zur Aufnahme.</li>
+        <li>Mit einem Zeitbereich in der Playlist setzt Edison bei jeder Runde eine Marke. Mit den Pfeiltasten springst du zwischen den Versuchen.</li>
+        <li><kbd>Shift</kbd> <kbd>C</kbd> schickt den besten in die Playlist.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Dich selbst hören</h3>
+      <ul>
+        <li>Im Menü hinter <b>EXT</b> regelt <b>Monitor external input</b>, ob FL Studio dein Mikrofon durchreicht: <b>Off</b>, <b>When armed</b> (nur wenn die Spur scharf ist) oder <b>On</b>.</li>
+        <li>Mit Direct Monitoring am Interface gehört es auf <b>Off</b>. Sonst hörst du dich doppelt.</li>
+        <li>Mit offenen Lautsprechern ebenfalls ausschalten, sonst pfeift es.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Die Aufnahme sitzt nicht im Takt</h3>
+      <ul>
+        <li>Im Mixer-Menü unter <b>Disk recording</b> sollte <b>Latency compensation</b> eingeschaltet sein.</li>
+        <li data-only="Windows">Mit <b>FL Studio ASIO</b> kann der Versatz von Aufnahme zu Aufnahme schwanken. Der Treiber deines Interfaces ist genauer.</li>
+        <li>Letzte Rettung: den Clip in der Playlist von Hand verschieben, mit Snap auf <b>None</b>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Vergessen aufzunehmen?</h3>
+      <ul>
+        <li>Der <b>Audio logger</b> im Menü Tools behält die letzten Minuten von allem, was über den Master lief. Einstellbar sind 1, 2, 5 oder 10 Minuten.</li>
+        <li>Deine Stimme ist nur dabei, wenn du dich über FL Studio gehört hast.</li>
+        <li>Beim Schließen von FL Studio ist alles weg.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Wo die Dateien liegen</h3>
+      <ul>
+        <li>In deinem FL-Studio-Datenordner unter <b>Audio › Recorded</b>, auch links im Browser zu sehen.</li>
+        <li>Einen eigenen Ordner stellst du mit <kbd>F10</kbd> unter <b>Project › General › Data folder</b> ein.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Tasten für die Aufnahme</caption>
+    <tbody>
+      <tr><td><kbd>R</kbd></td><td>Aufnahme ein und aus</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd> <kbd>M</kbd></td><td>Metronom</td></tr>
+      <tr><td><kbd data-windows="Strg">Cmd</kbd> <kbd>P</kbd></td><td>Vorzähler vor der Aufnahme</td></tr>
+      <tr><td><kbd>L</kbd></td><td>Pattern oder Song</td></tr>
+      <tr><td><kbd>F9</kbd></td><td>Mixer</td></tr>
+      <tr><td><kbd>F10</kbd></td><td>Einstellungen</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="paper" id="probleme" aria-labelledby="trouble-title">
+  <h2 id="trouble-title">Wenn etwas nicht klappt</h2>
+  <div class="troubles">
+    <details>
+      <summary>Kein Signal vom Mikrofon</summary>
+      <ul>
+        <li>Ist in den Audio-Einstellungen und im Mixer ein Eingang gewählt?</li>
+        <li data-only="macOS">Darf FL Studio aufs Mikrofon zugreifen? Systemeinstellungen, Datenschutz &amp; Sicherheit, Mikrofon.</li>
+        <li data-only="Windows">Ist ein ASIO-Treiber gewählt, und darf FL Studio aufs Mikrofon zugreifen?</li>
+        <li>Mikrofon erst nach FL Studio eingesteckt? Dann FL Studio neu starten.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Ich höre mich verspätet oder doppelt</summary>
+      <ul>
+        <li>Puffer verkleinern und Kopfhörer mit Kabel benutzen.</li>
+        <li>Mit Direct Monitoring das Mithören in FL Studio ausschalten.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Es knackt oder setzt aus</summary>
+      <ul>
+        <li>Puffer vergrößern, bis die Underruns beim Abspielen nicht mehr steigen.</li>
+        <li>Andere Programme schließen.</li>
+        <li>Den Beat als Audio exportieren und in ein leeres Projekt legen. Dort nimmst du die Stimme auf.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Der Beat ist mit auf der Stimme</summary>
+      <ul>
+        <li>Kopfhörer statt Lautsprecher.</li>
+        <li>Auf einer leeren Mixerspur aufnehmen und auf <b>EXT</b> achten. Über den Master läuft das ganze Projekt.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Die Stimme kommt nur aus einer Seite</summary>
+      <ul>
+        <li>Du nimmst einen Stereo-Eingang auf, das Mikrofon belegt aber nur eine Hälfte. Wähl denselben Eingang aus der unteren Mono-Liste.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Die Aufnahme endet nach einem Takt</summary>
+      <ul>
+        <li><b>Loop record</b> ist an und die Playlist ist leer. Ausschalten oder einen Zeitbereich wählen.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Die Aufnahme fehlt in der Playlist</summary>
+      <ul>
+        <li>FL Studio war im Pattern-Modus. Die Aufnahme liegt dann als Audio-Clip im Channel Rack.</li>
+        <li>Fehlt sie auch dort: im Ordner Recorded nachsehen und im Mixer-Menü unter Disk recording <b>Auto-create audio clip</b> einschalten.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Nach dem Kauf geht Aufnehmen nicht mehr</summary>
+      <ul>
+        <li>In der Fruity Edition fehlt die Audio-Aufnahme. Sie beginnt bei Producer. <a href="../Editionen/index.html">Editionen vergleichen</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt singst du</h2>
+  <p class="section-lead">Niemand muss es hören. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Drei Abstände</b> Denselben Satz mit 5, 20 und 80 cm aufnehmen und vergleichen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Der beste Platz</b> In drei Zimmern klatschen, dann dort singen, wo es am trockensten klingt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Lauteste Stelle</b> Den Refrain singen und den Gain einstellen, bis die Spitze zwischen −18 und −6 dB bleibt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Kleinster Puffer</b> Den Puffer schrittweise verkleinern, bis es knackt, dann eine Stufe zurück.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Vier Versuche</b> Eine Zeile mit Loop record viermal hintereinander aufnehmen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Eine Strophe</b> Über einen eigenen Beat aus <a href="../Genre-Projekte/index.html">Station 8</a> singen oder sprechen.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 9 ist geschafft. Der Chor gehört jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm">Handbuch: Audio Recording</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio_USBmic.htm">Handbuch: Recording with USB Microphones and Headsets</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_audio.htm">Handbuch: Audio Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm">Handbuch: Toolbar Panels</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm">Handbuch: Tools Menu</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_editions.htm">Handbuch: FL Studio Editions Compared</a></li>
+      <li><a href="https://support.apple.com/de-de/guide/mac-help/mchla1b1e1fe/mac">Apple: Zugriff auf das Mikrofon des Mac steuern</a></li>
+      <li><a href="https://support.microsoft.com/en-us/windows/turn-on-app-permissions-for-your-microphone-in-windows-94991183-f69d-b4cf-4679-c98ca45f577a">Microsoft: App permissions for your microphone</a></li>
+    </ul>
+    <p>Mikrofonabstand, Pegelbereich und die Stufen der Latenz sind Faustregeln, keine Handbuch-Werte. Im Latenz-Labor zählt nur der Puffer, die echte Verzögerung ist etwas größer. Bluetooth steht dort mit einem groben Richtwert von 180 Millisekunden. Die Stimme und alle Fehler sind berechnet und zur Verdeutlichung etwas übertrieben.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/flat-dentures.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/waveform.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/phrase.js"></script>
+<script src="scripts/booth.js"></script>
+<script src="scripts/level-strip.js"></script>
+<script src="scripts/flat-booth.js"></script>
+<script src="scripts/checklist.js"></script>
+<script src="scripts/latency-lab.js"></script>
+<script src="scripts/mic-test.js"></script>
+<script src="scripts/studio-parts.js"></script>
+<script src="scripts/recording-studio.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

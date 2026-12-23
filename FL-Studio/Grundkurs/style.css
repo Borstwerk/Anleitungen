@@ -1,0 +1,212 @@
+/* „Grundkurs“: Haus, Zählen, Bretter für Steps, Noten und Clips, Mischpult und Übungsplan. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--bone); }
+
+/* ---------- Haus ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(280px, 0.5fr) minmax(0, 1.5fr); } }
+h1 { font-size: clamp(64px, 7.6vw, 150px); white-space: nowrap; }
+.controls { align-items: end; }
+.desk { display: grid; gap: 10px; }
+.desk > * { pointer-events: auto; }
+.desk .now { min-height: 2.4em; margin: 0; align-content: end; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.play-row .slider { flex: 1; min-width: 240px; }
+.choices { align-items: center; gap: 8px; }
+.choices .text-button { min-height: 32px; margin-right: 14px; font-weight: 650; }
+.choices > span { margin-right: 4px; font-weight: 700; }
+.note { font-size: 15.5px; }
+
+/* ---------- Flache Ansicht ---------- */
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; max-width: min(860px, 82vh); }
+.flat-house {
+  position: relative;
+  display: grid;
+  grid-template: "browser playlist playlist" 1fr "rack piano mixer" 1fr / 1.1fr 1.1fr 0.9fr;
+  gap: 10px 14px;
+  aspect-ratio: 1.32;
+  padding: 25% 3% 2.5%;
+  background: #23625f;
+  clip-path: polygon(50% 0, 100% 21%, 100% 100%, 0 100%, 0 21%);
+}
+.flat-clock {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 12%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: 5px solid var(--mustard);
+  border-radius: 50%;
+  background: #fff6e3;
+  font: 900 clamp(20px, 3.4vw, 46px)/1 var(--display);
+}
+.flat-window { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: var(--bone); cursor: pointer; }
+.flat-inside {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5%;
+  width: 100%;
+  min-height: 0;
+  padding: 5%;
+  overflow: hidden;
+  border: 4px solid #f6ecd6;
+  background: var(--aubergine-raised);
+}
+.flat-inside svg { width: 100%; height: 100%; }
+/* Der Rollladen liegt über dem Zimmer und fährt nach oben. */
+.flat-inside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(var(--room) 0 14px, #2b1a26 14px 16px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flat-window[aria-pressed=true] .flat-inside::after { transform: translateY(-101%); }
+.flat-sign { padding-top: 5px; font: 800 clamp(13px, 1.5vw, 20px)/1.2 var(--display); font-stretch: 74%; text-align: left; white-space: nowrap; }
+.flat-sign kbd { border: 0; background: var(--room); color: var(--aubergine); font-weight: 800; }
+.flat-window:focus-visible { outline: 4px solid var(--mustard); outline-offset: 3px; }
+.flat-jar { flex: 1; display: grid; place-items: end center; height: 62%; padding-bottom: 6%; border-radius: 6px 6px 10px 10px; background: var(--aubergine-soft); color: var(--bone); font: 700 clamp(11px, 1.1vw, 15px)/1 var(--display); font-stretch: 66%; }
+.flat-jar.is-chosen { height: 84%; background: var(--sky); color: var(--aubergine); }
+.flat-level { flex: 1; min-height: 3px; border-radius: 4px 4px 0 0; }
+
+/* ---------- Aufbau der Lektionen ---------- */
+
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 6vw, 96px); margin: 8px 0 36px; }
+.lesson p { max-width: 58ch; }
+.lesson p + p { margin-top: 12px; }
+.in-studio h3 { margin-bottom: 10px; }
+.crate .in-studio h3 { color: var(--mustard); }
+.in-studio ul { padding-left: 1.15em; }
+.in-studio li + li { margin-top: 7px; }
+.crate input { accent-color: var(--mustard); }
+.crate .check { color: var(--bone); }
+.lab-bar .slider { flex: 1; min-width: 240px; max-width: 460px; }
+.crate h3 { margin-top: 0; }
+.crate > h3 { margin: 56px 0 10px; }
+.section-lead + .lab-bar { margin-top: 24px; }
+
+.tour { max-width: none; margin: 32px 0 20px; }
+.tour th[scope=row] { font: 850 clamp(22px, 2.3vw, 36px)/1.05 var(--display); font-stretch: 66%; white-space: nowrap; }
+.tour th[scope=row]::before { content: ""; display: inline-block; width: 0.62em; height: 0.8em; margin-right: 0.45em; border: 2px solid var(--aubergine); background: var(--room); }
+.tour td, .tour thead th { vertical-align: baseline; }
+.tour td:first-child { width: auto; }
+.tour td:nth-child(2) { white-space: nowrap; }
+.tour + .note { max-width: 86ch; }
+
+/* ---------- Zählen ---------- */
+
+.count { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; margin-bottom: 24px; }
+.count span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 9px; background: var(--aubergine-soft); color: var(--bone-dim); font-size: clamp(17px, 2vw, 30px); font-weight: 700; }
+.count span:nth-child(4n + 1) { background: var(--bone); color: var(--aubergine); font: 900 clamp(20px, 3vw, 46px)/1 var(--display); }
+.count .is-current, .count .is-current:nth-child(4n + 1) { background: var(--mustard); color: var(--aubergine); }
+.try { max-width: 62ch; font-size: 18px; }
+.tempo-lab { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 36px clamp(28px, 6vw, 96px); margin-top: 48px; }
+.tempo-lab h3 { margin-bottom: 10px; }
+.tap { width: min(100%, 260px); min-height: 108px; margin: 18px 0 12px; font: 850 34px/1 var(--display); touch-action: manipulation; }
+.tap-result { min-height: 1.5em; font-weight: 700; color: var(--mustard); }
+.genres { position: relative; margin-bottom: 14px; }
+.tempo-row { display: grid; grid-template-columns: 11em minmax(0, 1fr) 13.5em; gap: 16px; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--aubergine-soft); background: none; text-align: left; cursor: pointer; }
+.tempo-row:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.tempo-track { position: relative; height: 16px; border-radius: 5px; background: var(--aubergine-raised); }
+.tempo-track i { position: absolute; inset: 0 auto; min-width: 6px; border-radius: 5px; background: var(--bone-dim); }
+.tempo-row.is-near i { background: var(--mustard); }
+.tempo-track::after { content: ""; position: absolute; inset: -14px auto -14px var(--tempo); width: 3px; margin-left: -1px; background: var(--orange); }
+
+/* ---------- Bretter ---------- */
+
+.board { display: grid; gap: 6px; }
+.board-line { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; align-items: center; }
+.board-label { font-weight: 700; }
+.board-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+.board .cell { min-width: 0; height: 58px; padding: 0; border: 2px solid var(--aubergine); border-radius: 8px; background: transparent; cursor: pointer; }
+.board .cell[aria-pressed=true] { background: var(--track); }
+.board .cell:hover { background: rgb(43 26 38 / 14%); }
+.board .cell[aria-pressed=true]:hover { background: var(--track); filter: brightness(1.08); }
+.board .is-current { outline: 3px solid var(--aubergine); outline-offset: 1px; }
+.board .cell:focus-visible { z-index: 1; outline: 4px solid var(--aubergine); outline-offset: 2px; }
+/* Die vier Zählzeiten sind ohne Farbe zu erkennen: Sie beginnen nach einer Lücke. */
+.steps .cell:nth-child(4n + 1):not(:first-child), .melody .cell:nth-child(8n + 1):not(:first-child) { margin-left: 8px; }
+.melody { gap: 4px; }
+.melody .cell { height: 34px; border-color: var(--aubergine-soft); background: var(--aubergine-raised); }
+.melody .cell:hover { background: var(--aubergine-soft); }
+.melody .board-label { font-variant-numeric: tabular-nums; }
+.melody .is-current { outline-color: var(--bone); }
+.melody .cell:focus-visible { outline-color: var(--sky); }
+.starts button { min-width: 0; min-height: 36px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+.beat-tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px clamp(20px, 4vw, 56px); margin-top: 32px; list-style: none; }
+.beat-tasks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-content: start; padding-top: 12px; border-top: 3px solid var(--aubergine); }
+.beat-tasks b { font: 800 clamp(20px, 1.8vw, 27px)/1.1 var(--display); font-stretch: 76%; }
+.beat-tasks span { grid-column: 1 / -1; }
+.beat-tasks i { grid-area: 1 / 2; padding: 2px 10px; border: 2px solid var(--aubergine); border-radius: 7px; font-style: normal; font-weight: 700; }
+.beat-tasks .is-solved i { background: var(--aubergine); color: var(--bone); }
+
+#scale-text { min-height: 1.5em; margin-bottom: 14px; }
+.interval { min-height: 1.3em; margin: 18px 0 0; color: var(--mustard); }
+
+/* ---------- Mischen und Export ---------- */
+
+.mix-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 6vw, 96px); }
+.mix-lab .slider { min-height: 52px; }
+.mix-lab .slider span { min-width: 5.2em; }
+.mix-lab .slider output { min-width: 2.4em; }
+.faders input { accent-color: var(--track); }
+.meter { position: relative; height: 54px; margin-top: 26px; border-radius: 9px; background: var(--aubergine-raised); }
+.meter i { position: absolute; inset: 0 auto 0 0; width: var(--level, 0%); border-radius: 9px 0 0 9px; background: var(--mint); }
+.meter.is-hot i { background: var(--orange); }
+/* Strich bei 0 Dezibel: 36 von 39 Teilen der Anzeige. */
+.meter b { position: absolute; inset: -26px 7.7% 0 auto; padding-right: 7px; border-right: 3px solid var(--bone); font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.meter-text { margin-top: 14px; font: 800 clamp(23px, 2vw, 30px)/1.1 var(--display); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+#meter-verdict { min-height: 3em; margin: 8px 0 18px; }
+
+.export { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 6vw, 96px); align-items: start; }
+.export .button { margin-top: 26px; }
+.export .button:disabled { opacity: 0.55; cursor: progress; }
+.export-text { min-height: 3em; margin-top: 14px; max-width: 48ch; }
+
+/* ---------- Übungsplan ---------- */
+
+.weeks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px clamp(28px, 6vw, 96px); margin: 36px 0 24px; }
+.weeks ol { columns: 1; margin: 8px 0 0; }
+.weeks li { border-top: 2px solid rgb(43 26 38 / 24%); }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1100px) { .tempo-lab { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  h1 { font-size: 21vw; }
+  .device-slot { height: 124vw; }
+  .controls { gap: 22px; }
+  .desk .now { min-height: 2.5em; }
+  .lesson, .mix-lab, .export, .weeks, .beat-tasks { grid-template-columns: minmax(0, 1fr); }
+  .flat-house { grid-template: "playlist playlist" 1fr "browser rack" 1fr "piano mixer" 1fr / 1fr 1.2fr; aspect-ratio: 0.86; padding-top: 27%; clip-path: polygon(50% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+  .flat-clock { top: 5%; width: 15%; }
+}
+@media (max-width: 600px) {
+  .play-row .play { flex: 1 1 100%; }
+  .board-line { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .steps { gap: 16px; }
+  .steps .board-cells { grid-auto-flow: row; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .steps .cell { height: 44px; }
+  .steps .cell:nth-child(8n + 1):not(:first-child) { margin-left: 0; }
+  .count { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  /* Eine Melodie muss am Stück zu lesen sein, deshalb lieber seitlich schieben als umbrechen. */
+  .melody { overflow-x: auto; padding: 4px 4px 12px; }
+  .melody .board-line { grid-template-columns: 2.2em 560px; }
+  .melody .board-label { position: sticky; left: 0; z-index: 2; background: var(--aubergine); }
+  .clips .cell { height: 48px; }
+  .tempo-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; }
+  .tempo-track { grid-row: 2; grid-column: 1 / -1; }
+  .tour, .tour tbody, .tour tr, .tour th, .tour td { display: block; }
+  .tour thead { display: none; }
+  .tour tr { padding: 14px 0; border-top: 2px solid var(--aubergine); }
+  .tour th, .tour td { padding: 3px 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .flat-inside::after { transition: none; } }

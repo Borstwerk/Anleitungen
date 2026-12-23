@@ -1,0 +1,142 @@
+/* „Erster eigener Song“: Flugplan, Bauplan und Countdown. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--bone); }
+
+/* ---------- Startrampe ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(300px, 0.55fr) minmax(0, 1.45fr); } }
+h1 { font-size: clamp(64px, 8.4vw, 156px); }
+h1 span { font-size: 0.74em; }
+h1 span:last-child { font-size: 1.26em; }
+.controls { align-items: end; }
+@media (min-width: 861px) { .controls { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.desk { display: grid; gap: 12px; }
+.desk > * { pointer-events: auto; }
+.desk .now { min-height: 1.3em; margin: 0; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.note { max-width: 78ch; font-size: 15.5px; }
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; max-width: 860px; padding: 22px; border-radius: 16px; background: var(--aubergine); color: var(--bone); }
+
+/* ---------- Flugplan ---------- */
+
+.plan-board { position: relative; display: grid; gap: 8px; padding-top: 38px; }
+.plan-row { display: grid; grid-template-columns: 5.4em var(--columns); gap: 8px; align-items: center; }
+.plan-row b { font-weight: 700; }
+.plan-heads button { min-height: 44px; padding: 2px 0; border: 0; background: none; font-weight: 700; line-height: 1.15; text-align: left; cursor: pointer; }
+.plan-heads button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.plan-heads small { display: block; font-size: 13px; font-weight: 500; }
+.plan-board .cell { height: clamp(44px, 5vw, 64px); padding: 0; border: 2px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
+.plan-board .cell[aria-pressed=true] { border-color: transparent; background: var(--track); }
+.plan-board .cell:hover { opacity: 0.82; }
+/* Kleine Rakete über der hörbaren Stelle, mit einer Linie durch alle Spuren. */
+.plan-marker { position: absolute; z-index: 1; inset: 0 0 0 calc(5.4em + 8px); pointer-events: none; }
+.plan-marker i { position: absolute; top: 34px; bottom: 0; left: calc(var(--at) * 100%); border-left: 3px solid currentColor; }
+.plan-marker i::before { content: ""; position: absolute; bottom: 100%; left: -26px; width: 44px; height: 22px; border-radius: 6px 60% 60% 6px; background: var(--orange); }
+.board-frame { margin: 34px 0 30px; }
+.plan-foot { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(24px, 5vw, 80px); align-items: start; }
+.review { list-style: none; font-size: 18px; }
+.review li { position: relative; padding: 9px 0 9px 40px; }
+.review li::before { content: "?"; position: absolute; top: 9px; left: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); font-weight: 800; line-height: 26px; text-align: center; }
+.review .is-good::before { content: "✓"; background: var(--mint); }
+
+/* ---------- Bauplan ---------- */
+
+.plan-styles { margin: 28px 0 34px; }
+.facts { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 96px); margin: 0 0 40px; }
+.facts dt { color: var(--bone-dim); }
+.facts dd { margin: 0; font: 850 clamp(30px, 3.6vw, 56px)/1 var(--display); font-stretch: 66%; }
+.listen { margin-bottom: 26px; }
+.chord-names { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; color: var(--bone-dim); }
+.chord-names li { padding: 0 8px 10px 0; font-variant-numeric: tabular-nums; }
+.chord-names b { display: block; color: var(--bone); font: 800 clamp(20px, 2.2vw, 32px)/1.1 var(--display); font-stretch: 74%; }
+.roll { position: relative; height: clamp(240px, 28vw, 420px); overflow: hidden; border: 2px solid var(--bone-dim); border-radius: 8px; }
+.roll svg { display: block; width: 100%; height: 100%; }
+.roll line { stroke: var(--aubergine-soft); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.roll rect { transition: opacity 0.2s; }
+.roll .is-dim { opacity: 0.16; }
+#roll-head { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--bone); }
+.beat { max-width: none; margin-top: 34px; table-layout: fixed; }
+.beat caption { padding-bottom: 14px; }
+.beat th { width: 9.5em; padding: 3px 10px 3px 0; border: 0; vertical-align: middle; }
+.beat td, .beat td:first-child { width: auto; padding: 3px; border: 0; }
+.beat td::before { content: ""; display: block; height: clamp(26px, 3vw, 42px); border-radius: 5px; background: var(--aubergine-soft); }
+.beat td { position: relative; }
+.beat .is-on::before { background: var(--orange); }
+.beat span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--aubergine); font-weight: 750; }
+.beat td:nth-of-type(4n) { padding-right: 9px; }
+.beat.is-dim, .beat .is-dim { opacity: 0.3; }
+.midi { display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 20px clamp(24px, 5vw, 80px); align-items: end; margin: 48px 0 24px; }
+.midi h3 { margin-bottom: 8px; }
+.midi p { max-width: 62ch; }
+
+/* ---------- Countdown ---------- */
+
+.count-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 20px clamp(24px, 5vw, 80px); align-items: end; }
+.countdown { display: flex; align-items: end; gap: 18px; font-weight: 700; }
+.countdown b { font: 900 clamp(90px, 13vw, 210px)/0.74 var(--display); font-stretch: 60%; white-space: nowrap; }
+.count-head + .fl-intro { margin: 40px 0 0; }
+.exercises .count { columns: auto; margin: 34px 0 24px; counter-reset: step 10; }
+.count > li {
+  display: grid;
+  grid-template-columns: 1.1em minmax(200px, 0.62fr) minmax(0, 1.6fr);
+  gap: 14px clamp(18px, 3vw, 48px);
+  padding: 26px 0 30px;
+  border-top: 2px solid var(--aubergine);
+  counter-increment: step -1;
+}
+.count > li::before { content: counter(step); width: 0.62em; font: 900 clamp(64px, 7.4vw, 120px)/0.8 var(--display); font-stretch: 62%; }
+.count > li { grid-template-columns: clamp(52px, 6vw, 96px) minmax(200px, 0.6fr) minmax(0, 1.6fr); }
+.count > li > label { align-items: start; align-self: start; padding: 4px 0; }
+.count > li > label b { font: 850 clamp(25px, 2.5vw, 38px)/1 var(--display); font-stretch: 70%; }
+.count input { flex: none; width: 24px; height: 24px; margin-top: 3px; }
+.count > li:has(input:checked)::before, .count > li:has(input:checked) > div { opacity: 0.72; }
+.count ul { margin: 10px 0; padding-left: 1.15em; list-style: disc; }
+.count ul li { padding: 3px 0; }
+.count .goal { font-size: 19px; font-weight: 700; }
+.count .done { margin-bottom: 14px; }
+.count .done b { display: inline; }
+.count ul b, .fl-intro .note b { display: inline; }
+.more { font-size: 15.5px; }
+.more .chip { margin-right: 14px; }
+
+/* ---------- Störungen und Schluss ---------- */
+
+.trouble { max-width: 1100px; margin-top: 28px; }
+.trouble th { width: 34%; font: 800 clamp(20px, 1.8vw, 27px)/1.15 var(--display); font-stretch: 76%; }
+#klemmt { padding-bottom: clamp(48px, 7vw, 104px); }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 6vw, 96px); }
+.lesson .big { margin-bottom: 18px; font: 800 clamp(26px, 3vw, 46px)/1.05 var(--display); font-stretch: 72%; }
+.lesson h3 { margin-bottom: 10px; color: var(--mustard); }
+.lesson ul { margin-bottom: 26px; padding-left: 1.15em; }
+.lesson li + li { margin-top: 6px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 860px) {
+  h1 { margin-bottom: 5vw; font-size: 21vw; }
+  .device-slot { height: 96vw; }
+  .controls { gap: 24px; }
+  .lesson, .plan-foot, .midi, .count-head { grid-template-columns: minmax(0, 1fr); }
+  .count > li { grid-template-columns: 60px minmax(0, 1fr); }
+  .count > li > div { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .play-row .button { flex: 1 1 100%; }
+  .facts { grid-template-columns: auto auto; justify-content: start; }
+  .facts > :last-child { grid-column: 1 / -1; }
+  .flat-view { padding: 12px; }
+  .plan-row { grid-template-columns: 4.6em var(--columns); gap: 4px; font-size: 14px; }
+  .plan-marker { inset-inline-start: calc(4.6em * 14 / 17 + 4px); }
+  .plan-heads button { overflow: hidden; height: 92px; writing-mode: vertical-rl; text-align: right; justify-self: center; }
+  .plan-heads small { display: none; }
+  .plan-board { gap: 5px; }
+  .chord-names { font-size: 13.5px; }
+  .beat th { width: 5.6em; font-size: 13px; }
+  .beat td, .beat td:first-child { padding: 1.5px; }
+  .beat td:nth-of-type(4n) { padding-right: 4px; }
+  .beat span { font-size: 11px; }
+  .trouble th, .trouble td { display: block; width: auto; }
+  .trouble td, .trouble td:first-child { width: auto; padding-top: 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .roll rect { transition: none; } }

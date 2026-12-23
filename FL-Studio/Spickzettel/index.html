@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel: Tastenkürzel in FL Studio</title>
+<meta name="description" content="Tastenkürzel für FL Studio auf Mac und Windows: auf einer Riesentastatur nachschlagen, üben, suchen und ausdrucken. Ein Stepptänzer führt jedes Kürzel vor.">
+<meta name="theme-color" content="#b99fb0">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Zum Nachschlagen</p>
+    <h1 aria-label="Spickzettel">Spick&shy;<wbr>zettel</h1>
+    <p class="lead">Tastenkürzel sind Stepptanz. Jeder Fuß ist ein Finger, und mehr als drei Tasten braucht keins.</p>
+    <p class="lead">Drück eine Taste und sieh, was sie in FL Studio tut. Oder lass dich abfragen.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-keyboard" role="group" aria-label="Tastatur"></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk readout" aria-live="polite">
+      <p class="now" id="now"></p>
+      <div id="meaning"></div>
+    </div>
+    <div class="desk">
+      <div class="switches">
+        <div class="switch" role="radiogroup" aria-label="Was möchtest du?">
+          <label><input type="radio" name="mode" value="lookup" checked><span>Nachschlagen</span></label>
+          <label><input type="radio" name="mode" value="practice"><span>Üben</span></label>
+        </div>
+        <div class="switch" role="radiogroup" aria-label="Tasten für">
+          <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+          <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+        </div>
+      </div>
+      <div class="play-row" id="practice" hidden>
+        <label class="field"><span>Thema</span> <select id="set"></select></label>
+        <button type="button" class="button" id="reveal">Vortanzen</button>
+        <button type="button" class="chip" id="skip">Nächste</button>
+        <p class="score"><span id="score"></span> <button type="button" class="text-button" id="reset-known">Von vorn</button></p>
+      </div>
+      <div class="play-row" id="lookup-help">
+        <button type="button" class="button" id="surprise">Irgendeins vortanzen</button>
+      </div>
+      <div class="play-row">
+        <label class="check"><input type="checkbox" id="real-keyboard"> Meine echte Tastatur benutzen</label>
+        <label class="check"><input type="checkbox" id="sound"> Ton</label>
+      </div>
+      <p class="reserved" id="reserved" hidden></p>
+    </div>
+    <p class="hint"><span class="only-3d">Zum Drehen neben den Tasten ziehen.</span> Umschalttasten wie Shift bleiben nach einem Klick unten, bis die nächste Taste kommt.</p>
+  </div>
+</header>
+
+<main>
+<section class="paper sheet" id="liste" aria-labelledby="list-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="list-title">Alle Kürzel auf einem Zettel</h2>
+      <p class="section-lead">Für FL Studio unter <b id="system-name">macOS</b>. Fast jedes Kürzel gilt nur in dem Fenster, das gerade vorn ist.</p>
+    </div>
+    <button type="button" class="button" id="print">Drucken</button>
+  </div>
+  <div class="tools">
+    <label class="search"><span>Suchen</span><input type="search" id="search" autocomplete="off"></label>
+    <button type="button" class="chip" id="swap-system">Windows-Tasten zeigen</button>
+    <button type="button" class="chip" id="symbols" aria-pressed="false">Symbole ⌘ ⌥ ⇧</button>
+  </div>
+  <div class="choices" id="areas" role="group" aria-label="Bereiche"></div>
+  <p id="count" aria-live="polite"></p>
+  <div class="groups" id="groups"></div>
+</section>
+
+<section class="lab" id="stolpern" aria-labelledby="trouble-title">
+  <h2 id="trouble-title">Wenn ein Kürzel nichts tut</h2>
+  <div class="reasons">
+    <article>
+      <h3>Buchstaben spielen Töne?</h3>
+      <p>Dann ist <b>Typing keyboard to piano</b> an, und jeder Buchstabe ist eine Klaviertaste. <kbd data-windows="Strg">Cmd</kbd> <kbd>T</kbd> schaltet um. Soll sie an bleiben, wähl Werkzeuge mit <kbd>Shift</kbd>, zum Beispiel <kbd>Shift</kbd> <kbd>P</kbd> für den Stift.</p>
+    </article>
+    <article>
+      <h3>Das falsche Fenster ist vorn</h3>
+      <p><kbd>S</kbd> ist in der Playlist das Werkzeug Slip, im Mixer schaltet es die Spur solo. Klick erst in das Fenster, das du meinst.</p>
+    </article>
+    <article>
+      <h3>Die F-Taste macht den Ton leiser</h3>
+      <p><span data-only="macOS">Auf dem MacBook steuern F-Tasten oft Helligkeit und Ton. Halte dann <kbd>Fn</kbd> dazu, oder stell sie in den Systemeinstellungen unter Tastatur um.</span><span data-only="Windows">Auf vielen Laptops steuern F-Tasten Helligkeit und Ton. Halte dann <kbd>Fn</kbd> dazu. Oft lässt sich das im Herstellerprogramm oder im BIOS umstellen.</span></p>
+    </article>
+  </div>
+</section>
+
+<section id="windows" aria-labelledby="translate-title">
+  <h2 id="translate-title">Mac und Windows übersetzen</h2>
+  <p class="section-lead">Viele Videos zeigen das andere System. Diese Tasten entsprechen einander laut Handbuch.</p>
+  <div class="translate">
+    <table>
+      <thead><tr><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Strg</kbd> (Ctrl)</td><td><kbd>Cmd</kbd> ⌘</td></tr>
+        <tr><td><kbd>Alt</kbd></td><td><kbd>Option</kbd> ⌥</td></tr>
+        <tr><td><kbd>Rücktaste</kbd> (Backspace)</td><td><kbd>Delete</kbd> ⌫</td></tr>
+        <tr><td><kbd>Entf</kbd> (Delete)</td><td><kbd>Fn</kbd> <kbd>Delete</kbd></td></tr>
+        <tr><td><kbd>Einfg</kbd> (Insert)</td><td><kbd>Fn</kbd> <kbd>Return</kbd></td></tr>
+      </tbody>
+    </table>
+    <div>
+      <h3>Eine Ausnahme</h3>
+      <p>Noten schnell aufs Raster ziehen ist unter Windows <kbd>Strg</kbd> <kbd>Q</kbd>, auf dem Mac <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>Q</kbd>. <kbd>Cmd</kbd> <kbd>Q</kbd> würde FL Studio beenden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Hinweise</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard &amp; Mouse Shortcuts</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm">Handbuch: Piano roll menu</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: Playlist</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm">Handbuch: Channel Rack</a></li>
+      <li><a href="https://support.apple.com/de-de/102439">Apple: Funktionstasten auf dem Mac verwenden</a></li>
+    </ul>
+    <p>Das Handbuch nennt selbst nicht alle Kürzel. Hier steht eine Auswahl für den Alltag. Die Tastatur zeigt die deutsche Belegung, vereinfacht auf 15 Tasten Breite.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/shortcuts.js"></script>
+<script src="scripts/notation.js"></script>
+<script src="scripts/layouts.js"></script>
+<script src="scripts/lookup.js"></script>
+<script src="scripts/key-input.js"></script>
+<script src="scripts/practice.js"></script>
+<script src="scripts/sheet-store.js"></script>
+<script src="scripts/key-list.js"></script>
+<script src="scripts/flat-keyboard.js"></script>
+<script src="scripts/taps.js"></script>
+<script src="scripts/dancer-parts.js"></script>
+<script src="scripts/dance-floor.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

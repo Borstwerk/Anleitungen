@@ -1,0 +1,131 @@
+/* „Wie das entstanden ist“: zerlegte Maschine, Rollen, Labor und Fehler. Alles Übrige steht in shared/guide.css. */
+body { --mat: #93bb96; --page: var(--mat); }
+
+/* ---------- Bühne ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(290px, 0.62fr) minmax(0, 1.38fr); min-height: max(100svh, 800px); } }
+h1 { font-size: clamp(78px, 11vw, 200px); }
+.controls { align-items: start; }
+.desk { display: grid; gap: 10px; justify-items: start; }
+.desk > * { pointer-events: auto; }
+.readout { min-height: 11.5em; align-content: start; gap: 6px; }
+.part { font-weight: 700; font-size: 15px; }
+.readout .now { min-height: 0; margin: 0; font-size: clamp(30px, 3.2vw, 50px); font-stretch: 66%; line-height: 1; }
+#layer-text { max-width: 58ch; }
+.readout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; min-height: 44px; font-weight: 650; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.play:disabled { opacity: 0.45; cursor: default; }
+#apart { min-width: 152px; }
+
+/* ---------- Flache Schichten ---------- */
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; max-width: 620px; pointer-events: auto; }
+.flat-view svg { display: block; width: 100%; overflow: visible; }
+.layer { cursor: pointer; transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1); }
+.layer text { font-family: var(--display); font-weight: 750; font-stretch: 60%; white-space: pre; }
+.layer .key-edge { filter: brightness(0.62); }
+.layer .face, .layer .lit { transition: filter 0.4s; }
+.is-dark [data-layer=ideas] .face, .is-dark .lit { filter: brightness(0.45); }
+.layer:focus-visible { outline: none; }
+.layer:focus-visible .face { stroke: #fff; stroke-width: 0.2; }
+
+/* ---------- Ein alter Traum ---------- */
+
+.dream { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 24px clamp(24px, 5vw, 80px); }
+.dream p { max-width: 34em; font-size: clamp(21px, 2vw, 29px); line-height: 1.42; }
+.dream p + p { margin-top: 0.85em; }
+.dream .aside { color: var(--mustard); }
+
+/* ---------- Rollen und Tage ---------- */
+
+table { width: 100%; max-width: 1240px; margin-top: 38px; border-collapse: collapse; }
+th, td { padding: 16px 32px 16px 0; border-top: 1px solid var(--aubergine); text-align: left; vertical-align: top; font-weight: 400; }
+thead th, thead td { border-top: 0; font: 850 clamp(26px, 2.6vw, 40px)/1 var(--display); font-stretch: 66%; }
+tbody th { width: 24%; font: 800 clamp(20px, 1.8vw, 26px)/1.15 var(--display); font-stretch: 80%; }
+.roles td { width: 38%; }
+.pictures td:last-child { width: 26%; font-weight: 650; }
+.days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 52px); margin-top: 30px; list-style: none; }
+.days time { display: block; margin-bottom: 8px; font: 850 clamp(24px, 2.4vw, 36px)/1 var(--display); font-stretch: 66%; }
+
+/* ---------- Labor ---------- */
+
+.lab .section-lead + .section-lead { margin-top: 12px; }
+.place-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(24px, 5vw, 80px); align-items: start; }
+.floor {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 34px solid var(--mat);
+  border-radius: 14px;
+  background: var(--mat) repeating-linear-gradient(90deg, rgb(43 26 38 / 16%) 0 1px, transparent 1px 10%) 0 0 / 100%;
+  color: var(--aubergine);
+  touch-action: none;
+  cursor: grab;
+}
+.edge { position: absolute; left: 0; font-size: 14.5px; font-weight: 650; pointer-events: none; }
+.edge-back { top: -26px; }
+.edge-front { bottom: -26px; }
+.figure {
+  position: absolute;
+  width: 66px;
+  height: 78px;
+  margin: -62px 0 0 -33px;
+  transform-origin: 50% 80%;
+  padding: 0;
+  border: 0;
+  border-radius: 33px 33px 12px 12px;
+  background: #d9501c;
+  box-shadow: 0 9px 0 -2px rgb(43 26 38 / 32%);
+  cursor: inherit;
+}
+.lab .figure:focus-visible { outline-color: var(--aubergine); }
+.eyes, .eyes::after { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 50% 60%, var(--aubergine) 0 5px, #fff6e3 5.5px); }
+.eyes { top: 20px; left: 14px; }
+.eyes::after { content: ""; left: 21px; }
+.place-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px; }
+.values { color: var(--bone-dim); font-variant-numeric: tabular-nums; }
+.values b { display: inline-block; min-width: 3.2em; color: var(--mustard); }
+pre { margin: 0; scrollbar-color: var(--aubergine-soft) transparent; padding: clamp(16px, 2vw, 28px); overflow-x: auto; border-radius: 12px; background: #1c1018; font: 14.5px/1.65 ui-monospace, Consolas, Menlo, monospace; }
+.note { max-width: 66ch; margin-top: 36px; }
+.lab .note { color: var(--bone-dim); }
+
+/* ---------- Fehler, Prüfung, Erfahrungen ---------- */
+
+.mistakes ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 6vw, 100px); margin-top: 40px; list-style: none; }
+.mistakes h3, .lessons h3 { margin-bottom: 10px; }
+.mistakes li p { max-width: 56ch; }
+.mistakes li p + p { margin-top: 10px; }
+.checks { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px clamp(28px, 6vw, 100px); margin-top: 30px; }
+.checks h3 { padding-bottom: 14px; border-bottom: 2px solid var(--bone); color: var(--mustard); font-size: clamp(32px, 3.6vw, 56px); font-stretch: 62%; }
+.checks ul { list-style: none; }
+.checks li { max-width: 60ch; padding: 14px 0; border-bottom: 1px solid var(--aubergine-soft); }
+.turns-title { margin-top: 64px; font-size: clamp(30px, 3.2vw, 48px); font-stretch: 66%; }
+.lessons h4 { margin-bottom: 10px; font: 800 clamp(20px, 1.8vw, 26px)/1.15 var(--display); font-stretch: 80%; }
+.lessons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 52px); margin-top: 36px; list-style: none; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1260px) {
+  #layers { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 420px; gap: 6px; }
+  #layers span { padding: 0 6px; border-width: 2px; border-radius: 9px; }
+}
+@media (max-width: 1100px) { .lessons, .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  h1 { font-size: 25vw; }
+  .device-slot { height: 92vw; min-height: 0; }
+  .is-flat .device-slot { height: auto; }
+  .place-lab, .mistakes ol, .checks, .dream { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .lessons, .days { grid-template-columns: minmax(0, 1fr); }
+  .play-row { width: 100%; }
+  .play-row .button, .play-row .chip { flex: 1; }
+  th, td { padding-right: 12px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: block; padding: 14px 0; border-top: 1px solid var(--aubergine); }
+  tbody th, tbody td, .roles td, .pictures td:last-child { display: block; width: auto; padding: 3px 0; border: 0; }
+  .roles td:nth-child(2)::before { content: "Rainer: "; font-weight: 700; }
+  .roles td:nth-child(3)::before { content: "Claude: "; font-weight: 700; }
+  pre { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .layer, .layer .face { transition: none; } }

@@ -1,0 +1,174 @@
+/* „Genre-Projekte“: Teilelisten, Bauanleitung und Tausch-Labor. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--orange); }
+
+/* ---------- Bühne ---------- */
+
+.transport { flex-wrap: wrap; gap: 10px; }
+.text-link { margin-left: 8px; font-weight: 650; }
+body:not(.is-flat) #tray { display: none; }
+
+/* ---------- Teilelisten ---------- */
+
+.part-list { list-style: none; }
+.part-list button {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 22px;
+  gap: 0 12px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 10px 9px 0;
+  border: 0;
+  border-top: 2px solid var(--aubergine);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.part-list i {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border: 2px dashed currentColor;
+  border-radius: 7px;
+  font: 800 16px/1 var(--display);
+}
+.part-list b { grid-column: 2; line-height: 1.2; }
+.part-list span { grid-column: 2; font-size: 14.5px; line-height: 1.25; }
+.part-list .is-built i { border-style: solid; background: var(--track); }
+.part-list .is-done::after { content: "✓"; grid-area: 1 / 3 / 3; font-weight: 800; }
+.part-list button:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.part-list [aria-current] { background: var(--aubergine); color: var(--bone); padding-left: 10px; }
+.part-list [aria-current] i { border-color: var(--bone); }
+.part-list [aria-current].is-built i { color: var(--aubergine); }
+
+/* Als Gießrahmen in der flachen Ansicht */
+.is-tray { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; border: solid var(--bone); border-width: 6px 3px; border-radius: 12px; }
+.is-tray li { border: solid var(--bone); border-width: 0 3px; }
+.is-tray li:nth-child(n + 6) { border-top-width: 6px; }
+/* Lo-Fi hat neun Teile. Ein leeres Fach hält den Rahmen geschlossen. */
+.is-tray:has(li:nth-child(9):last-child)::after { content: ""; border: solid var(--bone); border-width: 6px 3px 0; }
+.is-tray button { grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; height: 100%; min-height: 128px; padding: 14px 12px; border: 0; }
+.is-tray button > * { grid-area: auto; }
+.is-tray i { width: 40px; }
+.is-tray .is-done::after { grid-area: 1 / 1; justify-self: end; }
+.is-tray [aria-current] { padding-left: 12px; border-radius: 4px; }
+
+/* ---------- Bauanleitung ---------- */
+
+.notice { max-width: 78ch; margin-top: 30px; padding: 16px 20px; border: 2px solid var(--aubergine); border-radius: 9px; }
+.manual { display: grid; grid-template-columns: minmax(250px, 0.42fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 84px); align-items: start; margin-top: 44px; }
+.kit-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-facts { margin: 14px 0; font-weight: 650; }
+#done-count { margin-top: 14px; font-weight: 650; }
+.manual-pages { scroll-margin-top: 20px; }
+.manual article { position: relative; padding-left: clamp(96px, 13vw, 210px); min-height: 480px; }
+.page-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--orange);
+  font: 900 clamp(120px, 15vw, 250px)/0.74 var(--display);
+  font-stretch: 50%;
+  letter-spacing: -0.04em;
+}
+.manual article h3 { font-size: clamp(34px, 4vw, 62px); font-stretch: 62%; line-height: 0.95; outline: none; }
+.page-piece { margin-top: 8px; font-weight: 650; }
+.manual article ul { max-width: 62ch; margin: 22px 0 0; padding-left: 1.15em; }
+.manual article li + li { margin-top: 8px; }
+.why { max-width: 58ch; margin-top: 24px; font-size: 19px; line-height: 1.45; }
+.page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.page-tools .check { margin-left: 8px; }
+.page-buttons { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-left: clamp(96px, 13vw, 210px); }
+.page-buttons .button:disabled { opacity: 0.35; cursor: default; }
+
+/* ---------- Raster und Piano Roll ---------- */
+
+.grid-chart, .note-chart { max-width: 820px; margin-top: 26px; padding: 16px; border-radius: 9px; background: var(--aubergine); color: var(--bone); }
+.grid-chart { display: grid; gap: 14px; }
+.grid-row { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+.grid-row b { font-size: 15px; }
+.grid-row p { grid-column: 2; color: var(--bone-dim); font-size: 14.5px; }
+.grid-cells { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; }
+.grid-cells i { display: grid; place-items: center; height: 34px; border-radius: 4px; background: var(--aubergine-raised); color: var(--aubergine); font: 850 17px/1 var(--display); }
+.grid-cells i:nth-child(4n + 1):not(:first-child) { margin-left: 4px; }
+.grid-cells .is-soft { background: color-mix(in srgb, var(--track) 38%, var(--aubergine-raised)); }
+.grid-cells .is-normal { background: color-mix(in srgb, var(--track) 82%, var(--aubergine)); }
+.grid-cells .is-loud { background: var(--track); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 45%); }
+.grid-cells .is-faded { opacity: 0.35; }
+
+.roll-chart { --row: clamp(13px, calc(190px / var(--rows)), 20px); display: grid; grid-template-columns: 2.6em minmax(0, 1fr); }
+.roll-keys span { display: block; height: var(--row); color: var(--bone-dim); font-size: 12px; line-height: var(--row); font-variant-numeric: tabular-nums; }
+.roll-paper {
+  position: relative;
+  height: calc(var(--row) * var(--rows));
+  background:
+    repeating-linear-gradient(90deg, rgb(240 226 196 / 55%) 0 2px, transparent 2px 25%),
+    repeating-linear-gradient(90deg, rgb(240 226 196 / 16%) 0 1px, transparent 1px 6.25%),
+    var(--aubergine-raised);
+}
+.roll-lane { position: absolute; left: 0; right: 0; height: var(--row); background: rgb(0 0 0 / 22%); }
+.roll-note { position: absolute; height: var(--row); border: 1px solid var(--aubergine-raised); border-radius: 4px; background: var(--track); }
+.note-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 16px 0 0; font-size: 14.5px; line-height: 1.4; }
+.note-text dt { color: var(--bone-dim); }
+.note-text dd { margin: 0; font-weight: 600; }
+
+/* ---------- Labor ---------- */
+
+.swap { display: grid; margin-bottom: 30px; }
+.swap fieldset { display: grid; grid-template-columns: minmax(200px, 0.5fr) minmax(0, 1fr); min-width: 0; padding: 16px 0; border-top: 1px solid var(--aubergine-soft); }
+.swap legend { float: left; padding: 0; color: var(--bone-dim); font-size: 15px; }
+.swap legend b { display: block; color: var(--bone); font: 800 clamp(26px, 3vw, 44px)/1 var(--display); font-stretch: 62%; }
+.swap-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.swap-choices input { position: absolute; opacity: 0; }
+.swap-choices span { display: grid; place-items: center; height: 100%; min-height: 64px; padding: 6px 10px; border: 2px solid var(--aubergine-soft); border-radius: 9px; font: 750 clamp(16px, 1.5vw, 21px)/1.1 var(--display); text-align: center; cursor: pointer; }
+.swap-choices label:hover span { background: var(--aubergine-raised); }
+.swap-choices input:checked + span { border-color: var(--kit); background: var(--kit); color: var(--aubergine); }
+.swap-choices input:focus-visible + span { outline: 3px solid var(--bone); outline-offset: 3px; }
+[data-kit-name=trap] { --kit: var(--mustard); }
+[data-kit-name=house] { --kit: var(--mint); }
+[data-kit-name=lofi] { --kit: var(--sky); }
+#swap-name { font: 750 19px/1.2 var(--display); }
+
+/* ---------- Vergleich ---------- */
+
+.table-scroll { margin-top: 32px; overflow-x: auto; }
+.compare-table { max-width: none; min-width: 640px; }
+.compare-table td:first-of-type { width: auto; }
+.compare-table th[scope=row] { width: 20%; }
+.compare-table thead th { font: 850 clamp(24px, 2.4vw, 36px)/1 var(--display); font-stretch: 62%; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1180px) {
+  .is-tray button { padding: 12px 8px; }
+  .is-tray b { font-size: 14px; }
+  .is-tray span { font-size: 13px; }
+}
+@media (max-width: 860px) {
+  .manual { grid-template-columns: minmax(0, 1fr); }
+  /* Die Liste wird zur Zahlenreihe, der Name des Schritts steht auf der Seite. */
+  #part-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; }
+  #part-list button { display: block; position: relative; padding: 0; border: 0; background: none; }
+  #part-list i { height: 44px; color: var(--aubergine); border-color: var(--aubergine); }
+  #part-list [aria-current] i { box-shadow: 0 0 0 3px var(--bone), 0 0 0 6px var(--aubergine); }
+  #part-list b, #part-list span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #part-list .is-done::after { position: absolute; right: 3px; top: -1px; color: var(--aubergine); font-size: 13px; }
+  .manual article { min-height: 0; padding: 0; }
+  .page-number { position: static; display: block; margin-bottom: 14px; font-size: 130px; }
+  .page-buttons { padding: 0; }
+  .is-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .is-tray li:nth-child(n + 3) { border-top-width: 6px; }
+  .is-tray button { min-height: 104px; padding: 14px 12px; }
+  .is-tray b { font-size: inherit; }
+  .is-tray span { font-size: 14.5px; }
+  .controls .transport { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls .play { grid-column: 1 / -1; }
+  .swap fieldset { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 600px) {
+  .grid-row { grid-template-columns: minmax(0, 1fr); }
+  .grid-row p { grid-column: 1; }
+  .grid-cells { gap: 2px; }
+  .note-text { grid-template-columns: minmax(0, 1fr); }
+  .page-tools .check { margin-left: 0; }
+}

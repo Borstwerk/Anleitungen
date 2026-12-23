@@ -1,0 +1,119 @@
+/* „Plugins“: Pedalbrett, Reihenfolge, Stimmtricks und Katalog. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--rose); }
+
+/* ---------- Bühne ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(300px, 0.5fr) minmax(0, 1.5fr); } }
+.controls { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+.now { min-height: 0; margin-bottom: 4px; }
+#pedal-text { min-height: 3em; max-width: 58ch; }
+.pedal-knob { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; pointer-events: auto; }
+.pedal-knob .slider { flex: 1 1 260px; }
+.pedal-knob .slider span { min-width: 6.4em; }
+.pedal-knob .slider output { min-width: 9em; text-align: left; }
+.chip:disabled { opacity: 0.4; cursor: default; }
+.board-controls { display: grid; gap: 12px; }
+.board-controls > * { pointer-events: auto; }
+#chain { list-style: none; }
+#chain .chip { min-height: 52px; padding: 5px 13px; line-height: 1.15; text-align: left; }
+#chain .chip b { display: block; }
+#chain .chip small { font-size: 14px; font-weight: 500; }
+#chain .chip.is-selected { box-shadow: 0 0 0 3px var(--rose), 0 0 0 6px var(--aubergine); }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.play-row > span { font-weight: 650; }
+.file-button { position: relative; display: inline-flex; align-items: center; }
+.file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.file-button:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }
+#file-name { overflow-wrap: anywhere; }
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; }
+#flat-board { display: block; width: 100%; overflow: visible; }
+#flat-board text { fill: var(--aubergine); font: 850 23px/1 var(--display); text-anchor: middle; }
+.cord { stroke: var(--aubergine); stroke-width: 9; }
+.pedal { transition: transform 0.45s ease-in-out; }
+.pedal .shut, .pedal.is-asleep .open { display: none; }
+.pedal.is-asleep .shut { display: inline; }
+.pedal.is-asleep { filter: saturate(0.3) brightness(0.86); }
+
+/* ---------- Sorten ---------- */
+
+.kinds { margin: 40px 0 0; }
+.kinds > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px clamp(20px, 4vw, 64px); align-items: baseline; padding: 18px 0; border-top: 2px solid var(--aubergine); }
+.kinds dt { font: 850 clamp(30px, 3.6vw, 56px)/0.95 var(--display); font-stretch: 64%; }
+.kinds dd { margin: 0; }
+.signal { display: flex; flex-wrap: wrap; margin: 22px 0 40px; list-style: none; border-radius: 9px; background: var(--aubergine); color: var(--bone); font: 800 clamp(18px, 1.7vw, 25px)/1.1 var(--display); font-stretch: 80%; }
+.signal li { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0 18px 22px; }
+.signal li::after { content: "→"; color: var(--mustard); }
+.signal li:last-child { flex-grow: 0; padding-right: 22px; }
+.signal li:last-child::after { content: none; }
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(28px, 6vw, 96px); }
+
+/* ---------- Hörvergleiche ---------- */
+
+.lab .methods li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 20em; border-color: var(--aubergine-soft); }
+.lab summary { cursor: pointer; font-weight: 650; }
+.lab details p { margin-top: 6px; }
+.lab .chip[aria-pressed=true] { border-color: var(--mustard); background: var(--mustard); color: var(--aubergine); }
+.voice-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.tricks li { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.4fr) minmax(0, 1.6fr) 14em; }
+.tricks h3 small { display: block; margin-top: 5px; font: 600 15px/1.2 "Schibsted Grotesk", sans-serif; }
+.compare .chip:only-child { border-radius: 9px; border-right-width: 2px; }
+
+/* ---------- Starter-Set und Ketten ---------- */
+
+.starter { columns: 3; column-gap: clamp(24px, 4vw, 64px); margin: 36px 0 56px; list-style: none; }
+.starter li { break-inside: avoid; padding: 10px 0 14px; border-top: 1px solid var(--aubergine-soft); color: var(--bone-dim); }
+.starter b { display: block; color: var(--bone); font: 800 23px/1.15 var(--display); font-stretch: 80%; }
+.chains { margin: 24px 0 0; }
+.chains > div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 8px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--aubergine-soft); }
+.chains dt { font: 800 23px/1.1 var(--display); font-stretch: 80%; color: var(--mustard); }
+.chains dd { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 0; }
+.chains span { position: relative; padding: 7px 13px; border: 2px solid var(--bone-dim); border-radius: 7px; font-weight: 600; }
+.chains span + span::before { content: "→"; position: absolute; right: calc(100% + 7px); color: var(--mustard); }
+.chains .is-send { border-style: dashed; }
+
+/* ---------- Katalog ---------- */
+
+.catalog { background: var(--sky); }
+.catalog-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px; margin: 32px 0 20px; }
+.search span { display: block; margin-bottom: 4px; font-weight: 650; }
+.search input { width: min(340px, 100%); min-height: 48px; padding: 0 14px; border: 2px solid var(--aubergine); border-radius: 9px; background: #fff; }
+.search input::placeholder { color: #6b5a66; }
+#edition-text { max-width: 74ch; min-height: 3em; }
+#count { margin: 6px 0 28px; font-weight: 700; }
+#catalog-list { columns: 3; column-gap: clamp(24px, 4vw, 64px); }
+#catalog-list section { margin-bottom: 30px; }
+#catalog-list h3 { padding-bottom: 8px; border-bottom: 3px solid var(--aubergine); break-after: avoid; }
+#catalog-list ul { list-style: none; }
+#catalog-list li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid rgb(43 26 38 / 35%); font-size: 15.5px; line-height: 1.4; }
+#catalog-list a { font-size: 17px; font-weight: 750; }
+#catalog-list small { font-size: 14px; font-weight: 600; }
+#catalog-list .is-missing { color: #38424d; }
+
+@media (max-width: 1000px) {
+  .lab .methods li { grid-template-columns: minmax(0, 1fr) auto; }
+  .tricks li { grid-template-columns: minmax(0, 1fr) auto; }
+  .starter, #catalog-list { columns: 2; }
+}
+@media (max-width: 860px) {
+  .device-slot { height: 116vw; }
+  .controls, .notes { grid-template-columns: minmax(0, 1fr); }
+  .kinds > div { grid-template-columns: minmax(0, 1fr); }
+  .signal { flex-direction: column; padding: 8px 0; }
+  .signal li { flex: none; justify-content: flex-start; padding: 8px 22px; }
+  .signal li::after { content: "↓"; }
+}
+@media (max-width: 600px) {
+  .pedal-knob .slider { flex-wrap: wrap; gap: 4px 14px; }
+  .pedal-knob .slider input { order: 1; flex-basis: 100%; }
+  .pedal-knob .slider output { min-width: 0; }
+  .lab .methods li, .tricks li { grid-template-columns: minmax(0, 1fr); }
+  .methods li > .compare { grid-area: auto; justify-self: start; }
+  .starter, #catalog-list { columns: 1; }
+  .chains > div { grid-template-columns: minmax(0, 1fr); }
+  #editions { width: 100%; }
+  #editions label { flex: 1 1 auto; }
+  #editions span { padding: 0 8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .pedal { transition: none; } }

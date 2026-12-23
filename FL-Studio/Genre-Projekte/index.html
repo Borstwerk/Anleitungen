@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genre-Projekte in FL Studio</title>
+<meta name="description" content="Trap, House und Lo-Fi als Bausatz: drei Tracks Teil für Teil in FL Studio nachbauen, jeden Schritt anhören und danach die Teile untereinander tauschen.">
+<meta name="theme-color" content="#ee6a34">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 8 von 15</p>
+    <h1>Genre-<span>Projekte</span></h1>
+    <p class="lead">Drei Tracks als Bausatz. Jedes Teil im Rahmen ist ein Schritt in FL Studio. Sitzt es, spielt seine Spur mit.</p>
+    <p class="lead">Drück auf Start und setz dann Teil für Teil ein.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <ol class="part-list is-tray" id="tray" aria-label="Teile des Bausatzes"></ol>
+  </div>
+
+  <div class="controls">
+    <div class="choices kit-choice" role="group" aria-label="Bausatz wählen"></div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="transport">
+        <button type="button" class="button play">Abspielen</button>
+        <button type="button" class="chip" data-step-by="-1">Teil zurück</button>
+        <button type="button" class="chip" data-step-by="1">Nächstes Teil</button>
+        <a class="text-link" href="#anleitung">Zum Bauschritt</a>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Teil im Rahmen anklicken baut bis dorthin. Ziehen dreht die Werkbank.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="anleitung" aria-labelledby="manual-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="manual-title">Bauanleitung</h2>
+      <p class="section-lead">Leg FL Studio daneben und geh Teil für Teil vor. Rechne mit ein bis zwei Stunden pro Projekt. Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tastenkürzel für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <p class="notice"><b>Testversion?</b> Speichern geht, aber wieder öffnen kannst du das Projekt erst nach dem Kauf. Bau es in einem Rutsch und exportier am Ende. Mehr dazu in <a href="../Projekte-organisieren/index.html#schloss">Projekte organisieren</a>.</p>
+
+  <div class="manual">
+    <div class="manual-side">
+      <div class="kit-choice" role="group" aria-label="Bausatz wählen"></div>
+      <p class="kit-facts" id="kit-facts"></p>
+      <ol class="part-list" id="part-list" aria-label="Bauschritte"></ol>
+      <p id="done-count" aria-live="polite"></p>
+    </div>
+
+    <div class="manual-pages" id="pages">
+      <div data-kit="trap">
+        <article>
+          <h3>Projekt einrichten</h3>
+          <ul>
+            <li>Leeres Projekt anlegen und gleich unter einem Namen speichern.</li>
+            <li>Tempo auf <b>140</b> stellen.</li>
+            <li>Im Channel Rack Rechtsklick auf <b>Pattern Length</b> und 4 Takte wählen.</li>
+          </ul>
+          <p class="why">Die Snare kommt gleich nur einmal pro Takt. Deshalb fühlen sich 140 BPM an wie 70: langsam und schwer, während die Hi-Hats Tempo machen.</p>
+        </article>
+        <article>
+          <h3>Glocken-Melodie</h3>
+          <ul>
+            <li>Neues Instrument <b>3x Osc</b>. Oszillator 1 auf Sinus, Oszillator 2 auf Dreieck, <b>Coarse</b> +12, <b>Mix Level</b> 30 %.</li>
+            <li>Kanal-Einstellungen, Reiter <b>Envelope / Instrument › Volume</b>: Hüllkurve an, Decay kurz, Sustain auf null. Jetzt klingt es angeschlagen.</li>
+            <li>Im Piano Roll Rechtsklick auf <b>Snap to scale</b>, C und Minor wählen. Dann die Noten setzen, alles Achtel.</li>
+          </ul>
+          <div data-roll="melody"></div>
+          <p class="why">Das Motiv kehrt drei Takte lang immer wieder zum C zurück. Diese einfache Wiederholung prägt sich ein.</p>
+        </article>
+        <article>
+          <h3>Akkorde darunter</h3>
+          <ul>
+            <li>Zweiter Kanal mit einem weichen Pad, zum Beispiel nach dem <a href="../Sounddesign/index.html#rezepte">Rezept Pad</a>.</li>
+            <li>Zwei Takte c-Moll, dann je ein Takt As-Dur und B-Dur. Das Piano Roll schreibt As als G# und B als A#.</li>
+            <li>Leise mischen. Das Pad füllt nur den Hintergrund.</li>
+          </ul>
+          <div data-roll="chords"></div>
+          <p class="why">As und B sind in c-Moll die Stufen VI und VII. Das klingt dunkel und zieht zurück zum Anfang.</p>
+        </article>
+        <article>
+          <h3>Hi-Hats</h3>
+          <ul>
+            <li>Hi-Hat aus dem Browser (<kbd data-windows="Alt">Option</kbd> <kbd>F8</kbd>) ins Channel Rack ziehen.</li>
+            <li>Rechtsklick auf den Kanal-Knopf, <b>Fill each 2 steps</b>. Das sind Achtel.</li>
+            <li>Mit <kbd data-windows="Strg">Cmd</kbd> <kbd>K</kbd> den Graph Editor öffnen und jeden zweiten Schlag etwas leiser ziehen.</li>
+          </ul>
+          <div data-grid="hat"></div>
+          <p class="why">Achtel treiben bei diesem Tempo, ohne hektisch zu werden. Die schnellen Rolls kommen in Schritt 8 dazu.</p>
+        </article>
+        <article>
+          <h3>Snare und Clap</h3>
+          <ul>
+            <li>Snare und Clap als zwei Kanäle anlegen, beide nur auf Schritt 9. Das ist die Drei.</li>
+            <li>Erst gleich laut drehen, dann die Clap ein wenig zurücknehmen.</li>
+          </ul>
+          <div data-grid="snare"></div>
+          <p class="why">Halftime heißt: ein Schlag pro Takt. Der muss sitzen und darf laut sein. Zusammen klingen Snare und Clap breiter als einzeln.</p>
+        </article>
+        <article>
+          <h3>Kick</h3>
+          <ul>
+            <li>Kurze Kick auf Schritt 1, 7 und 11 setzen.</li>
+            <li>Im vierten Takt kommt ein Schlag auf Schritt 13 dazu.</li>
+          </ul>
+          <div data-grid="kick"></div>
+          <p class="why">Die Kick setzt nur den Akzent. Den langen Bass liefert gleich die 808.</p>
+        </article>
+        <article>
+          <h3>808 mit Glide</h3>
+          <ul>
+            <li>Neues 3x Osc nach dem <a href="../Sounddesign/index.html#rezepte">Rezept 808</a>: Sinus, kurze Pitch-Hüllkurve, langer Decay.</li>
+            <li>Kanal-Einstellungen, Reiter <b>Misc</b>: <b>Mono</b> an, <b>SLIDE</b> etwa ein Viertel auf.</li>
+            <li>Noten setzen. Die letzte in Takt 2 ragt in Takt 3 hinein, dort gleitet die 808 von C3 nach G#3.</li>
+          </ul>
+          <div data-roll="bass"></div>
+          <p class="why">Die 808 spielt den Rhythmus der Kick und die Grundtöne der Akkorde. Ein Glide pro Durchlauf reicht, sonst verliert er seine Wirkung.</p>
+        </article>
+        <article>
+          <h3>Hi-Hat-Rolls</h3>
+          <ul>
+            <li>Rechtsklick auf den Kanal-Knopf der Hi-Hat, <b>Piano roll</b>.</li>
+            <li>Raster (Snap) feiner stellen. An den Stellen mit Zahl so viele Schläge auf eine Achtel malen, am schnellsten mit <b>Paint</b> (<kbd>B</kbd>).</li>
+            <li>Unten die Lautstärke innerhalb eines Rolls ansteigen lassen.</li>
+          </ul>
+          <div data-grid="rolls"></div>
+          <p class="why">Ein Roll am Ende eines Takts kündigt den nächsten an.</p>
+        </article>
+        <article>
+          <h3>Arrangieren</h3>
+          <ul>
+            <li>Im Pattern-Menü <b>Split by channel</b> wählen. Jede Spur bekommt ihr eigenes Pattern.</li>
+            <li>In der Playlist verteilen. Ein Vorschlag: Intro 8 Takte nur Glocken und Akkorde, Hook 16 mit allem, Strophe 16 ohne Glocken, Hook 16, Outro 8.</li>
+            <li>Vor jeder Hook im letzten Takt Kick und 808 weglassen.</li>
+          </ul>
+          <p class="why">Wer den Bass kurz vermisst, freut sich über den Einsatz. Ausprobieren kannst du das im <a href="../Arrangement/index.html#labor">Arrangement-Labor</a>.</p>
+        </article>
+        <article>
+          <h3>Mischen und sichern</h3>
+          <ul>
+            <li>Alle Kanäle auswählen und mit <kbd data-windows="Strg">Cmd</kbd> <kbd>L</kbd> auf freie Mixer-Spuren legen.</li>
+            <li>Kick und 808 am lautesten, Glocken klar darüber, Pad leise. Der Master bleibt unter 0 dB.</li>
+            <li>Mit <kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> als WAV exportieren. Ein zweites Mal mit <b>Split mixer tracks</b>, dann hast du jede Spur einzeln.</li>
+          </ul>
+          <p class="why">Aus den Einzelspuren kannst du den Song auch dann neu mischen, wenn sich das Projekt nicht mehr öffnen lässt. Mehr in <a href="../Mischen/index.html">Mischen und Mastern</a>.</p>
+        </article>
+      </div>
+
+      <div data-kit="house">
+        <article>
+          <h3>Projekt einrichten</h3>
+          <ul>
+            <li>Leeres Projekt anlegen und gleich speichern.</li>
+            <li>Tempo auf <b>124</b> stellen.</li>
+            <li>Im Channel Rack Rechtsklick auf <b>Pattern Length</b>, 4 Takte. Den Regler <b>Swing</b> auf etwa 10 % drehen.</li>
+          </ul>
+          <p class="why">So wenig Swing hörst du kaum. Du merkst aber, wenn er fehlt.</p>
+        </article>
+        <article>
+          <h3>Kick</h3>
+          <ul>
+            <li>Eine trockene, kurze Kick ins Channel Rack ziehen.</li>
+            <li>Rechtsklick auf den Kanal-Knopf, <b>Fill each 4 steps</b>.</li>
+          </ul>
+          <div data-grid="kick"></div>
+          <p class="why">Ein Schlag auf jede Zählzeit, „Four on the floor“. Darauf steht der ganze Track, wie das Haus auf seinem Fundament.</p>
+        </article>
+        <article>
+          <h3>Clap und Hi-Hats</h3>
+          <ul>
+            <li>Clap auf Schritt 5 und 13.</li>
+            <li>Offene Hi-Hat auf Schritt 3, 7, 11 und 15, die geschlossene dazwischen. Die blassen Schläge im Graph Editor leiser ziehen.</li>
+            <li>Kanal-Einstellungen, Reiter <b>Misc › Cut Groups</b>: geschlossene Hat <b>Cut</b> 1, offene Hat <b>Cut by</b> 1.</li>
+          </ul>
+          <div data-grid="clap hat openHat"></div>
+          <p class="why">Das „Tss“ zwischen den Kicks schiebt House nach vorn. Die Cut-Gruppe hält es kurz.</p>
+        </article>
+        <article>
+          <h3>Akkord-Stabs</h3>
+          <ul>
+            <li>3x Osc nach dem <a href="../Sounddesign/index.html#rezepte">Rezept Pluck</a> einstellen.</li>
+            <li>Im Piano Roll Rechtsklick auf <b>Snap to scale</b>, A und Minor wählen.</li>
+            <li>Am, F, C und G, je ein Takt, kurz und immer zwischen den Kicks. Setz einen Takt, verdopple ihn mit <kbd data-windows="Strg">Cmd</kbd> <kbd>B</kbd> und verschieb die Töne.</li>
+          </ul>
+          <div data-roll="chords"></div>
+          <p class="why">Die Akkorde antworten der Kick: Bum, tschak, bum, tschak.</p>
+        </article>
+        <article>
+          <h3>Off-Beat-Bass</h3>
+          <ul>
+            <li>Neues 3x Osc: Oszillator 1 Sägezahn, Oszillator 2 Rechteck mit <b>Coarse</b> −12 und <b>Mix Level</b> 40 %. Filter dunkel.</li>
+            <li>Der Grundton jedes Akkords, auf denselben Stellen wie die Stabs, eine Oktave tiefer.</li>
+          </ul>
+          <div data-roll="bass"></div>
+          <p class="why">Der Bass spielt genau dann, wenn die Kick Pause hat. So kommen sich die beiden nicht in die Quere.</p>
+        </article>
+        <article>
+          <h3>Sidechain</h3>
+          <ul>
+            <li>Kick, Bass und Stabs auf eigene Mixer-Spuren legen, Kanäle auswählen und <kbd data-windows="Strg">Cmd</kbd> <kbd>L</kbd>. Auf der Bass-Spur <b>Fruity Limiter</b> laden.</li>
+            <li>Die Kick-Spur auswählen. Dann Rechtsklick auf den Send-Schalter unten an der Bass-Spur, <b>Sidechain to this track</b>.</li>
+            <li>Im Limiter auf <b>COMP</b> wechseln, Rechtsklick auf <b>SIDECHAIN</b> und die Kick-Spur wählen.</li>
+            <li><b>THRESH</b> herunter, <b>RATIO</b> hoch, bis der Bass bei jeder Kick wegduckt. Dasselbe für die Stabs.</li>
+          </ul>
+          <p class="why">Hör Schritt 5 und 6 nacheinander. Mit Sidechain atmet der Track im Takt der Kick. Am Modell geht das ganze Haus in die Knie.</p>
+        </article>
+        <article>
+          <h3>Lead-Melodie</h3>
+          <ul>
+            <li>3x Osc nach dem <a href="../Sounddesign/index.html#rezepte">Rezept Lead</a>, oder ein Preset aus <b>FLEX</b>.</li>
+            <li>Jeder Takt beginnt mit drei kurzen Tönen und endet auf einem langen.</li>
+            <li>Etwas Hall dazu, damit der Lead über dem Rest schwebt.</li>
+          </ul>
+          <div data-roll="melody"></div>
+          <p class="why">Jeder Takt hat denselben Rhythmus, nur die Töne ändern sich. Das macht die Melodie eingängig.</p>
+        </article>
+        <article>
+          <h3>Shaker</h3>
+          <ul>
+            <li>Shaker-Sample laden und alle 16 Schritte füllen.</li>
+            <li>Im Graph Editor leise ziehen, Schritt 1, 5, 9 und 13 noch leiser.</li>
+          </ul>
+          <div data-grid="shaker"></div>
+          <p class="why">Der Shaker füllt die Lücken zwischen den Hi-Hats. Auf den Zählzeiten macht er der Kick Platz.</p>
+        </article>
+        <article>
+          <h3>Arrangieren</h3>
+          <ul>
+            <li>Im Pattern-Menü <b>Split by channel</b>, dann in der Playlist verteilen.</li>
+            <li>Ein Vorschlag: Intro 16 Takte, Break 16 ohne Kick, Build-up 8, Drop 16 mit allem, Break 8, Build-up 8, Drop 16, Outro 16.</li>
+          </ul>
+          <p class="why">Lange Intros und Outros aus Drums helfen DJs beim Mischen. Diese Form kannst du im <a href="../Arrangement/index.html#labor">Arrangement-Labor</a> unter EDM abfahren.</p>
+        </article>
+        <article>
+          <h3>Mischen und sichern</h3>
+          <ul>
+            <li>Zuerst die Kick laut einstellen, alles andere danach ausrichten.</li>
+            <li>Mit einem EQ den Bass unter etwa 30 Hz beschneiden, die Stabs unter etwa 150 Hz.</li>
+            <li>Mit <kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> als WAV exportieren, dann noch einmal mit <b>Split mixer tracks</b> für die Einzelspuren.</li>
+          </ul>
+          <p class="why">Unten ist nur Platz für Kick und Bass. Mehr in <a href="../Mischen/index.html">Mischen und Mastern</a>.</p>
+        </article>
+      </div>
+
+      <div data-kit="lofi">
+        <article>
+          <h3>Projekt einrichten</h3>
+          <ul>
+            <li>Leeres Projekt anlegen und gleich speichern.</li>
+            <li>Tempo auf <b>82</b> stellen.</li>
+            <li>Im Channel Rack Rechtsklick auf <b>Pattern Length</b>, 4 Takte. Den Regler <b>Swing</b> auf etwa 60 % drehen.</li>
+          </ul>
+          <p class="why">Langsames Tempo und viel Swing ergeben das leicht schleppende Gefühl.</p>
+        </article>
+        <article>
+          <h3>Septakkorde</h3>
+          <ul>
+            <li>Such in <b>FLEX</b> ein E-Piano. Oder nimm 3x Osc mit Sinus und leisem Dreieck eine Oktave höher, kurzer Attack, langer Release.</li>
+            <li>Gm7, C7, Fmaj7 und Dm7, je ein Takt mit vier Tönen.</li>
+            <li>Alle Noten auswählen, <kbd data-windows="Alt">Option</kbd> <kbd>S</kbd> öffnet <b>Strum</b>. Die Töne kommen dann leicht nacheinander, wie von Hand gespielt.</li>
+          </ul>
+          <div data-roll="chords"></div>
+          <p class="why">Der vierte Ton macht die Akkorde weich. Die ersten drei bilden ii–V–I, die häufigste Akkordfolge im Jazz.</p>
+        </article>
+        <article>
+          <h3>Drums mit Swing</h3>
+          <ul>
+            <li>Kick, Snare und Hi-Hat wie im Raster setzen.</li>
+            <li>Mit <kbd data-windows="Strg">Cmd</kbd> <kbd>K</kbd> den Graph Editor öffnen und die blassen Hi-Hats auf etwa ein Drittel ziehen.</li>
+            <li>Hüpft die Kick zu sehr? Kanal-Einstellungen, <b>Misc › Time › Swing</b> auf 0 %, nur für diesen Kanal.</li>
+          </ul>
+          <div data-grid="kick snare hat"></div>
+          <p class="why">Der Swing verschiebt jede zweite Sechzehntel. Deshalb hörst du ihn vor allem an den leisen Hi-Hats.</p>
+        </article>
+        <article>
+          <h3>Weicher Bass</h3>
+          <ul>
+            <li>3x Osc mit Sinus und etwas Dreieck, Filter dunkel.</li>
+            <li>In jedem Takt zwei Töne: erst der Grundton, dann die Quinte.</li>
+          </ul>
+          <div data-roll="bass"></div>
+          <p class="why">Zwei Töne pro Takt genügen. Lo-Fi lebt von den Pausen.</p>
+        </article>
+        <article>
+          <h3>Sparsame Melodie</h3>
+          <ul>
+            <li>Weicher Klang: Flöte, Glocke oder 3x Osc mit Dreieck.</li>
+            <li>Wenige Töne, jeweils erst nach dem ersten Schlag des Takts.</li>
+          </ul>
+          <div data-roll="melody"></div>
+          <p class="why">Erst der Akkord, dann die Antwort. So deckt die Melodie nichts zu.</p>
+        </article>
+        <article>
+          <h3>Vinyl und Filter</h3>
+          <ul>
+            <li>Ein Sample mit Plattenknistern über die ganze Länge legen, sehr leise.</li>
+            <li>Auf den Master <b>Fruity Filter</b> laden, <b>Low Pass</b> aufdrehen und <b>Cutoff Freq</b> senken, bis es leicht dumpf klingt.</li>
+            <li>Sollen die Drums klar bleiben, leg das Filter nur auf eine Gruppe aus E-Piano, Bass und Melodie.</li>
+          </ul>
+          <p class="why">Rauschen und fehlende Höhen kennt das Ohr von alten Aufnahmen. Mehr braucht es nicht für das Lo-Fi-Gefühl.</p>
+        </article>
+        <article>
+          <h3>Humanize</h3>
+          <ul>
+            <li>Im Graph Editor die Lautstärke der Hi-Hats unregelmäßig ziehen.</li>
+            <li>Snare-Kanal: Kanal-Einstellungen, <b>Misc › Time › Shift</b> ein kleines Stück aufdrehen. Sie kommt dann etwas zu spät.</li>
+            <li>Im Piano Roll einzelne Akkordtöne minimal verschieben.</li>
+          </ul>
+          <p class="why">Kleine Fehler klingen nach Menschen. Deshalb steht auch der Rekorder ein wenig schief.</p>
+        </article>
+        <article>
+          <h3>Arrangieren</h3>
+          <ul>
+            <li>Im Pattern-Menü <b>Split by channel</b>, dann in der Playlist verteilen.</li>
+            <li>Ein Vorschlag: Intro 4 Takte nur E-Piano, Teil A 16 mit allem, Teil B 8 ohne Kick, Teil A 16, Outro 4.</li>
+            <li>Vor dem zweiten Teil A das Filter kurz schließen und wieder öffnen.</li>
+          </ul>
+          <p class="why">Lo-Fi läuft oft nebenbei. Wenig Veränderung ist hier Absicht.</p>
+        </article>
+        <article>
+          <h3>Mischen und sichern</h3>
+          <ul>
+            <li>Die Drums nicht zu laut. Das E-Piano ist die Hauptsache.</li>
+            <li>Mit <kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> als WAV exportieren, dann noch einmal mit <b>Split mixer tracks</b>.</li>
+            <li>Zusätzlich im Piano Roll des E-Pianos <kbd>Shift</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>M</kbd>. Das sichert die Akkorde als MIDI-Datei.</li>
+          </ul>
+          <p class="why">Die MIDI-Datei kannst du später in jedes Projekt laden, auch mit einem anderen Klang. Mehr in <a href="../Mischen/index.html">Mischen und Mastern</a>.</p>
+        </article>
+      </div>
+
+      <div class="page-buttons">
+        <button type="button" class="button" data-page-by="-1">Zurück</button>
+        <button type="button" class="button" data-page-by="1">Nächster Schritt</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="labor" aria-labelledby="lab-title">
+  <h2 id="lab-title">Jetzt die Teile tauschen</h2>
+  <div class="lab-intro">
+    <p>Was macht Trap zu Trap? Nimm die Drums aus einem Bausatz, die Noten aus dem nächsten und den Klang aus dem dritten. Es passt immer zusammen, denn Akkorde, Bass und Melodie wechseln gemeinsam.</p>
+    <p>Änderungen gelten sofort, auch während es läuft. Ändere immer nur eine Zeile, dann hörst du, was sie ausmacht.</p>
+  </div>
+  <div class="swap" id="swap"></div>
+  <div class="lab-bar">
+    <button type="button" class="button" id="swap-play">Abspielen</button>
+    <button type="button" class="chip" id="swap-dice">Würfeln</button>
+    <p id="swap-name" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="paper" id="vergleich" aria-labelledby="compare-title">
+  <h2 id="compare-title">Daran erkennst du sie</h2>
+  <p class="section-lead">Meist verraten schon Snare und Bass, was gerade läuft. Die Werte sind typisch, keine Vorschrift.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Vergleich, waagerecht scrollbar">
+    <table class="compare-table">
+      <thead><tr><th scope="col">Merkmal</th><th scope="col">Trap</th><th scope="col">House</th><th scope="col">Lo-Fi</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tempo</th><td>130 bis 150 BPM, wirkt halb so schnell</td><td>120 bis 128 BPM</td><td>70 bis 90 BPM</td></tr>
+        <tr><th scope="row">Snare oder Clap</th><td>nur auf der 3</td><td>auf 2 und 4</td><td>auf 2 und 4, etwas zu spät</td></tr>
+        <tr><th scope="row">Kick</th><td>sparsam, gibt der 808 den Anschlag</td><td>auf jedem Schlag</td><td>locker um die 1 und die 3</td></tr>
+        <tr><th scope="row">Bass</th><td>lange 808, gleitet</td><td>kurz, zwischen den Kicks</td><td>weich, wenige Töne</td></tr>
+        <tr><th scope="row">Akkorde</th><td>dunkle Fläche in Moll</td><td>kurze Stabs</td><td>Septakkorde, gebrochen angeschlagen</td></tr>
+        <tr><th scope="row">Swing</th><td>keiner</td><td>ein Hauch</td><td>viel</td></tr>
+        <tr><th scope="row">Erkennungszeichen</th><td>Hi-Hat-Rolls</td><td>Sidechain-Pumpen</td><td>Knistern und dumpfer Klang</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Und jetzt deiner</h2>
+  <p class="section-lead">Nachbauen ist der Anfang. Mit diesen Aufgaben wird daraus etwas Eigenes. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Ein Track steht</b> Alle Schritte eines Bausatzes, vom leeren Projekt bis zum Export.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Andere Tonart</b> Alle Noten in Akkorden, Bass und Melodie um denselben Abstand verschieben.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Eigene Melodie</b> Die Vorlage stumm schalten und über dieselben Akkorde eine neue schreiben.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Ein Teil getauscht</b> Deine liebste Mischung aus dem Labor in FL Studio nachbauen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Eigene Klänge</b> Mindestens zwei Spuren mit anderen Sounds besetzen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Zweites Genre</b> Noch einen Bausatz, diesmal erst hören, dann bauen und zuletzt nachlesen.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 8 ist geschafft. Die Congas gehören jetzt zu deinem Song.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm">Handbuch: Channel Rack</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm">Handbuch: Piano roll</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm">Handbuch: Miscellaneous Channel Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_ins.htm">Handbuch: Envelope / Instrument Settings</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm">Handbuch: Mixer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm">Handbuch: Fruity Limiter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm">Handbuch: Fruity Filter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm">Handbuch: Exporting Audio &amp; MIDI</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Trial mode</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Keyboard and Mouse Shortcuts</a></li>
+    </ul>
+    <p>Noten, Muster und Klangeinstellungen sind eigene Beispiele. Tempo, Swing und Lautstärken sind Faustregeln, keine Handbuch-Werte. Die Klänge im Browser sind vereinfacht und klingen nicht genau wie in FL Studio.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/recipes.js"></script>
+<script src="../shared/scripts/patch.js"></script>
+<script src="../shared/scripts/voice-engine.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/sounds.js"></script>
+<script src="scripts/kits.js"></script>
+<script src="scripts/kit-player.js"></script>
+<script src="scripts/kit-progress.js"></script>
+<script src="scripts/note-charts.js"></script>
+<script src="scripts/part-list.js"></script>
+<script src="scripts/manual.js"></script>
+<script src="scripts/swap-lab.js"></script>
+<script src="scripts/model-flag.js"></script>
+<script src="scripts/model-mousetrap.js"></script>
+<script src="scripts/model-house.js"></script>
+<script src="scripts/model-recorder.js"></script>
+<script src="scripts/workbench-parts.js"></script>
+<script src="scripts/workbench.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

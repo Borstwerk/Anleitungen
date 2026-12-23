@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein erster eigener Song in FL Studio</title>
+<meta name="description" content="Von der leeren Datei zum fertigen Song: Stil wählen, Bauplan mit Noten zum Laden bekommen, Aufbau planen und in neun Schritten in FL Studio nachbauen.">
+<meta name="theme-color" content="#f0e2c4">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 3 von 15</p>
+    <h1><span>Erster</span><span>eigener</span><span>Song</span></h1>
+    <p class="lead">In neun Schritten von der leeren Datei zum fertigen Song. Jeder Schritt zählt den Countdown herunter.</p>
+    <p class="lead">Drück auf Start und hör dir den Flug an. Vier Spuren sind vier Triebwerke.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view"><div id="flat-board" role="group" aria-label="Flugplan"></div></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <div class="play-row">
+        <button type="button" class="button play" id="play" aria-pressed="false">Starten</button>
+      </div>
+      <div class="choices" id="styles" role="group" aria-label="Stil"></div>
+    </div>
+    <div class="desk">
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="choices" id="sections" role="group" aria-label="Ab hier abspielen"></div>
+    </div>
+    <p class="hint"><span class="only-3d">Klick ein Triebwerk an: am Boden hörst du es allein, im Flug schaltest du es im laufenden Teil an oder aus.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="crate" id="bauplan" aria-labelledby="blueprint-title">
+  <h2 id="blueprint-title">Dein Bauplan</h2>
+  <p class="section-lead">Wähl einen Stil. Alles auf dieser Seite passt sich an, auch die neun Schritte unten. Du musst noch nichts von Noten verstehen, bau es einfach nach.</p>
+  <div class="choices plan-styles" id="plan-styles" role="group" aria-label="Stil"></div>
+  <dl class="facts">
+    <div><dt>Tempo</dt><dd><b data-plan="tempo"></b> BPM</dd></div>
+    <div><dt>Tonart</dt><dd data-plan="key"></dd></div>
+    <div><dt>Fünf Töne, die immer passen</dt><dd data-plan="fiveNotes"></dd></div>
+  </dl>
+  <div class="listen">
+    <div class="choices" id="parts" role="group" aria-label="Anhören"></div>
+  </div>
+  <ol class="chord-names" id="chord-names" aria-label="Akkorde, je ein Takt"></ol>
+  <div class="roll" id="roll" aria-hidden="true"></div>
+  <table class="beat" id="beat-table">
+    <caption>Der Beat in 16 Steps</caption>
+    <tbody id="beat"></tbody>
+  </table>
+  <div class="midi">
+    <div>
+      <h3>Noten zum Mitnehmen</h3>
+      <p>Du kannst die Noten selbst eintragen, das übt am meisten. Oder du lädst sie als MIDI-Datei: In der Piano Roll oben links auf das kleine Dreieck, dann <b>File › Import MIDI file</b>.</p>
+    </div>
+    <div class="choices" role="group" aria-label="MIDI-Datei laden">
+      <button type="button" class="button" data-midi="chords">Akkorde</button>
+      <button type="button" class="button" data-midi="bass">Bass</button>
+      <button type="button" class="button" data-midi="melody">Melodie</button>
+    </div>
+  </div>
+  <p class="note">Notennamen wie in FL Studio: B statt H, und das mittlere C heißt C5.</p>
+</section>
+
+<section class="paper" id="flugplan" aria-labelledby="plan-title">
+  <h2 id="plan-title">Dein Flugplan</h2>
+  <p class="section-lead">Aus vier Takten wird ein Song, wenn nicht immer alles spielt. Schalte Spuren an und aus. Genau so malst du später die Pattern in die Playlist.</p>
+  <div class="board-frame"><div id="plan-board" role="group" aria-label="Flugplan"></div></div>
+  <div class="plan-foot">
+    <div class="play-row">
+      <button type="button" class="button" id="play-plan">Von vorn anhören oder stoppen</button>
+      <button type="button" class="text-button" id="reset-plan">Aufbau zurücksetzen</button>
+    </div>
+    <ul class="review" id="review" aria-live="polite" aria-label="Prüfung des Aufbaus"></ul>
+  </div>
+</section>
+
+<section class="exercises" id="schritte" aria-labelledby="steps-title">
+  <div class="count-head">
+    <div>
+      <h2 id="steps-title">Der Countdown</h2>
+      <p class="section-lead">Neun Schritte in FL Studio. Hak ab, was geschafft ist. Bei jedem Schritt kannst du hören, wie weit dein Song dann ist.</p>
+    </div>
+    <p class="countdown"><b id="countdown"></b><span id="countdown-text" aria-live="polite"></span></p>
+  </div>
+  <div class="fl-intro">
+    <p class="note"><b>Testversion?</b> Ein gespeichertes Projekt öffnet sie erst nach dem Kauf wieder. Bau in einem Rutsch oder lass FL Studio offen, und exportiere, bevor du schließt. Mehr dazu in <a href="../Projekte-organisieren/index.html#schloss">Station 2</a>.</p>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <ol class="count" id="exercises">
+    <li>
+      <label><input type="checkbox" data-minutes="10"><b>Projekt anlegen</b></label>
+      <div>
+        <p class="goal">Ein leeres Projekt mit dem richtigen Tempo und einem Namen.</p>
+        <ul>
+          <li><b>File › New</b> öffnet ein leeres Projekt nach deiner Vorlage.</li>
+          <li>Stell oben das Tempo auf <b data-plan="tempo"></b>: auf die großen Ziffern klicken und ziehen.</li>
+          <li>Speichern mit <kbd>Umschalt</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>S</kbd>, etwa als „Erster Song“.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> oben <span data-plan="tempo"></span> steht.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 10 Minuten, <a href="../Projekte-organisieren/index.html">Projekte organisieren</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="20"><b>Der Beat</b></label>
+      <div>
+        <p class="goal">Ein Pattern mit Kick, Snare und Hi-Hat, das rund läuft.</p>
+        <ul>
+          <li><kbd>F6</kbd> öffnet das Channel Rack. Andere Sounds ziehst du aus dem Browser auf einen Kanal.</li>
+          <li>Setz die Steps. <span data-plan="beat"></span>.</li>
+          <li><kbd>F2</kbd> benennt das Pattern um, zum Beispiel in „Drums“.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> du mit dem Kopf nickst. Es müssen nicht genau diese Steps sein.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 20 Minuten, <a href="../Beats-Drums/index.html">Beats und Drums</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="25"><b>Die Akkorde</b></label>
+      <div>
+        <p class="goal">Vier Akkorde, je einer pro Takt.</p>
+        <ul>
+          <li><kbd>F4</kbd> springt zum nächsten leeren Pattern und fragt gleich nach dem Namen.</li>
+          <li>Instrument dazu: unten im Channel Rack auf das Plus, hier passt <span data-plan="chordSound"></span>.</li>
+          <li><kbd>F7</kbd> öffnet die Piano Roll. Unter <b>View › Scale highlighting</b> stellst du <b data-plan="root"></b> und <b data-plan="scale"></b> ein.</li>
+          <li>Trag die Akkorde ein: <span data-plan="chordNotes"></span>. Das <b>Stamp</b>-Werkzeug setzt ganze Akkorde mit einem Klick.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> alle vier Akkorde in Schleife laufen.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 25 Minuten, <a href="../Akkorde-Melodien/index.html">Akkorde und Melodien</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="15"><b>Der Bass</b></label>
+      <div>
+        <p class="goal">Die Grundtöne der Akkorde, tief und kurz.</p>
+        <ul>
+          <li>Neues Pattern „Bass“ und ein Bass-Preset, zum Beispiel aus FLEX.</li>
+          <li>Pro Takt ein Ton: <span data-plan="bassNotes"></span>. Den Rhythmus siehst du oben im Bauplan.</li>
+          <li>Liegen Akkorde und Bass im selben Pattern, zeigt <kbd data-windows="Alt">Option</kbd> <kbd>V</kbd> die Noten der anderen Kanäle grau im Hintergrund.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> Bass und Kick zusammen schieben, ohne sich zu überdecken.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 15 Minuten, <a href="../Sounddesign/index.html">Sounddesign</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="25"><b>Die Melodie</b></label>
+      <div>
+        <p class="goal">Eine Idee für den Refrain, die hängen bleibt.</p>
+        <ul>
+          <li>Neues Pattern „Melodie“ und ein Sound dazu, hier passt <span data-plan="melodySound"></span>.</li>
+          <li>Fang mit diesen fünf Tönen an: <span data-plan="fiveNotes"></span>. Sie passen immer, andere sind Gewürz.</li>
+          <li>Zwei Takte Frage, zwei Takte Antwort: gleich anfangen, anders aufhören. Pausen gehören dazu.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> du sie nach dem dritten Hören mitsummst.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 25 Minuten, <a href="../Akkorde-Melodien/index.html">Akkorde und Melodien</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="25"><b>Der Aufbau</b></label>
+      <div>
+        <p class="goal">Ein Song mit Anfang, Höhepunkt und Ende.</p>
+        <ul>
+          <li><kbd>F5</kbd> öffnet die Playlist. <kbd>L</kbd> schaltet vom Pattern- in den Song-Modus.</li>
+          <li>Mit <kbd>B</kbd> malst du das gewählte Pattern in eine Spur, Rechtsklick löscht.</li>
+          <li>Mal deinen <a href="#flugplan">Flugplan</a> nach: 40 Takte in sechs Teilen.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> der Song von vorn bis hinten durchläuft und der Refrain abhebt.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 25 Minuten, <a href="../Arrangement/index.html">Arrangement</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="30"><b>Die Stimme</b></label>
+      <div>
+        <p class="goal">Freiwillig: singen, sprechen oder rappen im Refrain.</p>
+        <ul>
+          <li>Aufnehmen geht ab der Producer Edition und in der Testversion davon.</li>
+          <li>Kopfhörer auf, Mikrofon-Eingang im Mixer wählen, Spur scharf schalten, aufnehmen.</li>
+          <li>Mach mehrere Versuche und behalte den besten.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> die Stimme im Refrain sitzt. Auslassen zählt auch, dann hak es ab.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 30 Minuten, <a href="../Aufnahme/index.html">Stimme aufnehmen</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="30"><b>Der Mix</b></label>
+      <div>
+        <p class="goal">Alles ist zu hören, nichts übersteuert.</p>
+        <ul>
+          <li>Gib jedem Kanal eine eigene Mixerspur: im Channel Rack an der kleinen Nummer neben dem Kanal ziehen.</li>
+          <li><kbd>F9</kbd> öffnet den Mixer. Fang mit Kick und Bass an, dann Melodie, dann der Rest.</li>
+          <li>Akkorde und Hi-Hat etwas zur Seite, Hall auf eine eigene Spur.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> du alle Spuren heraushörst und die Anzeige am Master nie orange wird.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 30 Minuten, <a href="../Mischen/index.html">Mischen und Mastern</a></p>
+      </div>
+    </li>
+    <li>
+      <label><input type="checkbox" data-minutes="15"><b>Master und Export</b></label>
+      <div>
+        <p class="goal">Eine Datei, die du verschicken kannst.</p>
+        <ul>
+          <li>Einen Limiter, etwa Fruity Limiter, in den letzten Platz am Master, dann vorsichtig lauter machen.</li>
+          <li><kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> exportiert WAV zum Aufheben, <kbd>Umschalt</kbd> <kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> MP3 zum Verschicken.</li>
+          <li>In der Testversion zusätzlich mit <b>Split mixer tracks</b> alle Spuren einzeln sichern.</li>
+        </ul>
+        <p class="done"><b>Fertig, wenn</b> der Song auf deinem Handy läuft.</p>
+        <p class="more"><button type="button" class="chip" data-hear>So klingt es</button> 15 Minuten, <a href="../Mischen/index.html">Mischen und Mastern</a></p>
+      </div>
+    </li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 3 ist geschafft. Der erste Song ist gelandet.</label>
+</section>
+
+<section class="paper" id="klemmt" aria-labelledby="trouble-title">
+  <h2 id="trouble-title">Houston, wir haben ein Problem</h2>
+  <p class="section-lead">Fünf Dinge, die beim ersten Song fast jeden erwischen.</p>
+  <table class="trouble">
+    <tbody>
+      <tr><th scope="row">Ich höre nur ein Pattern</th><td>FL Studio steht im Pattern-Modus. <kbd>L</kbd> schaltet in den Song-Modus.</td></tr>
+      <tr><th scope="row">Mein Beat ist plötzlich weg</th><td>Du bist in einem anderen, leeren Pattern. Wähl oben im Pattern-Wähler wieder „Drums“.</td></tr>
+      <tr><th scope="row">Eine Änderung taucht überall auf</th><td>Alle Clips desselben Patterns gehören zusammen. <b>Make unique</b> im Menü des Clips macht daraus ein eigenes Pattern.</td></tr>
+      <tr><th scope="row">Es klingt schief</th><td>Prüf in der Piano Roll unter <b>View › Scale highlighting</b>, ob die Tonart stimmt und deine Noten hineinpassen.</td></tr>
+      <tr><th scope="row">Der Hall bricht am Ende ab</th><td>Wähl im Export-Fenster bei <b>Tail</b> die Option <b>Leave remainder</b>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="crate" id="danach" aria-labelledby="after-title">
+  <h2 id="after-title">Nach der Landung</h2>
+  <div class="lesson">
+    <div>
+      <p class="big">Dein erster Song muss nicht gut sein. Er muss fertig sein.</p>
+      <p>Beim zweiten kennst du die Knöpfe, beim dritten weißt du, was du anders machen willst.</p>
+    </div>
+    <div>
+      <h3>Drei nächste Flüge</h3>
+      <ul>
+        <li>Denselben Bauplan in einem anderen Stil nachbauen.</li>
+        <li>Nur die Akkordfolge ändern und hören, was mit der Melodie passiert.</li>
+        <li>Eine Woche warten, dann den Mix noch einmal machen.</li>
+      </ul>
+      <h3>Wenn du ihn veröffentlichst</h3>
+      <p>Was du selbst komponierst, gehört dir. Für fremde Samples, Acapellas oder Songs brauchst du die Erlaubnis der Rechteinhaber. Lies auch die Lizenz der Sounds, die du benutzt hast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm">Handbuch: Tastenkürzel</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm">Handbuch: Werkzeugleiste, Tempo und Pattern-Wähler</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm">Handbuch: Channel Rack</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm">Handbuch: Piano Roll</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm">Handbuch: Menü der Piano Roll, MIDI-Import</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm">Handbuch: Playlist</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm">Handbuch: Audio aufnehmen</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_levelsandmixing.htm">Handbuch: Levels, Mixing &amp; Clipping</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm">Handbuch: Export</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Editionen und Testversion</a></li>
+    </ul>
+    <p>Menünamen stehen hier englisch wie im Handbuch, in der deutschen Oberfläche heißen manche anders. Tempo, Akkorde, Beats, Aufbau und Zeitangaben sind übliche Ausgangspunkte, keine Regeln. Die vier Prüfungen am Flugplan sind Faustregeln. Die Klänge der Seite sind schlichter als echte Instrumente in FL Studio.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/button-grid.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/blueprints.js"></script>
+<script src="scripts/flight-plan.js"></script>
+<script src="scripts/first-song-store.js"></script>
+<script src="scripts/midi-file.js"></script>
+<script src="scripts/rocket-player.js"></script>
+<script src="scripts/plan-board.js"></script>
+<script src="scripts/blueprint-view.js"></script>
+<script src="scripts/rocket-parts.js"></script>
+<script src="scripts/flight-scenery.js"></script>
+<script src="scripts/launch-pad.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

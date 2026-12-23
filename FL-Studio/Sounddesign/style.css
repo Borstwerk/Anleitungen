@@ -1,0 +1,113 @@
+/* „Sounddesign“: Klangband, Wellenformen, Reglerkette und Rezepte. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--orange); }
+
+/* ---------- Bühne ---------- */
+
+.sound-choice { display: grid; gap: 14px; pointer-events: auto; }
+.sliders { display: grid; gap: 4px; flex: 1; }
+.sliders .slider span { min-width: 5.2em; }
+.sliders .slider output, .knob-field output { font-variant-numeric: normal; }
+.sliders .slider output { min-width: 4.8em; }
+
+.band-view { width: 100%; border-radius: 12px; background: var(--aubergine); overflow: hidden; }
+body:not(.is-flat) .device-slot .band-view { display: none; }
+.ribbon-chart { display: block; width: 100%; height: clamp(150px, 19vw, 280px); }
+/* Die Breiten entsprechen den drei Teilen des Bands: 5 zu 1,5 zu 10. */
+.band-parts { display: grid; grid-template-columns: 5fr 11.5fr; padding: 0 16px 12px; color: var(--bone); font: 750 clamp(14px, 1.3vw, 18px)/1.2 var(--display); }
+.band-parts span:nth-child(2) { display: flex; justify-content: space-between; gap: 12px; }
+
+/* ---------- Bauplan und Wellenformen ---------- */
+
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); margin-top: 40px; list-style: none; }
+.parts b { display: block; margin-bottom: 6px; font: 800 clamp(20px, 1.7vw, 26px)/1.1 var(--display); font-stretch: 80%; }
+.parts small { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 650; }
+
+.wave-title { margin: 64px 0 8px; }
+.waves { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 24px; overflow: hidden; border-radius: 12px; }
+.waves button {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 10px;
+  padding: 20px 18px 22px;
+  border: 0;
+  background: var(--wave-color);
+  color: var(--aubergine);
+  text-align: left;
+  cursor: pointer;
+}
+.waves button:hover { filter: brightness(1.06); }
+.waves button[aria-pressed=true] { background: var(--aubergine); color: var(--bone); }
+.waves button:focus-visible { outline: 4px solid var(--aubergine); outline-offset: -7px; }
+.waves button[aria-pressed=true]:focus-visible { outline-color: var(--bone); }
+.waves b { font: 850 clamp(22px, 2.3vw, 38px)/1 var(--display); font-stretch: 66%; }
+.waves svg { display: block; width: 100%; overflow: visible; }
+.waves path { fill: none; stroke: currentColor; stroke-linejoin: round; }
+.wave-curve path { stroke-width: 3.4; }
+.wave-partials path { stroke-width: 5; }
+.wave-partials { padding-top: 8px; border-top: 2px solid currentColor; }
+
+/* ---------- Labor ---------- */
+
+.lab .band-view { background: #1c0f18; }
+.lab .band-stick { position: sticky; top: 0; z-index: 3; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter); background: var(--aubergine); }
+.lab .ribbon-chart { height: clamp(110px, 12vw, 180px); }
+.lab .keyboard { margin-top: 20px; border-color: #1c0f18; background: #1c0f18; }
+.octave { display: flex; align-items: center; gap: 12px; margin-left: auto; font-weight: 650; }
+.octave .chip:disabled { opacity: 0.4; cursor: default; }
+.recipe-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab .chip[aria-pressed=true] { border-color: var(--mustard); background: var(--mustard); color: var(--aubergine); }
+
+.patch { margin-top: 44px; list-style: none; }
+.patch > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 16px clamp(24px, 5vw, 80px); padding: 26px 0; border-top: 1px solid var(--aubergine-soft); }
+.patch h4 { margin: 0 0 12px; font: 750 19px/1.1 var(--display); }
+.patch p { margin-top: 6px; color: var(--bone-dim); font-size: 15.5px; }
+.patch .place { color: var(--mustard); font-weight: 650; }
+.row-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; align-items: end; }
+.row-fields .field { display: grid; gap: 6px; justify-items: stretch; }
+.knob-field { display: grid; grid-template-columns: 1fr auto; align-items: baseline; font-weight: 600; }
+.knob-field output { color: var(--mustard); }
+.knob-field input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; }
+.oscillators { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3vw, 44px); }
+.oscillator[data-oscillator="1"] { --osc: #f0e2c4; }
+.oscillator[data-oscillator="2"] { --osc: #ef8f95; }
+.oscillator[data-oscillator="3"] { --osc: #a9d6bf; }
+.oscillator h4 { color: var(--osc); }
+.oscillator .knob-field { margin-top: 10px; }
+.oscillator.is-silent .wave-switch, .oscillator.is-silent h4 { opacity: 0.55; }
+.wave-switch { --switch-ink: var(--osc); }
+.wave-switch label { flex: 1; }
+.wave-switch span { min-height: 44px; padding: 0 5px; }
+.wave-switch svg { width: 100%; max-width: 38px; }
+.wave-switch path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
+
+/* ---------- Rezepte ---------- */
+
+.records.recipes li { grid-template-columns: minmax(150px, 0.8fr) minmax(200px, 0.75fr) minmax(0, 2fr); }
+.recipe-shape path { fill: none; stroke: var(--mustard); stroke-width: 2.2; stroke-linejoin: round; }
+.recipe-shape svg { display: block; width: 100%; }
+.recipe-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.records.recipes dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1000px) {
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oscillators { grid-template-columns: minmax(0, 1fr); }
+  .patch > li { grid-template-columns: minmax(0, 1fr); }
+  .records.recipes li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .records.recipes dl { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .waves { grid-template-columns: minmax(0, 1fr); }
+  .waves button { grid-template-columns: 110px minmax(0, 1fr); grid-template-rows: auto; gap: 6px 18px; align-items: center; }
+  .waves b, .waves .wave-text { grid-column: 2; }
+  .wave-curve { grid-area: 1 / 1; }
+  .wave-partials { grid-area: 2 / 1; }
+}
+@media (max-width: 600px) {
+  .parts { grid-template-columns: minmax(0, 1fr); }
+  .row-fields { grid-template-columns: minmax(0, 1fr); }
+  .records.recipes li { grid-template-columns: minmax(0, 1fr); }
+  .records.recipes dl { grid-template-columns: minmax(0, 1fr); }
+  .octave { margin-left: 0; }
+}

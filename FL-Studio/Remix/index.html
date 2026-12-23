@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einen Remix machen in FL Studio</title>
+<meta name="description" content="Remix mit FL Studio: Gesang herauslösen, Tempo und Tonart anpassen, neue Musik darunter bauen. Mit einem Tresor, der nur aufgeht, wenn Gesang und Akkorde zusammenpassen.">
+<meta name="theme-color" content="#8fbcd6">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 14 von 15</p>
+    <h1>Remix</h1>
+    <p class="lead">Tonart heißt auf Englisch <i lang="en">key</i>, also Schlüssel. Bei diesem Tresor stimmt das.</p>
+    <p class="lead">Die sechs Bolzen am Rad sind die Töne des Gesangs. Der Ring zeigt, welche Töne die Akkorde erlauben. Rastet alles ein, geht die Tür auf.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view"><div id="flat-ring"></div></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <p class="now" id="verdict" aria-live="polite"></p>
+      <div class="play-row">
+        <button type="button" class="button play" id="play" aria-pressed="false">Abspielen</button>
+        <div class="switch" role="radiogroup" aria-label="Gesang anpassen mit">
+          <label><input type="radio" name="mode" value="stretch"><span>Stretch</span></label>
+          <label><input type="radio" name="mode" value="resample"><span>Resample</span></label>
+        </div>
+      </div>
+      <p class="mode-note" id="mode-note"></p>
+    </div>
+    <div class="desk">
+      <label class="slider"><span>Tempo</span><input type="range" id="tempo" min="70" max="150" step="1"><output id="tempo-value" for="tempo"></output></label>
+      <label class="slider"><span>Tonhöhe</span><input type="range" id="pitch" min="-6" max="6" step="1"><output id="pitch-value" for="pitch"></output></label>
+      <div class="choices" id="chords" role="group" aria-label="Neue Akkorde"></div>
+      <div class="choices" id="beats" role="group" aria-label="Neuer Beat"></div>
+    </div>
+    <p class="hint"><span class="only-3d">Zieh am Rad oder an der Tempo-Scheibe. Ein Klick auf den Riemen kuppelt ihn ein und aus, einer auf den Ring wechselt die Akkorde.</span> <span class="keyboard-hint">Leertaste: Abspielen und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="auftraege" aria-labelledby="jobs-title">
+  <h2 id="jobs-title">Drei Tresore zum Knacken</h2>
+  <p class="section-lead">Jeder Auftrag stellt den Tresor oben ein. Danach bist du dran. Wer alle drei schafft, hat verstanden, worauf es beim Remix ankommt.</p>
+  <ol class="jobs" id="jobs"></ol>
+</section>
+
+<section class="paper" id="material" aria-labelledby="material-title">
+  <h2 id="material-title">Was gehört in den Tresor?</h2>
+  <p class="section-lead">Ein Remix braucht den Gesang ohne die alte Musik. Je sauberer er ist, desto weniger musst du später retten. Von oben nach unten wird es mühsamer.</p>
+  <table class="sources">
+    <tbody>
+      <tr><th scope="row">Offizielle Einzelspuren</th><td>Bei Remix-Wettbewerben geben Künstler ihre Spuren heraus, sogenannte <b>Stems</b>. In den Regeln steht, was du mit dem Ergebnis machen darfst.</td></tr>
+      <tr><th scope="row">Acapella mit Lizenz</th><td>Gesang ohne Musik von einer Sample-Plattform. Tempo und Tonart stehen oft schon im Dateinamen.</td></tr>
+      <tr><th scope="row">Ein ganzer Song</th><td>FL Studio trennt ihn in Spuren. Das klappt erstaunlich gut, aber nie perfekt. Nimm eine WAV statt einer stark gepressten MP3.</td></tr>
+      <tr><th scope="row">Besser nicht: ein Mitschnitt</th><td>Aus Streaming-Apps oder von Videoportalen klingt es schlechter, und die Nutzungsbedingungen verbieten es meist.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Und wie heißt das Ergebnis? Neue Musik unter altem Gesang ist ein <b>Remix</b>. Ein umgebauter Song, etwa mit längerem Intro, ist ein <b>Edit</b>. Zwei Songs übereinander sind ein <b>Mashup</b>, das kommt in <a href="../Mashup/index.html">Station 15</a>.</p>
+</section>
+
+<section class="crate" id="tonart" aria-labelledby="key-title">
+  <div class="finder">
+    <div>
+      <h2 id="key-title">Die Tonart finden</h2>
+      <p class="section-lead">Hör dir den Gesang an und such die Töne, die dazu passen. Ein Klick spielt den Ton und merkt ihn sich. Falsche nimmst du mit dem nächsten Klick wieder weg.</p>
+      <div class="play-row">
+        <button type="button" class="button" id="solo" aria-pressed="false">Gesang allein</button>
+        <button type="button" class="chip" id="clear-notes">Töne löschen</button>
+      </div>
+      <p class="now" id="finder-count" aria-live="polite"></p>
+      <ul class="found" id="found-keys"></ul>
+      <p id="finder-tip"></p>
+      <p class="note">Am Ende bleibt immer ein Paar übrig, denn Dur und Moll teilen sich ihre Töne. Hör auf den letzten Ton einer Zeile: Wo die Melodie zur Ruhe kommt, ist sie zu Hause.</p>
+    </div>
+    <div id="finder-ring" role="group" aria-label="Töne, die zum Gesang passen"></div>
+  </div>
+  <div class="shortcut">
+    <div>
+      <h3>FL Studio hilft beim Raten</h3>
+      <p>Spiel die passenden Töne in die Piano Roll und stell <b>View › Scale highlighting › Automatic</b> ein. Aus mehreren Noten schließt FL Studio auf die Tonleiter und nennt sie in der Hinweisleiste.</p>
+    </div>
+    <div>
+      <h3>Oder es hört selbst zu</h3>
+      <p><b>NewTone</b> erkennt einzelne Töne im Gesang und schickt sie mit <b>Send to piano roll</b> an die Piano Roll. Dort greift dann dieselbe Automatik. NewTone gibt es ab der Edition Signature. Prüf das Ergebnis immer mit dem Ohr.</p>
+    </div>
+  </div>
+  <p class="note">Notennamen wie in FL Studio: B ist das deutsche H, und a#-Moll steht in Notenheften meist als b-Moll.</p>
+</section>
+
+<section id="hoeren" aria-labelledby="compare-title">
+  <h2 id="compare-title">So wird er deiner</h2>
+  <p class="section-lead">Ein neuer Beat unter altem Gesang ist erst der Anfang. Sechs Handgriffe zum Hören, am besten mit Kopfhörer.</p>
+  <ul class="methods">
+    <li>
+      <h3>Strecken mit Maß</h3>
+      <p>Bis etwa 15 Prozent schneller oder langsamer bleibt Gesang natürlich. Darüber leiert das Vibrato, und die Silben verschmieren. Prüf vorher, ob halbes oder doppeltes Tempo näher liegt: 70 BPM passen auch auf 140.</p>
+      <p class="in-fl">In den Kanal-Einstellungen unter <b>Time stretching</b>. Für eine einzelne Stimme ist <b>e3 Mono</b> gedacht.</p>
+      <div class="compare" role="group" aria-label="Strecken anhören"><button type="button" class="chip" data-sound="stretch:original">Original</button><button type="button" class="chip" data-sound="stretch:little">12 %</button><button type="button" class="chip" data-sound="stretch:much">60 %</button></div>
+    </li>
+    <li>
+      <h3>Neue Akkorde</h3>
+      <p>Die stärkste Veränderung überhaupt. Dieselbe Melodie klingt über Dur-Akkorden zuversichtlich und über Moll-Akkorden nach Abschied.</p>
+      <p class="in-fl">Die alten Instrumente stumm schalten und in der <b>Piano Roll</b> neu schreiben. Der Bass bekommt die Grundtöne der neuen Akkorde.</p>
+      <div class="compare" role="group" aria-label="Akkorde anhören"><button type="button" class="chip" data-sound="chords:major">Fröhlich</button><button type="button" class="chip" data-sound="chords:minor">Traurig</button></div>
+    </li>
+    <li>
+      <h3>Gesang zerschneiden</h3>
+      <p>Drei Silben reichen für eine neue Melodie. Aus der Strophe wird ein Instrument.</p>
+      <p class="in-fl"><b>Slicex</b> schneidet automatisch und legt die Stücke auf Tasten. Mehr dazu in <a href="../Sampling/index.html">Station 13</a>.</p>
+      <div class="compare" role="group" aria-label="Schnitt anhören"><button type="button" class="chip" data-sound="chops:whole">Ganz</button><button type="button" class="chip" data-sound="chops:cut">Zerschnitten</button></div>
+    </li>
+    <li>
+      <h3>Rückwärts in die Eins</h3>
+      <p>Ein Ton, der rückwärts läuft, schwillt an und zieht dich in den nächsten Teil.</p>
+      <p class="in-fl"><kbd data-windows="Alt">Option</kbd> und Doppelklick auf den Clip öffnet seine Eigenschaften, dort <b>Reverse</b> anhaken. Vorher das Wort abschneiden.</p>
+      <div class="compare" role="group" aria-label="Rückwärts anhören"><button type="button" class="chip" data-sound="reverse:off">Normal</button><button type="button" class="chip" data-sound="reverse:on">Rückwärts</button></div>
+    </li>
+    <li>
+      <h3>Der Vorhang geht auf</h3>
+      <p>Im Intro ist alles dumpf wie hinter einer Tür. Dann öffnet sich der Filter, bis der Song vor dir steht.</p>
+      <p class="in-fl"><b>Fruity Filter</b> auf den Master, Rechtsklick auf den Regler und eine Automation anlegen. Mehr dazu in <a href="../Arrangement/index.html">Station 7</a>.</p>
+      <div class="compare" role="group" aria-label="Filter anhören"><button type="button" class="chip" data-sound="filter:off">Ohne</button><button type="button" class="chip" data-sound="filter:on">Mit Filter</button></div>
+    </li>
+    <li>
+      <h3>Reste wegputzen</h3>
+      <p>An getrenntem Gesang kleben oft Kick und Bass des alten Songs. Unter deinem neuen Bass wird daraus Matsch.</p>
+      <p class="in-fl">Ein Low-Cut im <b>Fruity Parametric EQ 2</b>. Schieb ihn hoch, bis die Stimme dünn wird, dann ein Stück zurück.</p>
+      <div class="compare" role="group" aria-label="Reste anhören"><button type="button" class="chip" data-sound="clean:raw">Roh</button><button type="button" class="chip" data-sound="clean:cut">Geputzt</button></div>
+    </li>
+  </ul>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Menünamen stehen hier englisch wie im Handbuch.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <div class="tasks">
+    <article>
+      <h3>Song trennen, automatisch</h3>
+      <ul>
+        <li><b>Tools › Remix a song</b> öffnen, die Datei wählen und warten.</li>
+        <li>FL Studio stellt das Projekttempo auf den Song ein und legt jede Spur einzeln in die Playlist.</li>
+        <li>Prüf das erkannte Tempo mit dem Metronom. Es kann danebenliegen.</li>
+        <li>Beim ersten Mal lädt FL Studio das Modell herunter. Während der Trennung reagiert es einige Minuten lang nicht.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Song trennen, von Hand</h3>
+      <ul>
+        <li>Datei in die Playlist ziehen, oben links am Clip das Menü öffnen, <b>Extract stems from sample</b>.</li>
+        <li>Rechtsklick auf das Kästchen <b>Vocals</b> wählt nur den Gesang.</li>
+        <li><b>Mute source clip</b> schaltet das Original stumm.</li>
+        <li>Klingt es kaputt, hilft <b>Safe mode</b>. Wird der Rechner zäh, hilft <b>Limit CPU usage</b>.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Gesang ans Tempo binden</h3>
+      <ul>
+        <li>Im Menü des Clips <b>Fit to tempo</b> wählen, dann den Eintrag mit <b>(project)</b>. Ab jetzt folgt der Clip dem Projekt.</li>
+        <li>Dafür muss das Projekt gerade im Tempo des Gesangs laufen. Danach stellst du dein eigenes ein.</li>
+        <li>Spuren aus <b>Remix a song</b> sind schon im Modus <b>Stretch</b> und machen das von selbst.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Tonhöhe ändern</h3>
+      <ul>
+        <li><kbd data-windows="Alt">Option</kbd> und Doppelklick auf den Clip, dann <b>Pitch</b> in Halbtönen. Das ist das Rad am Tresor.</li>
+        <li>Der Regler <b>PITCH</b> in den Kanal-Einstellungen gilt für alle Clips dieser Aufnahme. Steht der Modus auf <b>Resample</b>, wechselt er dabei auf <b>Auto</b>. Auch hier springt also der Riemen ab.</li>
+        <li>Klingt die Stimme danach nach Zeichentrick, nimm <b>Stretch pro</b> und dreh an <b>F.Shift</b>.</li>
+      </ul>
+    </article>
+  </div>
+  <table class="modes">
+    <caption>Welcher Modus wofür?</caption>
+    <tbody>
+      <tr><th scope="row">Resample</th><td>wie ein Plattenspieler: schneller heißt höher</td></tr>
+      <tr><th scope="row">Stretch</th><td>Tonhöhe bleibt, folgt auch Tempowechseln mitten im Song</td></tr>
+      <tr><th scope="row">Stretch pro</th><td>wie Stretch, dazu ein Regler für den Klang der Stimme</td></tr>
+      <tr><th scope="row">e3 Mono</th><td>hohe Qualität für eine einzelne Stimme, aber nur bei festem Tempo</td></tr>
+      <tr><th scope="row">e3 Generic</th><td>hohe Qualität für ganze Songs, ebenfalls nur bei festem Tempo</td></tr>
+      <tr><th scope="row">Slice stretch</th><td>für Drumloops, die schneller werden sollen</td></tr>
+    </tbody>
+  </table>
+  <table class="modes">
+    <caption>Welche Edition?</caption>
+    <tbody>
+      <tr><th scope="row">Fruity</th><td>keine Stem-Trennung, du brauchst fertige Stems oder eine Acapella</td></tr>
+      <tr><th scope="row">Producer, Signature</th><td>vier Spuren: Drums, Bass, Instrumente, Gesang</td></tr>
+      <tr><th scope="row">All Plugins</th><td>sechs Spuren, dazu Gitarre und Klavier</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Nur zum Testen? Die Testversion kann, was die beim Start gewählte Edition kann. Alle Unterschiede stehen unter <a href="../Editionen/index.html">Editionen</a>.</p>
+</section>
+
+<section class="exercises" id="ablauf" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Dein erster Remix</h2>
+  <p class="section-lead">Acht Schritte in FL Studio. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>1. Material wählen</b> Offizielle Stems, eine Acapella mit Lizenz oder zum Üben etwas Eigenes.</span></label></li>
+    <li><label><input type="checkbox"><span><b>2. Spuren trennen</b> Fertig, wenn der Gesang allein auf einer Spur liegt. Mit einer Acapella ist das schon erledigt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>3. Tempo prüfen</b> Fertig, wenn Metronom und Gesang bis zum Ende zusammen laufen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>4. Tonart finden</b> Mit dem Ring oben. Dann in der Piano Roll dieselbe Tonleiter einblenden.</span></label></li>
+    <li><label><input type="checkbox"><span><b>5. Neues Tempo festlegen</b> Etwa 124 BPM für House. Der Gesang zieht im Modus Stretch mit.</span></label></li>
+    <li><label><input type="checkbox"><span><b>6. Beat und Akkorde bauen</b> Die alten Instrumente stumm, deine eigenen in der Tonart des Gesangs.</span></label></li>
+    <li><label><input type="checkbox"><span><b>7. Arrangieren</b> Intro, Gesang, Drop, Pause, Schluss. Der Aufbau darf ganz anders sein als im Original.</span></label></li>
+    <li><label><input type="checkbox"><span><b>8. Mischen und exportieren</b> Gesang nach vorn, Reste wegputzen, Limiter auf den Master, WAV und MP3.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 14 ist geschafft. Der Tresor ist offen.</label>
+</section>
+
+<section class="crate" id="rechte" aria-labelledby="rights-title">
+  <h2 id="rights-title">Knacken ja, ausräumen nein</h2>
+  <div class="rights">
+    <div>
+      <h3>Du darfst</h3>
+      <ul>
+        <li>zu Hause üben. Auch das Remix-Fenster von FL Studio erlaubt es für den privaten Gebrauch.</li>
+        <li>Remixe aus deinen eigenen Spuren veröffentlichen.</li>
+        <li>Wettbewerbe und lizenzierte Acapellas nutzen, so weit ihre Regeln reichen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Erst fragen</h3>
+      <ul>
+        <li>bevor der Remix eines fremden Songs ins Netz geht, auch ohne Geld zu verdienen.</li>
+        <li>Es gibt meist zwei, die zustimmen müssen: wer den Song geschrieben hat und wem die Aufnahme gehört.</li>
+        <li>Viele Plattformen erkennen fremde Aufnahmen automatisch und sperren sie.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Neu gebaut, trotzdem geliehen</h3>
+      <p>Beat, Bass und Akkorde können komplett von dir sein. Gesang und Melodie gehören weiter jemand anderem.</p>
+      <p>Das hier ist eine Orientierung, keine Rechtsberatung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_stemseparation.htm">Handbuch: Stem Separation und Remix a song</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_sampler.htm">Handbuch: Sampler-Kanal, Time stretching</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm">Handbuch: Audio Clips</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm">Handbuch: Menü der Piano Roll, Scale highlighting</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm">Handbuch: NewTone</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Slicex.htm">Handbuch: Slicex</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm">Handbuch: Fruity Filter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_feature.htm">Handbuch: Editionen und Testversion</a></li>
+    </ul>
+    <p>Der Tresor prüft nur, ob die gesungenen Töne in der Tonleiter der Akkorde vorkommen. Ob es schön klingt, entscheidet dein Ohr. 15 Prozent Strecken, die Tempi und die Akkordfolgen sind Faustregeln. Der Gesang ist berechnet, und auch das Strecken geschieht hier im Browser, einfacher als in FL Studio. In der deutschen Oberfläche heißen manche Menüs anders.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/backing.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/remix-rules.js"></script>
+<script src="scripts/time-stretch.js"></script>
+<script src="scripts/vocal.js"></script>
+<script src="scripts/band.js"></script>
+<script src="scripts/remix-player.js"></script>
+<script src="scripts/remix-store.js"></script>
+<script src="scripts/examples.js"></script>
+<script src="scripts/note-ring.js"></script>
+<script src="scripts/key-finder.js"></script>
+<script src="scripts/jobs.js"></script>
+<script src="scripts/safe-parts.js"></script>
+<script src="scripts/safe.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

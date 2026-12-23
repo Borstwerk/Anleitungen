@@ -1,0 +1,90 @@
+/* „Arrangement“: Zeichnung des Songs, Playlist-Raster und Rettungsschritte. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--orange); }
+
+/* ---------- Bühne ---------- */
+
+.hero-chart { width: 100%; }
+body:not(.is-flat) .hero-chart { display: none; }
+.transport .text-button { white-space: nowrap; font-weight: 650; }
+
+/* ---------- Der Song als Zeichnung ---------- */
+
+.song-sky { position: relative; height: var(--sky-height, 160px); }
+.song-towers { display: flex; height: 100%; }
+.song-tower { display: flex; flex: 1 1 0; flex-direction: column-reverse; min-width: 0; padding: 0 1px; }
+.song-tower i { flex: none; box-shadow: inset 0 1px 0 rgb(43 26 38 / 35%); }
+.song-sky svg { position: absolute; inset: -5px 0 5px; width: 100%; height: 100%; overflow: visible; }
+.song-sky path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.song-head { position: absolute; top: -8px; bottom: 0; width: 3px; margin-left: -1px; background: currentColor; }
+.song-names { display: flex; border-top: 2px solid currentColor; }
+.song-name { flex: 1 1 0; min-width: 0; padding: 7px 4px 0 2px; overflow: hidden; font: 700 clamp(12px, 1.05vw, 15px)/1.2 var(--display); font-stretch: 62%; text-overflow: ellipsis; white-space: nowrap; }
+.hero-chart { --sky-height: clamp(180px, 24vw, 360px); }
+
+/* ---------- Songformen ---------- */
+
+.forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 6vw, 96px); margin: 52px 0 40px; }
+.forms figure { --sky-height: clamp(130px, 15vw, 230px); margin: 0; }
+.forms h3 { margin: 24px 0 8px; }
+
+/* ---------- Labor ---------- */
+
+.form-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab .chip[aria-pressed=true] { border-color: var(--mustard); background: var(--mustard); color: var(--aubergine); }
+.lab .chip:disabled { opacity: 0.4; cursor: default; }
+.board-scroll { overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 16px var(--gutter) 10px; }
+.board { --label: 92px; display: grid; gap: 5px; min-width: calc(var(--board-width) + var(--label)); --sky-height: clamp(120px, 13vw, 200px); }
+.board-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; }
+.board-columns { display: grid; grid-template-columns: var(--columns); }
+.board-label { position: sticky; left: 0; z-index: 2; align-self: stretch; display: flex; align-items: center; gap: 8px; background: var(--aubergine); font-size: 15px; font-weight: 600; }
+.board-label[style]::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--track); }
+.board-head {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0 1px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bone);
+  color: var(--aubergine);
+  text-align: left;
+  cursor: pointer;
+}
+.board-head b { overflow: hidden; font: 750 clamp(13px, 1.15vw, 17px)/1.15 var(--display); font-stretch: 62%; text-overflow: ellipsis; white-space: nowrap; }
+.board-head small { font-size: 13px; line-height: 1.1; }
+.board-head:hover { background: #fff3d6; }
+.board-head[aria-pressed=true] { background: var(--mustard); }
+.cell { min-width: 0; height: 44px; padding: 1px; border: 0; background: none; cursor: pointer; }
+.cell i { display: block; height: 100%; border-radius: 6px; background: var(--aubergine-raised); }
+.cell[aria-pressed=true] i { background: var(--track); }
+.cell:hover i { box-shadow: inset 0 0 0 2px var(--bone); }
+.cell.is-current i { box-shadow: inset 0 0 0 3px var(--bone); }
+.cell.is-current[aria-pressed=true] i { filter: brightness(1.12); }
+.cell:focus-visible, .board-head:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--sky); outline-offset: -1px; }
+.board-foot { justify-content: space-between; margin-top: 14px; }
+.board-foot p { font: 750 19px/1.2 var(--display); }
+.board-foot .slider { width: min(420px, 100%); }
+
+.section-editor { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px clamp(24px, 5vw, 80px); margin-top: 28px; padding-top: 30px; border-top: 1px solid var(--aubergine-soft); }
+.section-editor h3 { margin-bottom: 8px; color: var(--mustard); }
+.section-editor p { min-height: 3em; color: var(--bone-dim); }
+.editor-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+
+/* ---------- Übergänge und Rettungsschritte ---------- */
+
+.after-list { margin-top: 24px; }
+.steps { counter-reset: step; }
+.records.steps li { counter-increment: step; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); padding: 34px 0; }
+.steps .record-title h3::before { content: counter(step) ". "; color: var(--mustard); }
+.steps .record-title p { max-width: 46ch; margin-top: 8px; }
+.step-chart { --sky-height: clamp(96px, 10vw, 150px); }
+.step-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 860px) {
+  .forms, .section-editor, .records.steps li { grid-template-columns: minmax(0, 1fr); }
+  .board { --label: 78px; }
+  .song-name { padding-right: 0; font-size: 10.5px; font-stretch: 50%; text-overflow: clip; }
+}

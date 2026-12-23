@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mischen und Mastern in FL Studio</title>
+<meta name="description" content="Mischen und Mastern mit FL Studio: sechs Figuren auf einer Bühne zeigen Lautstärke und Panorama, dazu Hörvergleiche, Messwerte und der Export.">
+<meta name="theme-color" content="#a9d6bf">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Station 12 von 15</p>
+    <h1>Mischen <span>und Mastern</span></h1>
+    <p class="lead">Eine Mischung ist eine Bühne. Wer weit vorn steht, ist laut. Wer links steht, kommt von links.</p>
+    <p class="lead">Im Chaos vom Anfang drängeln sich alle in der Mitte. Räum auf.</p>
+    <p class="lead"><a class="task-count" href="#aufgaben">Sechs Aufgaben</a></p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view"><svg id="flat-stage" aria-hidden="true"></svg></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk">
+      <div class="choices" id="tracks" role="group" aria-label="Spur wählen"></div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <label class="slider"><span>Lautstärke</span><input type="range" data-track="level"><output></output></label>
+      <label class="slider"><span>Panorama</span><input type="range" data-track="pan"><output></output></label>
+      <label class="slider"><span>Hall</span><input type="range" data-track="send"><output></output></label>
+      <div class="choices" role="group" aria-label="Schalter der Spur">
+        <button type="button" class="chip" data-track="hasLowCut" id="low-cut">Low-Cut</button>
+        <button type="button" class="chip" data-track="isCompressed">Kompressor</button>
+        <button type="button" class="chip" data-track="isMuted">Stumm</button>
+        <button type="button" class="chip" data-track="isSolo">Solo</button>
+      </div>
+    </div>
+    <div class="desk">
+      <div class="play-row">
+        <button type="button" class="button play" data-sound="device" data-idle="Abspielen">Abspielen</button>
+        <div class="choices" id="presets" role="group" aria-label="Fertige Mischungen"></div>
+      </div>
+      <p class="now">Master</p>
+      <label class="slider"><span>Regler</span><input type="range" data-master="level"><output></output></label>
+      <label class="slider"><span>Limiter-Gain</span><input type="range" data-master="drive"><output></output></label>
+      <div class="play-row">
+        <div class="choices" role="group" aria-label="Schalter des Masters">
+          <button type="button" class="chip" data-master="isLimited">Limiter</button>
+          <button type="button" class="chip" data-master="isMono">Mono</button>
+        </div>
+        <dl class="readings">
+          <div><dt>Spitze</dt><dd id="peak">…</dd></div>
+          <div><dt>Lautheit</dt><dd id="loudness">…</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="hint">Figur ziehen: zur Seite ist Panorama, nach vorn ist lauter. Schlamm an den Füßen heißt, unten fehlt ein Low-Cut. Ein Gürtel ist der Kompressor, die Bögen sind Hall. <span class="only-3d">Die Sonne zeigt den Pegel des Masters. Neben der Bühne ziehen dreht sie.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab" id="aufgaben" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">Räum die Bühne auf</h2>
+  <div class="cleanup">
+    <div>
+      <p class="section-lead">Die Aufgaben prüfen sich selbst. Stell oben im Pult etwas um, und die Liste zieht nach. Deine Mischung bleibt in diesem Browser gespeichert.</p>
+      <p class="task-count" aria-live="polite"></p>
+      <a class="button" href="#stage">Zur Bühne</a>
+    </div>
+    <ul id="mix-tasks"></ul>
+  </div>
+  <details>
+    <summary>Wo anfangen?</summary>
+    <p>Zieh zuerst alles nach hinten und hol dann eine Figur nach der anderen nach vorn: Kick, Bass, Stimme, dann der Rest. Wird der Master zu laut, mach die Spuren leiser und nicht den Master-Regler. Der Limiter kommt zuletzt. „Vorschlag“ zeigt eine mögliche Lösung, es gibt viele andere.</p>
+  </details>
+</section>
+
+<section class="paper" id="reihenfolge" aria-labelledby="order-title">
+  <h2 id="order-title">Acht Schritte</h2>
+  <p class="section-lead">Die Reihenfolge ist kein Gesetz. Sie sorgt dafür, dass du nicht am Hall schraubst, solange die Lautstärken noch nicht stimmen.</p>
+  <ol class="order">
+    <li><h3>Aufräumen</h3><p>Jede Spur auf einen eigenen Mixer-Track, benannt und gefärbt. Stille Reste wegschneiden.</p></li>
+    <li><h3>Lautstärken</h3><p>Nur mit den Reglern. Klingt es hier schon gut, ist das meiste geschafft.</p></li>
+    <li><h3>Panorama</h3><p>Kick, Bass und Hauptstimme bleiben in der Mitte. Der Rest darf zur Seite, etwa bis 40 Prozent.</p></li>
+    <li><h3>EQ</h3><p>Erst wegnehmen, was stört. Low-Cut auf allem, was keinen Bass braucht.</p></li>
+    <li><h3>Kompression</h3><p>Nur dort, wo eine Spur mal untergeht und mal heraussticht. Oft sind das Stimme und Bass.</p></li>
+    <li><h3>Raum</h3><p>Hall und Echo über Sends, damit alle im selben Raum stehen. Kick und Bass bleiben trocken.</p></li>
+    <li><h3>Prüfen</h3><p>Leise, in Mono, auf Kopfhörern und auf dem Handy. Dann eine Nacht schlafen und noch einmal hören.</p></li>
+    <li><h3>Mastern und Export</h3><p>Erst wenn die Mischung steht: Limiter in den letzten Slot, Lautheit messen, exportieren.</p></li>
+  </ol>
+</section>
+
+<section class="paper" id="vergleiche" aria-labelledby="compare-title">
+  <h2 id="compare-title">Hör den Unterschied</h2>
+  <p class="section-lead">Immer derselbe Song, immer gleich laut. Nur ein Werkzeug ist mal an und mal aus.</p>
+  <ul class="methods">
+    <li>
+      <h3>Low-Cut</h3>
+      <p>Hats, Akkorde und Stimme bringen tiefe Geräusche mit, die du einzeln kaum bemerkst. Zusammen verdecken sie Kick und Bass.</p>
+      <p class="in-fl"><b>Fruity Parametric EQ 2</b>, erstes Band auf <b>High pass</b>. Hochdrehen, bis du es hörst, dann etwas zurück.</p>
+      <div class="compare" role="group" aria-label="Low-Cut anhören"><button type="button" class="chip" data-sound="lowcut:off">Ohne</button><button type="button" class="chip" data-sound="lowcut:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Kompressor</h3>
+      <p>Einige Silben sind leise gesungen und gehen unter. Der Kompressor macht die lauten leiser, danach passt die ganze Stimme nach vorn.</p>
+      <p class="in-fl"><b>Fruity Limiter</b>, Reiter <b>COMP</b>: <b>RATIO</b> um 4, <b>THRESH</b> senken, mit <b>GAIN</b> ausgleichen.</p>
+      <div class="compare" role="group" aria-label="Kompressor anhören"><button type="button" class="chip" data-sound="compressor:off">Ohne</button><button type="button" class="chip" data-sound="compressor:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Sidechain</h3>
+      <p>Kick und Bass wohnen im selben Keller. Beim Sidechain weicht der Bass bei jedem Kick-Schlag kurz aus. Für den Vergleich ist er hier lauter gedreht.</p>
+      <p class="in-fl">Kick-Spur mit Rechtsklick auf den Send-Pfeil der Bass-Spur: <b>Sidechain to this track</b>. Im <b>Fruity Limiter</b> der Bass-Spur als <b>SIDECHAIN</b> wählen.</p>
+      <div class="compare" role="group" aria-label="Sidechain anhören"><button type="button" class="chip" data-sound="sidechain:off">Ohne</button><button type="button" class="chip" data-sound="sidechain:on">Mit</button></div>
+    </li>
+    <li>
+      <h3>Hall</h3>
+      <p>Ganz ohne klebt alles vor den Boxen. Zu viel, und die Bühne steht in einer Tiefgarage.</p>
+      <p class="in-fl"><b>Fruity Reeverb 2</b> auf eigener Spur, nur <b>WET</b>. Aufdrehen, bis du ihn hörst, dann ein Stück zurück.</p>
+      <div class="compare" role="group" aria-label="Hall anhören"><button type="button" class="chip" data-sound="hall:dry">Keiner</button><button type="button" class="chip" data-sound="hall:some">Etwas</button><button type="button" class="chip" data-sound="hall:flood">Zu viel</button></div>
+    </li>
+    <li>
+      <h3>Mono-Test</h3>
+      <p>Hier sind die Akkorde mit einem Trick künstlich breit gemacht. Achte darauf, was in Mono von ihnen übrig bleibt.</p>
+      <p class="in-fl">Am Master <b>Stereo separation</b> ganz nach rechts drehen. Danach zurück in die Mitte.</p>
+      <div class="compare" role="group" aria-label="Mono-Test anhören"><button type="button" class="chip" data-sound="mono:wide">Stereo</button><button type="button" class="chip" data-sound="mono:sum">Mono</button></div>
+    </li>
+  </ul>
+  <details class="answer">
+    <summary>Was ist mit den Akkorden passiert?</summary>
+    <p>Sie sind weg. Rechts läuft genau das Gegenteil von links, und in der Summe heben sich beide auf. Viele Bluetooth-Boxen und Clubanlagen spielen Mono. Verschwindet dort etwas aus deinem Song, nimm die Verbreiterung zurück.</p>
+  </details>
+</section>
+
+<section class="lab" id="frequenzen" aria-labelledby="map-title">
+  <h2 id="map-title">Wer wohnt wo?</h2>
+  <p class="section-lead">Zwei Klänge im selben Tonbereich verdecken sich. Tipp auf einen Bereich, und du hörst vom fertigen Song nur diesen Ausschnitt. Unter 60 Hz brauchst du dafür Kopfhörer oder große Boxen.</p>
+  <div class="map" id="frequency-map"></div>
+  <p class="map-note">Kick und Bass überschneiden sich fast ganz. Deshalb brauchen gerade diese beiden Absprachen: einer bekommt den tiefsten Ton, der andere tritt dort etwas zurück oder weicht per Sidechain aus.</p>
+</section>
+
+<section class="paper" id="lautheit" aria-labelledby="loud-title">
+  <h2 id="loud-title">Lauter klingt besser. Leider.</h2>
+  <div class="trap">
+    <p class="section-lead">Zwei Fassungen derselben Mischung. Welche gefällt dir besser? Entscheide dich, bevor du die Auflösung öffnest.</p>
+    <div class="compare" role="group" aria-label="Zwei Fassungen anhören"><button type="button" class="chip" data-sound="trap:a">Fassung A</button><button type="button" class="chip" data-sound="trap:b">Fassung B</button></div>
+  </div>
+  <details class="answer">
+    <summary>Auflösung</summary>
+    <p>Beide sind gleich. B ist nur 3 dB lauter. Fast jedes Plugin macht nebenbei lauter und gewinnt so jeden Vergleich. Stell die Ausgänge gleich laut, bevor du „mit“ gegen „ohne“ hörst.</p>
+  </details>
+
+  <div class="mastering">
+    <div class="fl-intro">
+      <div>
+        <h3>Zwei Master im Vergleich</h3>
+        <p class="section-lead">Der Limiter fängt Spitzen ab, dadurch passt mehr Lautheit unter die Decke. Beim zweiten Master ist sein Gain 10 dB höher. Spotify gleicht im Normalbetrieb auf −14 LUFS an, dann ist der Vorsprung weg und nur das Plattgedrückte bleibt.</p>
+      </div>
+      <div class="switch" role="radiogroup" aria-label="Lautheit">
+        <label><input type="radio" name="leveled" value="raw" checked><span>Wie exportiert</span></label>
+        <label><input type="radio" name="leveled" value="leveled" id="leveled"><span>Angeglichen</span></label>
+      </div>
+    </div>
+    <div class="masters" id="masters">
+      <article data-master-name="open"><h4>Mit Luft</h4><canvas width="900" height="180" aria-hidden="true"></canvas><p></p><button type="button" class="button" data-sound="master:open" data-idle="Anhören">Anhören</button></article>
+      <article data-master-name="squashed"><h4>Plattgedrückt</h4><canvas width="900" height="180" aria-hidden="true"></canvas><p></p><button type="button" class="button" data-sound="master:squashed" data-idle="Anhören">Anhören</button></article>
+    </div>
+    <p class="target">Ein brauchbares Ziel sind −14 bis −10 LUFS. Bleib mit den Spitzen unter −1 dB, bei lauteren Mastern unter −2 dB. So rät es Spotify, damit beim Umwandeln nichts verzerrt.</p>
+  </div>
+</section>
+
+<section class="paper" id="fl-studio" aria-labelledby="fl-title">
+  <div class="fl-intro">
+    <div>
+      <h2 id="fl-title">So geht es in FL Studio</h2>
+      <p class="section-lead">Die Namen stammen aus dem englischen Handbuch, in der deutschen Oberfläche können einzelne anders heißen.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Anleitung für">
+      <label><input type="radio" name="system" value="macOS"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="Windows"><span>Windows</span></label>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <article>
+      <h3>Spuren verteilen</h3>
+      <ul>
+        <li><kbd>F9</kbd> öffnet den Mixer.</li>
+        <li>Im Channel Rack den Kanal auswählen, im Mixer eine freie Spur anklicken und <kbd data-windows="Strg">Cmd</kbd> <kbd>L</kbd> drücken.</li>
+        <li><kbd>F2</kbd> benennt die Spur und gibt ihr eine Farbe.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Hinhören</h3>
+      <ul>
+        <li>Klick auf das Lämpchen einer Spur schaltet sie stumm. <kbd data-windows="Strg">Cmd</kbd> und Klick ist Solo.</li>
+        <li>Solo hilft beim Suchen. Entscheiden solltest du immer, während alles läuft.</li>
+        <li>Die Regler wirken nach den Effekten. Ein Kompressor merkt also nichts davon, wenn du die Spur leiser stellst.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Wann es übersteuert</h3>
+      <ul>
+        <li>Nur der <b>Master</b> darf nicht über 0 dB gehen. Die einzelnen Spuren rechnen so genau, dass sie praktisch nicht verzerren.</li>
+        <li>Wird die Anzeige am Master orange, war es zu laut.</li>
+        <li>Dann mehrere Spuren gemeinsam leiser stellen: <kbd>Shift</kbd> halten, anklicken, einen Regler ziehen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Limiter auf den Master</h3>
+      <ul>
+        <li>In den <b>letzten</b> Slot der Master-Spur kommt <b>Emphasizer</b> oder <b>Fruity Limiter</b>. Beide sind in jeder Edition enthalten.</li>
+        <li>Im Fruity Limiter: Reiter <b>LIMIT</b>, <b>CEIL</b> auf etwa −1 dB, dann <b>GAIN</b> langsam erhöhen.</li>
+        <li>Im Emphasizer reicht <b>Emphasis</b> auf 0 als reiner Schutz. Zeigt er mehr als 6 dB Reduktion, ist das schon viel.</li>
+        <li>Der Master-Regler sitzt dahinter. Lass ihn auf 0 dB, sonst hebst du die Decke wieder an.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Lautheit messen</h3>
+      <ul>
+        <li><b>Emphasizer</b> zeigt <b>LUFS-Integrated</b>. Doppelklick auf den Wert setzt ihn zurück, danach den ganzen Song abspielen.</li>
+        <li>Für die Kurven dazu gibt es <b>Wave Candy</b>: Spektrum, Stereobild und Pegel.</li>
+        <li><b>Emphasis</b> aus der All Plugins Edition misst zusätzlich kurze Abschnitte und True Peak.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Automatisch mastern lassen</h3>
+      <ul>
+        <li><b>File › Export › Master…</b> schickt den Song an FL Cloud. Dafür brauchst du Internet.</li>
+        <li>Das Preset <b>Default</b> ist in FL Cloud Free enthalten, und das gehört zu jeder FL-Studio-Lizenz. Weitere Presets kosten ein Abo.</li>
+        <li>Gut als zweite Meinung: Vergleich das Ergebnis gleich laut mit deinem eigenen.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Exportieren</h3>
+      <ul>
+        <li><kbd data-windows="Strg">Cmd</kbd> <kbd>R</kbd> für WAV, mit <kbd>Shift</kbd> dazu für MP3.</li>
+        <li><b>Tail</b> auf <b>Leave remainder</b>, sonst bricht der letzte Hall ab.</li>
+        <li><b>Split Mixer Tracks</b> speichert jede Spur einzeln, nur als WAV. Stumme Spuren und die Effekte des Masters fehlen darin.</li>
+      </ul>
+    </article>
+  </div>
+
+  <table>
+    <caption>Welche Datei wofür?</caption>
+    <tbody>
+      <tr><td>Weiterbearbeiten, Archiv</td><td>WAV, 32 Bit float</td></tr>
+      <tr><td>Hochladen bei einem Vertrieb</td><td>WAV, 16 oder 24 Bit. Der Vertrieb sagt, was er annimmt.</td></tr>
+      <tr><td>Verschicken, Handy, Auto</td><td>MP3, ab 224 kbit/s kaum von WAV zu unterscheiden</td></tr>
+      <tr><td>Mastern lassen</td><td>WAV, 24 oder 32 Bit, ohne Limiter auf dem Master</td></tr>
+      <tr><td>Remix, Live-Set</td><td>Einzelspuren mit Split Mixer Tracks</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Bevor du auf Export drückst</h2>
+  <p class="section-lead">Zwölf Punkte für deinen eigenen Song. Die Häkchen bleiben in diesem Browser gespeichert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox"><span><b>Aufgeräumt</b> Jede Spur liegt auf einem eigenen, benannten Mixer-Track.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Die Stimme steht vorn</b> Du verstehst sie im ganzen Song.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Kick und Bass vertragen sich</b> Beide sind einzeln zu erkennen.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Unten ist Platz</b> Low-Cut auf allem, was keinen Bass braucht.</span></label></li>
+    <li><label><input type="checkbox"><span><b>In Mono geprüft</b> Nichts Wichtiges verschwindet.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Leise abgehört</b> Stimme, Kick und Snare sind noch da.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Mit einem fertigen Song verglichen</b> Gleich laut gestellt.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Woanders gehört</b> Auf Kopfhörern und auf anderen Lautsprechern.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Spitzen im Griff</b> Der Master bleibt unter −1 dB, nichts wird orange.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Lautheit gemessen</b> Etwa −14 bis −10 LUFS.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Das Ende klingt aus</b> Der letzte Hall ist ganz in der Datei.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Einzelspuren gesichert</b> Zusätzlich mit Split Mixer Tracks exportiert.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 12 ist geschafft. Dein Song ist jetzt gemischt.</label>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_levelsandmixing.htm">Handbuch: Levels, Mixing &amp; Clipping</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm">Handbuch: Mixer Explained</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm">Handbuch: Fruity Parametric EQ 2</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm">Handbuch: Fruity Limiter</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Emphasizer.htm">Handbuch: Emphasizer</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Emphasis.htm">Handbuch: Emphasis</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Wave%20Candy.htm">Handbuch: Wave Candy</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm">Handbuch: Exporting &amp; Rendering</a></li>
+      <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm">Handbuch: File Menu</a></li>
+      <li><a href="https://support.spotify.com/us/artists/article/loudness-normalization/">Spotify: Loudness normalization</a></li>
+      <li><a href="https://www.itu.int/rec/R-REC-BS.1770/">ITU-R BS.1770: Messung der Lautheit</a></li>
+    </ul>
+    <p>Reihenfolge, Frequenzen, Pegel der Aufgaben und die Empfehlungen zum Hall sind Erfahrungswerte, keine Handbuch-Vorgaben. Pult, Kompressor und Limiter dieser Seite sind im Browser nachgebaut und reagieren anders als die Plugins von FL Studio. Die Seite misst die Lautheit der Schleife nach der Norm, aber nur einfache Spitzen und keinen True Peak.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line oder Spotify. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/dentures.js"></script>
+<script src="../shared/scripts/flat-dentures.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/backing.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/waveform.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/tracks.js"></script>
+<script src="scripts/mix-store.js"></script>
+<script src="scripts/stems.js"></script>
+<script src="scripts/loudness.js"></script>
+<script src="scripts/mix-desk.js"></script>
+<script src="scripts/mix-tasks.js"></script>
+<script src="scripts/examples.js"></script>
+<script src="scripts/crowd.js"></script>
+<script src="scripts/figures.js"></script>
+<script src="scripts/stage-parts.js"></script>
+<script src="scripts/mix-stage.js"></script>
+<script src="scripts/flat-stage.js"></script>
+<script src="scripts/mix-panel.js"></script>
+<script src="scripts/frequency-map.js"></script>
+<script src="scripts/master-view.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

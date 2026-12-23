@@ -1,0 +1,91 @@
+/* „Sampling und Chopping“: Klangbäckerei, Schnittübung, Werkzeugtabelle und Rechte. Alles Übrige steht in shared/guide.css. */
+body { --page: var(--sky); }
+
+/* ---------- Bäckerei ---------- */
+
+@media (min-width: 861px) { .stage { grid-template-columns: minmax(280px, 0.56fr) minmax(0, 1.44fr); } }
+h1 { font-size: clamp(60px, 7.2vw, 132px); }
+.controls { align-items: start; }
+.desk { display: grid; gap: 10px; }
+.desk > * { pointer-events: auto; }
+.desk .now { min-height: 0; margin: 6px 0 0; }
+.desk .slider { min-height: 36px; }
+.desk .slider span { min-width: 4.6em; }
+.desk .slider output { min-width: 6.6em; }
+.note { min-height: 1.4em; font-size: 15px; }
+#file-name { overflow-wrap: anywhere; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.play-row .slider { flex: 1; min-width: 230px; }
+.file-button { position: relative; display: inline-flex; align-items: center; }
+.file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.file-button:focus-within { outline: 3px solid currentColor; outline-offset: 3px; }
+.own-tempo:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.own-tempo input { width: 4.4em; min-height: 40px; padding: 0 8px; border: 2px solid var(--aubergine); border-radius: 9px; background: transparent; color: inherit; font: inherit; }
+.slice-count { align-self: center; margin-left: 6px; font-weight: 750; }
+
+/* ---------- Flache Ansicht ---------- */
+
+body:not(.is-flat) .flat-view { display: none; }
+.flat-view { width: 100%; }
+#flat-loaf { display: flex; gap: 4px; height: 190px; }
+.loaf-slice { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; color: var(--aubergine); cursor: pointer; transition: transform 0.12s; }
+.loaf-slice svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loaf-slice path { fill: #f8e3b4; stroke: var(--crust); stroke-width: 7; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.loaf-slice b { position: absolute; inset: auto 0 9px; font: 850 clamp(13px, 1.5vw, 21px)/1 var(--display); font-stretch: 74%; text-align: center; }
+.loaf-slice[aria-pressed=true] { transform: translateY(-14px); }
+.loaf-slice[aria-pressed=true] path { fill: var(--mustard); }
+.loaf-slice.is-hopping { transform: translateY(-22px); }
+#flat-board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; padding: 10px; border-radius: 9px; background: #c98a4b; }
+.board-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+#flat-board .cell { position: relative; height: 62px; padding: 0; border: 0; border-radius: 6px; background: #a96a32; color: var(--aubergine); cursor: pointer; }
+#flat-board .cell:nth-child(4n + 1) { background: #7d4720; }
+#flat-board .cell i { display: grid; place-items: center; width: 84%; height: 84%; margin: auto; font: 850 clamp(15px, 1.6vw, 24px)/1 var(--display); font-style: normal; transition: transform 0.12s; }
+#flat-board .is-served i { border: 3px solid #b06a2c; border-radius: 40% 40% 12% 12%; background: #f8e3b4; }
+#flat-board .is-reversed i { transform: rotate(180deg); }
+#flat-board .cell::after { content: attr(data-pitch); position: absolute; right: 3px; bottom: 2px; padding: 0 3px; border-radius: 4px; background: var(--aubergine); color: var(--bone); font-size: 13px; font-weight: 700; line-height: 1.25; }
+#flat-board .cell[data-pitch=""]::after, #flat-board .cell:not([data-pitch])::after { display: none; }
+#flat-board .is-current { outline: 4px solid var(--mustard); }
+#flat-board .cell:focus-visible, .loaf-slice:focus-visible { z-index: 1; outline: 4px solid var(--aubergine); outline-offset: 2px; }
+#flat-board .is-hopping i { transform: translateY(-9px); }
+
+/* ---------- Schnittübung ---------- */
+
+.drill { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px clamp(28px, 6vw, 96px); margin-top: 24px; align-items: center; }
+.drill canvas { display: block; width: 100%; height: auto; border-radius: 9px; background: var(--aubergine-raised); }
+.drill .slider { margin-top: 16px; }
+.drill-verdict { min-height: 5.6em; margin: 22px 0; font-size: 18px; font-weight: 650; color: var(--mustard); }
+
+/* ---------- Vergleiche, Werkzeuge, Rechte ---------- */
+
+.methods li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1.4fr) 22em; }
+.methods .compare .chip:not(:first-child):not(:last-child) { border-radius: 0; border-right-width: 0; }
+.tools { width: 100%; margin-top: 32px; }
+.tools b { font: 850 clamp(20px, 2vw, 30px)/1.1 var(--display); font-stretch: 74%; }
+.rights { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px clamp(28px, 5vw, 72px); margin-top: 32px; }
+.rights h3 { margin-bottom: 12px; color: var(--mustard); }
+.rights ul { padding-left: 1.15em; }
+.rights li + li, .rights p + p { margin-top: 10px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1240px) { .methods li { grid-template-columns: minmax(0, 1fr) auto; } .methods li > p { grid-column: 1 / -1; } .methods li > .compare { grid-area: 1 / 2; } }
+@media (max-width: 860px) {
+  h1 { font-size: 18.5vw; }
+  .device-slot { height: 122vw; }
+  .controls, .drill, .rights { grid-template-columns: minmax(0, 1fr); }
+  .controls { gap: 28px; }
+  #flat-board { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .desk .slider { flex-wrap: wrap; gap: 0 14px; }
+  .desk .slider input { order: 1; flex-basis: 100%; }
+  .desk .slider span { flex: 1; }
+  .methods li { grid-template-columns: minmax(0, 1fr); }
+  .methods li > .compare { grid-area: auto; justify-self: start; }
+  #flat-loaf { height: 140px; gap: 2px; }
+  .loaf-slice { flex-basis: 13px; }
+  .loaf-slice b { font-size: 11px; font-stretch: 62%; }
+  .loaf-slice path { stroke-width: 4; }
+  #flat-board .cell { height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .loaf-slice, #flat-board .cell i { transition: none; } }

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie das entstanden ist: die Lernmaschine, zerlegt</title>
+<meta name="description" content="Die Vision kam von Rainer Rohde, programmiert hat die KI Claude. Eine zerlegbare Maschine zeigt, wie beide gearbeitet haben, was schiefging und was ungeprüft ist.">
+<meta name="theme-color" content="#93bb96">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <a class="home" href="../Start/index.html">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <p class="station">Wie das entstanden ist</p>
+    <h1>Zerlegt</h1>
+    <p class="lead">Rainer Rohde hatte die Vision, die KI Claude hat sie umgesetzt. Hier liegt die gemeinsame Arbeit offen, Schicht für Schicht.</p>
+    <p class="lead">Klick eine Schicht an. Und nimm mal die Batterie heraus.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-layers" role="group" aria-label="Schicht wählen"></div>
+  </div>
+
+  <div class="controls">
+    <div class="desk readout" aria-live="polite">
+      <p class="part" id="layer-part"></p>
+      <p class="now" id="layer-name"></p>
+      <p id="layer-text"></p>
+      <p class="readout-actions"><a id="layer-link" href="#rollen"></a> <button type="button" class="chip" id="battery"></button></p>
+    </div>
+    <div class="desk">
+      <div class="switch" id="layers" role="radiogroup" aria-label="Schicht"></div>
+      <div class="play-row">
+        <button type="button" class="button play">Abspielen</button>
+        <button type="button" class="chip" id="apart"></button>
+      </div>
+      <p id="power" aria-live="polite"></p>
+    </div>
+    <p class="hint"><span class="only-3d">Zum Drehen neben der Maschine ziehen.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab dream" id="warum" aria-labelledby="dream-title">
+  <h2 id="dream-title">Ein alter Traum</h2>
+  <div>
+    <p>Es war einmal ein kleiner Junge, der wollte mit Musik herumspielen. Knöpfe drücken und hören, was passiert.</p>
+    <p>Der Junge heißt Rainer und ist längst erwachsen. Der Traum ist geblieben, der Spieltrieb auch. Heute probiert er am liebsten neue Technik aus.</p>
+    <p>Irgendwann trafen sich die beiden: der Junge, der Musik machen wollte, und der Erwachsene, der wissen wollte, was eine KI alles bauen kann. Daraus ist diese Maschine geworden. Sie hat <a href="../Start/index.html">sechzehn Tasten</a>, und du darfst auf jede drücken.</p>
+    <p class="aside"><a href="https://github.com/Borstwerk">BorstWerk</a> baut sonst kleine Werkzeuge für echte Probleme. Das hier ist ein Spielzeug für einen alten Traum.</p>
+  </div>
+</section>
+
+<section class="paper" id="rollen" aria-labelledby="roles-title">
+  <h2 id="roles-title">Vision und Umsetzung</h2>
+  <p class="section-lead">Rainer Rohde gab Idee, Anspruch und Richtung vor. Claude, die KI von Anthropic, hat programmiert und geschrieben. Dazwischen lagen viele Runden: ansehen, ausprobieren, weiterdenken.</p>
+  <table class="roles">
+    <thead><tr><td></td><th scope="col">Rainer</th><th scope="col">Claude</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Idee</th><td>FL Studio lernen, auf Seiten, die sich von der Masse abheben und zeigen, was mit KI möglich ist</td><td>daraus Stil und Aufbau entwickeln</td></tr>
+      <tr><th scope="row">Anspruch</th><td>hochwertig und mit Animationen, dazu Code, den man lesen und pflegen kann</td><td>Code, Texte, 3D-Modelle und Klänge</td></tr>
+      <tr><th scope="row">Bilder</th><td>Entwürfe beurteilen, annehmen und weiterdenken</td><td>zu jedem Thema ein Gerät vorschlagen und bauen</td></tr>
+      <tr><th scope="row">Methode</th><td>seine Sammlung <a href="https://github.com/Borstwerk/KI-Regeln">KI-Regeln</a> als Grundlage</td><td>danach gestalten, schreiben und prüfen</td></tr>
+      <tr><th scope="row">Prüfung</th><td>selbst ausprobieren und hinhören</td><td>im Browser bedienen, Pegel messen, mit dem Handbuch vergleichen</td></tr>
+      <tr><th scope="row">Entscheidung</th><td>Reihenfolge, Umfang, Lizenz und jede Freigabe</td><td>Möglichkeiten zeigen und auf ein Ja warten</td></tr>
+    </tbody>
+  </table>
+  <h3 class="turns-title">Vier Anstöße von Rainer</h3>
+  <ol class="lessons turns">
+    <li><h4>Anders als die Masse</h4><p>Am Anfang stand der Wunsch nach einer Seite, die nicht nach KI von der Stange aussieht. Daraus wurden die spielbaren Geräte in 3D.</p></li>
+    <li><h4>Einmal rundherum</h4><p>Nach dem ersten Entwurf wollte er das Gerät um 360 Grad drehen. Seitdem haben die Geräte auch eine Rückseite und eine Unterseite.</p></li>
+    <li><h4>Erst verbinden</h4><p>Statt gleich die nächste Station zu bauen, sollten die fertigen zusammenfinden. So wurde aus einzelnen Seiten ein Weg mit einem gemeinsamen Song.</p></li>
+    <li><h4>Offen für alle</h4><p>Er hat entschieden, alles unter die MIT-Lizenz zu stellen. Jeder darf die Seiten herunterladen, benutzen und verändern.</p></li>
+  </ol>
+</section>
+
+<section class="paper" aria-labelledby="days-title">
+  <h2 id="days-title">Fünf Tage im Dezember 2026</h2>
+  <ol class="days">
+    <li><time datetime="2026-12-19">19.12. abends</time><p>Der Grundkurs entsteht, noch als einzelne Seite.</p></li>
+    <li><time datetime="2026-12-20">20.12. mittags</time><p>18 Seiten stehen, mit Startseite und Lernpfad. Diese erste Fassung gibt es heute nicht mehr.</p></li>
+    <li><time datetime="2026-12-22">22.12. abends</time><p>Neubeginn: zuerst die Drum-Machine und vier Stationen, bis zur Nacht sechs weitere.</p></li>
+    <li><time datetime="2026-12-23">23.12. mittags</time><p>Die letzten sieben Seiten ziehen um. Danach wird diese hier gebaut.</p></li>
+  </ol>
+</section>
+
+<section class="lab" id="wert" aria-labelledby="value-title">
+  <div class="lab-intro">
+    <h2 id="value-title">Ein Wert für Bild und Klang</h2>
+    <div>
+      <p class="section-lead">Die Geräte sind keine Filme zum Ton. Bild und Klang bekommen dieselben Zahlen, darum können sie nicht auseinanderlaufen. Beim Mischen heißt das: Wo eine Figur steht, so klingt sie.</p>
+      <p class="section-lead">Starte den Song und schieb die Figur herum. Der Code dazu ist genau der, der das gerade tut.</p>
+    </div>
+  </div>
+  <div class="place-lab">
+    <div>
+      <div class="floor" id="floor">
+        <span class="edge edge-back">hinten, leise</span><span class="edge edge-front">vorn, laut</span>
+        <button type="button" class="figure" id="figure"><span class="eyes"></span></button>
+      </div>
+      <div class="place-bar"><button type="button" class="button play">Abspielen</button><p id="values" class="values"></p></div>
+    </div>
+    <pre><code id="code"></code></pre>
+  </div>
+  <p class="note">Auf der Platine oben liegen <span id="shared-files"></span> solche Dateien mit zusammen <span id="shared-lines"></span> Zeilen, gezählt am <span id="counted"></span>. Sie gehören allen Seiten gemeinsam. Was eine Seite besonders macht, steht in ihrem eigenen Ordner.</p>
+</section>
+
+<section class="paper" id="bilder" aria-labelledby="pictures-title">
+  <h2 id="pictures-title">Vom Thema zum Bild</h2>
+  <p class="section-lead">Ein Bild zählt nur, wenn es etwas erklärt. Die mittlere Spalte sagt, was man an ihm ablesen kann.</p>
+  <table class="pictures">
+    <thead><tr><th scope="col">Thema</th><th scope="col">Das Bild zeigt</th><th scope="col">Gerät</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Beats</th><td>Ein Takt beginnt immer wieder von vorn.</td><td><a href="../Beats-Drums/index.html">Drehende Platte</a></td></tr>
+      <tr><th scope="row">Akkorde</th><td>Jeder Streifen im Piano Roll drückt eine Taste.</td><td><a href="../Akkorde-Melodien/index.html">Selbstspielklavier</a></td></tr>
+      <tr><th scope="row">Sounddesign</th><td>Filter und Hüllkurve verformen einen Klang.</td><td><a href="../Sounddesign/index.html">Walzwerk</a></td></tr>
+      <tr><th scope="row">Arrangement</th><td>Ein Song braucht Höhen und Tiefen.</td><td><a href="../Arrangement/index.html">Achterbahn</a></td></tr>
+      <tr><th scope="row">Projekte</th><td>Was du nicht einpackst, fehlt unterwegs.</td><td><a href="../Projekte-organisieren/index.html">Koffer</a></td></tr>
+      <tr><th scope="row">Mischen</th><td>Seitlich ist Panorama, vorn ist laut.</td><td><a href="../Mischen/index.html">Theaterbühne</a></td></tr>
+      <tr><th scope="row">Sampling</th><td>Eine Aufnahme lässt sich in Scheiben schneiden und neu belegen.</td><td><a href="../Sampling/index.html">Bäckerei</a></td></tr>
+      <tr><th scope="row">Remix</th><td>Gesang und Akkorde müssen ineinanderpassen.</td><td><a href="../Remix/index.html">Tresor</a></td></tr>
+      <tr><th scope="row">Tastenkürzel</th><td>Kein Kürzel braucht mehr als drei Tasten.</td><td><a href="../Spickzettel/index.html">Stepptänzer</a></td></tr>
+      <tr><th scope="row">Editionen</th><td>Jede große enthält alle kleineren.</td><td><a href="../Editionen/index.html">Matroschkas</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="mistakes" id="fehler" aria-labelledby="mistakes-title">
+  <h2 id="mistakes-title">Was schiefging</h2>
+  <p class="section-lead">Vier Fehler, die unterwegs aufgefallen sind. Alle vier sind behoben.</p>
+  <ol>
+    <li><h3>Eine Taste, die kaum klang</h3><p>Die KI hatte gemessen, dass nichts übersteuert. Dass Taste 12 fast stumm war, fiel erst Rainer auf. Ihre Spitze lag bei −24 Dezibel, heute sind es −2,8.</p><p><b>Bemerkt:</b> beim Hinhören</p></li>
+    <li><h3>Zehn Slots statt 25</h3><p>In der ersten Fassung hatte eine Mixerspur zehn Slots für Effekte. In FL Studio sind es 25.</p><p><b>Bemerkt:</b> beim Abgleich mit dem Handbuch</p></li>
+    <li><h3>Zwei falsche Kürzel</h3><p>Der erste Spickzettel nannte für Windows zwei Kürzel mit der Fn-Taste. Richtig sind Strg+Einfg und Strg+Entf.</p><p><b>Bemerkt:</b> beim Abgleich mit dem Handbuch</p></li>
+    <li><h3>Ein Test, der nichts prüfte</h3><p>Ein Skript sollte die Plugins der Editionen mit dem Handbuch vergleichen und meldete „0 von 0 gleich“. Es hatte die Tabelle gar nicht gelesen. Repariert kam es auf 40 von 40.</p><p><b>Bemerkt:</b> beim Lesen des Ergebnisses</p></li>
+  </ol>
+</section>
+
+<section class="lab" id="geprueft" aria-labelledby="checks-title">
+  <h2 id="checks-title">Geprüft und offen</h2>
+  <div class="checks">
+    <div>
+      <h3>Geprüft</h3>
+      <ul>
+        <li>Jede Seite startet per Doppelklick in Chrome ohne Fehlermeldung und lädt nichts aus dem Internet.</li>
+        <li>Jede Seite gibt es auch flach. Die flache Ansicht kommt von selbst, wenn 3D fehlt oder weniger Bewegung eingestellt ist.</li>
+        <li>Die Seiten wurden in mehreren Breiten bedient, vom Handyformat bis zum großen Bildschirm.</li>
+        <li>Pegel sind gemessen. Keiner der gemessenen Songs übersteuert.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Offen</h3>
+      <ul>
+        <li>Die meisten Klänge hat noch niemand gründlich angehört.</li>
+        <li>Die Abläufe in FL Studio stammen größtenteils aus dem Handbuch und wurden nicht nachgespielt.</li>
+        <li>Safari, Firefox, echte Handys und Screenreader fehlen noch.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Was genau auf einer Seite geprüft wurde, steht in ihrem Ordner in der Datei README.md unter „Prüfstand“.</p>
+</section>
+
+<section class="paper" id="nachmachen" aria-labelledby="again-title">
+  <h2 id="again-title">Was sich bewährt hat</h2>
+  <ol class="lessons">
+    <li><h3>Regeln aufschreiben</h3><p>Die Datei AGENTS.md liegt im Projekt, und die KI liest sie jedes Mal. So muss niemand dieselbe Bitte zweimal schreiben.</p></li>
+    <li><h3>In kleinen Stücken arbeiten</h3><p>Die meisten Seiten kamen einzeln zur Freigabe. Was nicht gefällt, ist dann schnell geändert.</p></li>
+    <li><h3>Nach dem Ungeprüften fragen</h3><p>„Fertig“ sagt wenig. Hilfreicher ist eine Liste, was noch niemand ausprobiert hat.</p></li>
+    <li><h3>Selbst hinhören</h3><p>Messwerte zeigen, ob etwas übersteuert. Ob es gut klingt, hört nur ein Mensch.</p></li>
+  </ol>
+</section>
+
+<section class="song" id="song" aria-labelledby="your-song-title"></section>
+</main>
+
+<footer>
+  <nav id="path" aria-label="Lernpfad"></nav>
+  <details>
+    <summary>Woher die Angaben stammen</summary>
+    <p>Tage und Zahlen kommen aus der Versionsgeschichte des Projekts, die Fehler aus den Beschreibungen der Änderungen und dem Arbeitsverlauf. Beides ist nicht öffentlich. Die Rollen beschreiben die Arbeit an den heutigen Seiten. Was sich bewährt hat, ist eine Einschätzung, keine Messung. Auch diese Seite hat die KI geschrieben.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit Image-Line oder Anthropic. Alle Klänge entstehen live im Browser.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/stations.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/progress.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/clock.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/song.js"></script>
+<script src="../shared/scripts/song-sequencer.js"></script>
+<script src="../shared/scripts/machine-layout.js"></script>
+<script src="../shared/scripts/machine-display.js"></script>
+<script src="../shared/scripts/machine-parts.js"></script>
+<script src="../shared/scripts/machine-keys.js"></script>
+<script src="../shared/scripts/learning-path.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/layers.js"></script>
+<script src="scripts/code-map.js"></script>
+<script src="scripts/exploded-parts.js"></script>
+<script src="scripts/exploded-machine.js"></script>
+<script src="scripts/flat-layers.js"></script>
+<script src="scripts/place-lab.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
