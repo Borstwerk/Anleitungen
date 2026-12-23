@@ -4,6 +4,8 @@ Anleitungen zum Ausprobieren statt nur zum Lesen. Den Anfang macht FL Studio: 15
 
 ![Startseite des FL-Studio-Kurses: eine Drum-Machine mit 16 beschrifteten Tasten](.github/startseite.jpg)
 
+**[FL-Studio-Anleitungen.zip herunterladen](https://github.com/Borstwerk/Anleitungen/releases/latest/download/FL-Studio-Anleitungen.zip)** (1,5 MB, kostenlos)
+
 ## Warum es das gibt
 
 Es war einmal ein kleiner Junge, der wollte mit Musik herumspielen. Der Junge heißt Rainer, ist längst erwachsen und probiert heute am liebsten neue Technik aus. Aus beidem ist dieses Projekt entstanden: aus dem alten Traum und der Neugier, was eine KI alles bauen kann.
@@ -12,9 +14,9 @@ Es war einmal ein kleiner Junge, der wollte mit Musik herumspielen. Der Junge he
 
 ## Ausprobieren
 
-1. Oben auf **Code** und dann auf **Download ZIP** klicken.
+1. [FL-Studio-Anleitungen.zip](https://github.com/Borstwerk/Anleitungen/releases/latest/download/FL-Studio-Anleitungen.zip) herunterladen. Was sich geändert hat, steht unter [Releases](https://github.com/Borstwerk/Anleitungen/releases).
 2. Das ZIP vollständig entpacken. Die Ordner müssen zusammenbleiben.
-3. [`FL-Studio/index.html`](FL-Studio/index.html) per Doppelklick im Browser öffnen.
+3. Im entpackten Ordner `FL-Studio` die Datei `index.html` per Doppelklick im Browser öffnen.
 
 Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden nichts nach und senden nichts. Häkchen und Einstellungen merkt sich nur dein Browser. FL Studio selbst ist nicht enthalten, für die Übungen auf den Seiten aber auch nicht nötig.
 
