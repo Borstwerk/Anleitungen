@@ -20,8 +20,8 @@
     },
     {
       id: 'human', part: 'Batterie', name: 'Die Vision', color: '#f3bd2e',
-      text: 'Idee, Anspruch und Richtung kommen von Rainer. Ohne ihn läuft hier nichts: Nimm die Batterie heraus und hör, was dann passiert.',
-      link: { href: '#rollen', title: 'Vision und Umsetzung' },
+      text: 'Hier beginnt das Projekt. Ich bin Rainer und entscheide, was der Kurs können soll. Ich prüfe die Ergebnisse und lege fest, wie es weitergeht. Nimm die Batterie heraus und hör, was passiert.',
+      link: { href: '#rollen', title: 'Wie dieser Kurs entstanden ist' },
     },
     {
       id: 'rules', part: 'Bodenplatte', name: 'Die Regeln', color: '#8fbcd6',

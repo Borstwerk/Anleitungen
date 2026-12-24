@@ -4,16 +4,16 @@ Anleitungen zum Ausprobieren statt nur zum Lesen. Den Anfang macht FL Studio: 15
 
 ![Startseite des FL-Studio-Kurses: eine Drum-Machine mit 16 beschrifteten Tasten](.github/startseite.jpg)
 
-**[FL-Studio-Anleitungen.zip herunterladen](https://github.com/Borstwerk/Anleitungen/releases/latest/download/FL-Studio-Anleitungen.zip)** (1,5 MB, kostenlos)
+**[Aktuelle Kurs-ZIP herunterladen](https://github.com/Borstwerk/Anleitungen/archive/refs/heads/main.zip)** (kostenlos)
 
 ## Warum es das gibt
 
-Schon als Kind wollte Rainer Rohde mit Musik experimentieren. Als er sich später in FL Studio einarbeitete, wollte er beim Lernen sofort hören, was sich verändert, wenn er einen Regler dreht oder einen Schlag verschiebt. Aus dieser Idee entstand der erste interaktive Kurs von [BorstWerk](https://github.com/Borstwerk).
+Schon als Kind wollte ich mit Musik experimentieren. Am liebsten hätte ich einfach an einem Regler gedreht und gehört, was passiert. Als ich später mit FL Studio anfing, fehlte mir genau das. Also habe ich mir einen Lernweg überlegt, auf dem du jeden Schritt gleich ausprobieren kannst.
 
 ## Ausprobieren
 
-1. [FL-Studio-Anleitungen.zip](https://github.com/Borstwerk/Anleitungen/releases/latest/download/FL-Studio-Anleitungen.zip) herunterladen. Was sich geändert hat, steht unter [Releases](https://github.com/Borstwerk/Anleitungen/releases).
-2. Das ZIP vollständig entpacken. Die Ordner müssen zusammenbleiben.
+1. [Aktuelle Kurs-ZIP](https://github.com/Borstwerk/Anleitungen/archive/refs/heads/main.zip) herunterladen. Das Archiv enthält den aktuellen Stand von `main`.
+2. Die ZIP vollständig entpacken und den Ordner `Anleitungen-main` öffnen. Die Ordner müssen zusammenbleiben.
 3. Im entpackten Ordner `FL-Studio` die Datei `index.html` per Doppelklick im Browser öffnen.
 
 Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden nichts nach und senden nichts. Häkchen und Einstellungen merkt sich nur dein Browser. FL Studio selbst ist nicht enthalten, für die Übungen auf den Seiten aber auch nicht nötig.
@@ -24,7 +24,7 @@ Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden ni
 |---|---|
 | [FL Studio](FL-Studio/) | Lernpfad mit 15 Stationen, dazu Spickzettel und Vergleich der Editionen |
 
-Rainer Rohde legte die Reihenfolge der Stationen fest, beurteilte die Entwürfe und testete die Übungen selbst. Claude, die KI von Anthropic, schrieb die Texte und den Code. [Wie der Kurs entstand](FL-Studio/Entstehung/) zeigt auch, warum eine fast stumme Taste erst beim Hinhören auffiel.
+Ich bin Rainer. Ich habe den Lernpfad geplant, die Entwürfe beurteilt und die Übungen selbst ausprobiert. Claude, die KI von Anthropic, schrieb die Texte und den Code. [Wie der Kurs entstand](FL-Studio/Entstehung/) zeigt auch, warum mir eine fast stumme Taste auffiel, obwohl die Pegelprüfung unauffällig war.
 
 ## Aufbau
 

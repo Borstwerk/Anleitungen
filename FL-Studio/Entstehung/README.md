@@ -3,7 +3,7 @@
 
 Die Lernmaschine der Startseite, in sechs Schichten zerlegt. Jede Schicht steht für einen Teil der Arbeit: Ideen, Gestaltung, Code, Vision, Regeln und Prüfung.
 
-- **Zielgruppe:** alle, die wissen wollen, wie Rainer Rohde und die KI Claude diese Seiten zusammen gebaut haben
+- **Zielgruppe:** alle, die wissen wollen, wie Rainer und die KI Claude diese Seiten zusammen gebaut haben
 - **Art:** Erklärung
 - **Stand:** 23.12.2026
 
@@ -16,7 +16,7 @@ Die Lernmaschine der Startseite, in sechs Schichten zerlegt. Jede Schicht steht 
 | Abschnitt | Inhalt |
 |---|---|
 | Zerlegt | Schicht wählen, Maschine zusammenbauen und zerlegen, Song spielen, Batterie herausnehmen |
-| Vision und Umsetzung | was von Rainer kam und was von Claude, dazu vier Anstöße und ihre Folgen |
+| Wie dieser Kurs entstanden ist | was von Rainer kam und was von Claude, dazu vier Anstöße und ihre Folgen |
 | Fünf Tage im Dezember 2026 | Ablauf von der ersten Fassung bis heute |
 | Ein Wert für Bild und Klang | eine Figur verschieben und den Code sehen, der Bild und Ton zugleich setzt |
 | Vom Thema zum Bild | zehn Themen und was ihr Gerät erklärt |
@@ -58,7 +58,7 @@ Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
 ## Quellen
 
 - **Tage und Reihenfolge:** Versionsgeschichte des ursprünglichen Projekts. Sie ist nicht öffentlich.
-- **Ein alter Traum:** von Rainer Rohde erzählt, von Claude aufgeschrieben
+- **Ein alter Traum:** von Rainer erzählt, mit KI-Unterstützung formuliert
 - **Rollen und Anstöße:** Arbeitsverlauf vom 22. und 23.12.2026, nicht öffentlich
 - **Fehler:** Beschreibungen der Änderungen 6, 13 und 16 und der Arbeitsverlauf beim Vergleich der Editionen, ebenfalls nicht öffentlich
 - **25 Slots:** [Handbuch: Mixer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm)
