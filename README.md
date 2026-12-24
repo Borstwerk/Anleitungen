@@ -8,9 +8,7 @@ Anleitungen zum Ausprobieren statt nur zum Lesen. Den Anfang macht FL Studio: 15
 
 ## Warum es das gibt
 
-Es war einmal ein kleiner Junge, der wollte mit Musik herumspielen. Der Junge heißt Rainer, ist längst erwachsen und probiert heute am liebsten neue Technik aus. Aus beidem ist dieses Projekt entstanden: aus dem alten Traum und der Neugier, was eine KI alles bauen kann.
-
-[BorstWerk](https://github.com/Borstwerk) baut sonst kleine Werkzeuge für echte Probleme. Das hier ist ein Spielzeug für einen alten Traum.
+Schon als Kind wollte Rainer Rohde mit Musik experimentieren. Als er sich später in FL Studio einarbeitete, wollte er beim Lernen sofort hören, was sich verändert, wenn er einen Regler dreht oder einen Schlag verschiebt. Aus dieser Idee entstand der erste interaktive Kurs von [BorstWerk](https://github.com/Borstwerk).
 
 ## Ausprobieren
 
@@ -26,7 +24,7 @@ Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden ni
 |---|---|
 | [FL Studio](FL-Studio/) | Lernpfad mit 15 Stationen, dazu Spickzettel und Vergleich der Editionen |
 
-Wie die Seiten entstanden sind, zeigt [Entstehung](FL-Studio/Entstehung/): Rainer Rohde hatte die Vision, die KI Claude hat sie umgesetzt. Dort stehen auch Fehler und offene Punkte.
+Rainer Rohde legte die Reihenfolge der Stationen fest, beurteilte die Entwürfe und testete die Übungen selbst. Claude, die KI von Anthropic, schrieb die Texte und den Code. [Wie der Kurs entstand](FL-Studio/Entstehung/) zeigt auch, warum eine fast stumme Taste erst beim Hinhören auffiel.
 
 ## Aufbau
 
