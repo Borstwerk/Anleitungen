@@ -1,0 +1,72 @@
+/* „Kopf hoch“: Tasten für die acht Teile, gezeichneter Turm und Fahrplan der Handgriffe. Alles Übrige steht in shared/guide.css. */
+body { --page: #d9c59a; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .device-slot { margin: -8px 0 14px 12vw; }
+}
+
+/* ---------- Gezeichneter Turm ---------- */
+
+:is(.flat-view, .flat-tower) svg { display: block; width: min(100%, 860px); margin: 0 auto; overflow: visible; }
+:is(.flat-view, .flat-tower) text { font: 800 0.4px var(--display); }
+.part { transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.beat .awake, .beat.is-awake .asleep { display: none; }
+.beat.is-awake .awake { display: inline; }
+
+/* ---------- Tasten der acht Teile ---------- */
+
+.now-row { display: flex; gap: 20px; align-items: start; justify-content: space-between; }
+.part-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.part-column { display: grid; gap: 5px; }
+.part-column h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 21px; }
+.part-column small { font: 600 15px "Schibsted Grotesk", system-ui, sans-serif; }
+.part-column.is-asleep { opacity: 0.45; }
+.part-key {
+  position: relative;
+  min-height: 40px;
+  padding: 0 14px;
+  overflow: hidden;
+  border: 2px solid var(--aubergine);
+  border-radius: 9px;
+  background: none;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.part-key:hover { background: rgb(43 26 38 / 10%); }
+.part-key[aria-pressed=true] { background: var(--deck); }
+.part-key i { position: absolute; inset: auto 0 0; height: 6px; background: var(--aubergine); scale: 0 1; transform-origin: left; }
+.part-key.is-waiting { border-style: dashed; }
+
+/* ---------- Handgriffe ---------- */
+
+.moves { background: var(--sky); }
+.moves-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px clamp(24px, 5vw, 80px); align-items: end; margin: 34px 0 30px; }
+.move-story { max-width: 48ch; min-height: 4.5em; margin: 22px 0 18px; font-size: 18px; }
+.plan { --label: 128px; position: relative; display: grid; gap: 6px; }
+.plan .lane { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; }
+.plan .lane > span { font-weight: 650; }
+.plan .lane > div { position: relative; height: 44px; overflow: hidden; border-radius: 5px; background: rgb(43 26 38 / 14%); }
+.plan .lane i { position: absolute; height: 50%; border-right: 2px solid var(--sky); background: var(--deck); }
+.plan .lane i.is-b { top: 50%; }
+.plan.is-playing::after {
+  content: "";
+  position: absolute;
+  inset: -6px auto -6px calc(var(--label) + (100% - var(--label)) * var(--at, 0));
+  width: 5px;
+  background: #c23b1f;
+}
+.legend { display: flex; gap: 22px; margin-top: 16px; font-weight: 650; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 8px; border-radius: 4px; background: var(--deck); vertical-align: -2px; }
+
+@media (max-width: 860px) {
+  .part-key { min-height: 46px; }
+  .moves-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .plan { --label: 88px; }
+  .plan .lane > span { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part { transition: none; }
+}

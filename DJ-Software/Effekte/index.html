@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effekte – Auflegen lernen</title>
+<meta name="description" content="DJ-Effekte zum Ausprobieren: Ein Song steht vor dem Zerrspiegel, und du siehst, was Echo, Hall, Filter, Flanger, Phaser, Crusher, Gate, Roll und Bremse aus ihm machen. Mit Hörtest, vier Übergängen und den Namen in sechs DJ-Programmen.">
+<meta name="theme-color" content="#ee8a45">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 6 von 9</p>
+    <a href="../Start/index.html#Effekte">Zur Platte</a>
+    <a href="../Pult/index.html#Effekte">Zum Pult</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Spiegel-<br>kabinett</h1>
+    <p class="lead">Neun Effekte, neun Zerrspiegel. Sieh dir an, was du hörst.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-mirror"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+      <div class="step">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="step-text"></p>
+      </div>
+      <p class="goal" id="goal" aria-live="polite"></p>
+      <div class="play-row">
+        <button type="button" class="button" id="next" hidden>Weiter</button>
+        <button type="button" class="text-button" id="skip">Gleich frei spielen</button>
+      </div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="step-controls" id="step-controls"></div>
+    </div>
+    <p class="hint"><span class="only-3d">Die Tasten und Knöpfe vor den Spiegeln funktionieren auch. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Song A starten und anhalten.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="hoertest" aria-labelledby="ear-title">
+  <h2 id="ear-title">Und jetzt ohne hinzusehen</h2>
+  <p class="section-lead">Der Spiegel ist verhängt. Du hörst Song A mit und ohne Effekt. Welcher ist es?</p>
+  <div class="ear-row">
+    <button type="button" class="button" id="ear-start">Hörtest starten</button>
+    <div class="switch" role="group" aria-label="Fassung">
+      <label><input type="radio" name="side" value="original"><span>Original</span></label>
+      <label><input type="radio" name="side" value="changed" checked><span>Mit Effekt</span></label>
+    </div>
+  </div>
+  <div class="choices answers" id="ear-answers" role="group" aria-label="Deine Antwort"></div>
+  <p class="ear-result" id="ear-result" aria-live="polite"></p>
+</section>
+
+<section class="ways" id="uebergaenge" aria-labelledby="ways-title">
+  <h2 id="ways-title">Vier Wege hinaus</h2>
+  <p class="section-lead">Ein Effekt ist am nützlichsten, wenn er einen Song verabschiedet. Lass dir vier Übergänge vorspielen und lies auf dem Fahrplan mit, was wann passiert. Jeder dauert 35 Sekunden.</p>
+  <div class="choices" id="transitions" role="group" aria-label="Übergang"></div>
+  <p class="story" id="story" aria-live="polite"></p>
+  <div class="plan" id="plan"></div>
+  <div class="play-row">
+    <button type="button" class="button" id="auto">Vorspielen</button>
+    <p class="note">Die senkrechte Linie ist die Eins, auf der B übernimmt.</p>
+  </div>
+</section>
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Echo und Hall kennt jedes Programm. Spannender ist, ob ein Echo weiterklingt, wenn du den Song leise ziehst. Das ist überall anders geregelt.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">Gleicher Name heißt nicht gleicher Klang. Jedes Programm baut seine Effekte anders, und manche gibt es nur in bezahlten Fassungen oder mit bestimmten Geräten. „Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Nimm zwei Songs, deren Taktraster sitzt, und immer nur einen Effekt.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="regler"><span><b>Der Reglertest</b>Schalte ein Echo ein und zieh die Lautstärke zu. Klingt es weiter? Wenn nicht, such die Einstellung dafür.</span></label></li>
+    <li><label><input type="checkbox" name="laenge"><span><b>Länge finden</b>Geh beim Echo alle Längen von ¼ bis 1 Schlag durch und merk dir deine liebste.</span></label></li>
+    <li><label><input type="checkbox" name="eins"><span><b>Auf der Eins aus</b>Dreh vier Takte lang Hall auf und schalte ihn genau zum Höhepunkt aus. Fünfmal hintereinander.</span></label></li>
+    <li><label><input type="checkbox" name="filter"><span><b>Filterfahrt</b>Dreh bei Song A das Filter langsam nach rechts, während Song B den Bass übernimmt.</span></label></li>
+    <li><label><input type="checkbox" name="roll"><span><b>Ein Schlag Roll</b>Leg einen Roll über den letzten Schlag vor einem neuen Songteil.</span></label></li>
+    <li><label><input type="checkbox" name="abgang"><span><b>Der gute Abgang</b>Verabschiede einen Song nur mit Echo. Nimm es auf und hör es dir am nächsten Tag an.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 6 ist geschafft. Ich habe mich wiedererkannt.</label>
+</section>
+
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/effects.html">Effekte</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/pads.html">Pads</a> und <a href="https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html">Optionen</a>, dazu der ältere <a href="https://virtualdj.com/documents/Manuals/VirtualDJ8_User_Guide.pdf">User Guide zu VirtualDJ 8</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/effects/effects-section">Effects section</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/effects/filter-fx">Filter FX</a> und <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/settings/mixer">Mixer settings</a>, dazu das <a href="https://download.algoriddim.com/manual/djay-pro-mac-manual-loqual.pdf">ältere Handbuch zu djay Pro 2</a></li>
+      <li>rekordbox: <a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">Handbuch 7.3.0</a>, <a href="https://cdn.rekordbox.com/files/20200214194946/rekordbox5.5.0_manual_EN.pdf">Handbuch 5.5</a> und <a href="https://cdn.rekordbox.com/files/20210119160906/DJM-S7_Hardware_Diagram_en.pdf">Belegung des DJM-S7</a></li>
+      <li>Serato DJ Pro: <a href="https://support.serato.com/hc/en-us/articles/10271055029263-DJ-FX-Channel-FX-list">Liste der DJ-FX</a> und, nur als Auszug aus der Suche gesehen, <a href="https://support.serato.com/hc/en-us/articles/202538090-Post-Fader-DJ-FX-with-Rane-Mixers">Post-Fader DJ-FX with Rane Mixers</a></li>
+      <li>Traktor Pro: <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/effect-reference">Effect Reference</a> und <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview">Overview</a></li>
+      <li>Mixxx 2.5: <a href="https://manual.mixxx.org/2.5/en/chapters/effects.html">Effects</a></li>
+    </ul>
+    <p>Auf dieser Seite liegen alle Effekte hinter der Lautstärke. Läuft Song B neben A, bekommt er seinen Bass erst, wenn A leise ist. Die Songs, die Effekte und das Spiegelbild entstehen im Browser.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/tracks.js"></script>
+<script src="../shared/scripts/render-tracks.js"></script>
+<script src="../shared/scripts/deck.js"></script>
+<script src="../shared/scripts/effect-list.js"></script>
+<script src="../shared/scripts/effect-units.js"></script>
+<script src="../shared/scripts/mixer.js"></script>
+
+<script src="../shared/scripts/booth.js"></script>
+<script src="../shared/scripts/control-curve.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/desk-parts.js"></script>
+<script src="../shared/scripts/key-row.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/ear-test.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/fx-session.js"></script>
+<script src="scripts/reflection.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/step-controls.js"></script>
+<script src="scripts/flat-mirror.js"></script>
+<script src="scripts/distortion.js"></script>
+<script src="scripts/mirror-parts.js"></script>
+<script src="scripts/mirror-hall.js"></script>
+<script src="scripts/autopilot.js"></script>
+<script src="scripts/transition-panel.js"></script>
+<script src="scripts/fx-remarks.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

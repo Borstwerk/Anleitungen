@@ -1,0 +1,28 @@
+/* „Umsteigen“: nur das Schaubild der Fahrt. Alles Übrige steht in shared/guide.css. */
+body { --page: #b7cf86; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .intro { width: min(17vw, 260px); }
+  body:not(.is-flat) h1 { white-space: nowrap; }
+  body:not(.is-flat) .device-slot { margin-left: 13vw; }
+}
+
+.trip-chart { display: block; width: 100%; height: clamp(300px, 30vw, 440px); margin: 22px 0 14px; border-radius: 12px; }
+#trip-choices { margin-top: 24px; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.legend i { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border-radius: 4px; vertical-align: -2px; }
+.legend .is-song-a { background: var(--deck-a); }
+.legend .is-song-b { background: var(--deck-b); }
+.legend .is-both { background: #ee6a34; }
+
+.trip-report { display: grid; gap: 6px; max-width: 70ch; margin: 22px 0 0; padding: 0; list-style: none; font-size: 18px; }
+.trip-report:not(:empty) + .note { display: none; }
+.trip-report li { padding-left: 32px; text-indent: -32px; }
+.trip-report li::before { display: inline-block; width: 32px; text-indent: 0; font-weight: 800; content: '✓'; }
+.trip-report .is-missed::before { content: '→'; }
+
+@media (max-width: 860px) {
+  h1 { font-size: 19vw; }
+  body:not(.is-flat) .device-slot { height: 66vw; }
+}

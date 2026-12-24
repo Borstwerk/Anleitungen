@@ -1,0 +1,83 @@
+/* „Band läuft“: Setliste, eigenes Band und Songkiste. Alles Übrige steht in shared/guide.css. */
+body { --page: #e2574c; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .device-slot { min-height: 340px; margin: -14px 0 26px 10vw; }
+}
+@media (min-width: 861px) and (max-width: 1200px) {
+  body:not(.is-flat) .device-slot { margin: 16px 0 22px 10vw; }
+}
+.flat-view svg { display: block; width: min(100%, 620px); margin: 0 auto; }
+.flat-view text { font: 800 0.6px var(--display); }
+
+/* ---------- Tasten und Setliste ---------- */
+
+.controls .now { min-height: 1.2em; }
+.count { min-height: 1.5em; font-weight: 650; font-variant-numeric: tabular-nums; }
+#keys { gap: 6px; }
+#keys .chip { flex: 1; padding: 0 8px; }
+#keys .is-wanted:not([aria-pressed=true]) { background: var(--bone); }
+.step-controls { gap: 4px 10px; max-width: none; }
+.step-controls .chip.is-heard:not([aria-pressed=true]) { background: var(--mint); }
+
+.set-list { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.set-list li { display: grid; grid-template-columns: minmax(0, 8.4em) 5.6em minmax(0, 1fr); gap: 12px; align-items: center; min-height: 30px; }
+.set-list li > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-list select { width: 100%; min-height: 34px; padding: 0 6px; border: 2px solid currentColor; border-radius: 7px; background: none; color: inherit; font: inherit; }
+.set-list small { font-size: 15px; font-variant-numeric: tabular-nums; }
+.set-list .is-over { opacity: 0.55; }
+.song-bar { position: relative; height: 24px; border-radius: 5px; background: rgb(43 26 38 / 16%); }
+.song-bar i { position: absolute; inset: 0 auto; border-block: 2px solid var(--aubergine); background: var(--song); }
+.song-bar :is(.is-intro, .is-outro) { background: repeating-linear-gradient(90deg, var(--song) 0 5px, transparent 5px 9px); }
+.song-bar .is-intro { border-left: 2px solid var(--aubergine); border-radius: 5px 0 0 5px; }
+.song-bar .is-outro { border-right: 2px solid var(--aubergine); border-radius: 0 5px 5px 0; }
+/* Die Marke für den Wechsel */
+.song-bar u { position: absolute; top: -5px; border: 7px solid transparent; border-top-color: var(--aubergine); translate: -7px 0; }
+.song-bar s { position: absolute; inset: -4px auto; display: none; width: 5px; border-radius: 2px; background: var(--aubergine); box-shadow: 0 0 0 2px var(--bone); translate: -2px 0; }
+.is-current .song-bar s { display: block; }
+.is-next .song-bar { outline: 3px dashed var(--aubergine); outline-offset: 1px; }
+
+/* ---------- Dein Band ---------- */
+
+.tape-strip { position: relative; height: 92px; margin: 34px 0 26px; overflow: hidden; border-radius: 8px; background: #6b4a3c; }
+.tape-strip i {
+  position: absolute;
+  inset: 14px auto;
+  padding: 0 0 0 12px;
+  overflow: hidden;
+  border-left: 3px solid var(--aubergine);
+  font: 800 clamp(16px, 1.8vw, 26px)/64px var(--display);
+  font-stretch: 72%;
+  white-space: nowrap;
+}
+.tape-strip i:first-child { border-left: 0; }
+.tape-strip s { position: absolute; inset: 0 auto; width: 5px; background: #c23b1f; box-shadow: 0 0 0 2px var(--bone); }
+.tape-changes { display: grid; gap: 4px; margin: 0 0 24px; padding: 0; list-style: none; }
+.tape-changes li { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; min-height: 44px; }
+.tape-changes .text-button { min-width: 13em; text-align: left; }
+.tape-changes span::before { content: "✓"; margin-right: 8px; font-weight: 800; }
+.tape-changes .is-rough::before { content: "!"; }
+.tape-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 18px; }
+.tape-name { display: flex; gap: 10px; align-items: center; font-weight: 650; }
+.tape-name input { width: min(17em, 60vw); min-height: 46px; padding: 0 12px; border: 2px solid var(--aubergine); border-radius: 9px; background: #fff6e3; color: inherit; font: inherit; }
+
+/* ---------- Songkiste und Pannen ---------- */
+
+.packing { background: var(--mustard); }
+.packing-sliders { display: grid; gap: 10px; max-width: 760px; margin-top: 30px; }
+.packing-sliders span { width: 11.5em; }
+.crate { display: flex; flex-wrap: wrap; gap: 14px 0; align-items: end; min-height: 100px; margin: 34px 0 22px; padding: 0 0 12px 10px; border-bottom: 10px solid var(--aubergine); }
+/* Schräg gestellte Plattenhüllen, eine hinter der anderen */
+.crate i { width: 20px; height: 84px; margin-right: 6px; border: 2px solid var(--aubergine); border-radius: 3px; background: var(--song); transform: skewX(-6deg); }
+.crate i.is-spare { height: 66px; border-style: dashed; background: none; }
+.packing-result { font: 800 clamp(24px, 2.6vw, 40px)/1.15 var(--display); font-stretch: 76%; text-wrap: balance; }
+.mishaps { background: var(--bone); }
+.mishaps .lookup li { border-color: rgb(43 26 38 / 30%); }
+
+@media (max-width: 600px) {
+  #keys .chip { flex: 1 0 30%; }
+  .set-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .song-bar { grid-column: 1 / -1; }
+  .packing-sliders .slider { flex-wrap: wrap; }
+  .packing-sliders span { width: 100%; }
+}

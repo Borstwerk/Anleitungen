@@ -1,0 +1,27 @@
+/* „Gleichschritt“: nur die Kämme aus Schlägen. Alles Übrige steht in shared/guide.css. */
+body { --page: #8ec3dd; }
+
+@media (min-width: 861px) {
+  /* Das lange Wort braucht eine eigene Zeile über der Anzeigetafel. */
+  body:not(.is-flat) .intro { width: min(16vw, 250px); }
+  body:not(.is-flat) h1 { white-space: nowrap; }
+  body:not(.is-flat) .device-slot { margin-left: 13vw; }
+}
+
+.drift-canvas { display: block; width: 100%; height: clamp(150px, 20vw, 260px); margin: 30px 0 12px; border-radius: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.legend i { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border-radius: 4px; vertical-align: -2px; }
+.legend .is-good { background: #a9d6bf; }
+.legend .is-close { background: #e9ab22; }
+.legend .is-off { background: #ee6a34; }
+.drift-slider { max-width: 760px; margin: 18px 0 8px; }
+.drift-result { min-height: 3em; max-width: 62ch; font-size: 18px; }
+
+@media (max-width: 860px) {
+  h1 { font-size: 19vw; }
+  body:not(.is-flat) .device-slot { height: 66vw; }
+}
+@media (max-width: 600px) {
+  .drift-slider { flex-wrap: wrap; }
+  .drift-slider input { flex-basis: 100%; order: 3; }
+}

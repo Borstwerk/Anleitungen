@@ -1,8 +1,13 @@
 # Anleitungen
 
-Anleitungen zum Ausprobieren statt nur zum Lesen. Den Anfang macht FL Studio: 15 Stationen vom ersten Beat bis zum Mashup, jede mit einem spielbaren 3D-Gerät. Jede erledigte Station schaltet eine Spur in deinem Song frei.
+Anleitungen zum Ausprobieren statt nur zum Lesen. Zwei Kurse sind drin:
+
+- **FL Studio:** 15 Stationen vom ersten Beat bis zum Mashup, jede mit einem spielbaren 3D-Gerät. Jede erledigte Station schaltet eine Spur in deinem Song frei.
+- **Auflegen lernen:** neun Stationen vom leeren DJ-Pult bis zum ersten eigenen Set. Die Handgriffe gelten für VirtualDJ, djay Pro, rekordbox, Serato DJ Pro, Traktor Pro und Mixxx, und der Kurs zeigt dir, wie sie in deinem Programm heißen.
 
 ![Startseite des FL-Studio-Kurses: eine Drum-Machine mit 16 beschrifteten Tasten](.github/startseite.jpg)
+
+![Startseite des DJ-Kurses: ein Plattenspieler, auf dessen Platte jede Station eine Rille ist](.github/startseite-dj.jpg)
 
 **[Aktuelle Kurs-ZIP herunterladen](https://github.com/Borstwerk/Anleitungen/archive/refs/heads/main.zip)** (kostenlos)
 
@@ -14,17 +19,20 @@ Schon als Kind wollte ich mit Musik experimentieren. Am liebsten hätte ich einf
 
 1. [Aktuelle Kurs-ZIP](https://github.com/Borstwerk/Anleitungen/archive/refs/heads/main.zip) herunterladen. Das Archiv enthält den aktuellen Stand von `main`.
 2. Die ZIP vollständig entpacken und den Ordner `Anleitungen-main` öffnen. Die Ordner müssen zusammenbleiben.
-3. Im entpackten Ordner `FL-Studio` die Datei `index.html` per Doppelklick im Browser öffnen.
+3. Im Ordner `FL-Studio` oder `DJ-Software` die Datei `index.html` per Doppelklick im Browser öffnen.
 
-Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden nichts nach und senden nichts. Häkchen und Einstellungen merkt sich nur dein Browser. FL Studio selbst ist nicht enthalten, für die Übungen auf den Seiten aber auch nicht nötig.
+Du brauchst weder Installation noch Anmeldung noch Internet. Die Seiten laden nichts nach und senden nichts. Häkchen und Einstellungen merkt sich nur dein Browser. FL Studio und die DJ-Programme sind nicht enthalten, für die Übungen auf den Seiten aber auch nicht nötig.
 
 ## Übersicht
 
 | Programm | Inhalt |
 |---|---|
 | [FL Studio](FL-Studio/) | Lernpfad mit 15 Stationen, dazu Spickzettel und Vergleich der Editionen |
+| [DJ-Software](DJ-Software/) | Auflegen lernen in neun Stationen an einem spielbaren DJ-Pult, dazu Spickzettel und Vergleich von sechs Programmen |
 
-Ich bin Rainer. Ich habe den Lernpfad geplant, die Entwürfe beurteilt und die Übungen selbst ausprobiert. Claude, die KI von Anthropic, schrieb die Texte und den Code. [Wie der Kurs entstand](FL-Studio/Entstehung/) zeigt auch, warum mir eine fast stumme Taste auffiel, obwohl die Pegelprüfung unauffällig war.
+Ich bin Rainer. Ich habe den FL-Studio-Lernpfad geplant, die Entwürfe beurteilt und die Übungen selbst ausprobiert. Claude, die KI von Anthropic, schrieb die Texte und den Code. [Wie der FL-Studio-Kurs entstand](FL-Studio/Entstehung/) zeigt auch, warum mir eine fast stumme Taste auffiel, obwohl die Pegelprüfung unauffällig war.
+
+Beim DJ-Kurs kamen Idee und Richtung von mir, Texte und Code wieder von Claude. Die Namen und Menüs stammen aus Handbüchern und Hilfeseiten der Hersteller. In den Programmen selbst sind sie noch nicht ausprobiert.
 
 ## Aufbau
 
@@ -95,6 +103,6 @@ Die Skills liegen im öffentlichen Repo [Borstwerk/KI-Regeln](https://github.com
 
 ## Lizenz
 
-Texte, Code und Gestaltung stehen unter der [MIT-Lizenz](LICENSE). Für three.js und die beiden Schriften gelten eigene Lizenzen, siehe [Fremde Bestandteile](FL-Studio/README.md#fremde-bestandteile).
+Texte, Code und Gestaltung stehen unter der [MIT-Lizenz](LICENSE). Für three.js und die beiden Schriften gelten eigene Lizenzen, siehe „Fremde Bestandteile“ bei [FL Studio](FL-Studio/README.md#fremde-bestandteile) und [DJ-Software](DJ-Software/README.md#fremde-bestandteile).
 
-FL Studio ist ein Produkt von Image-Line. Dieses Projekt ist unabhängig und nicht mit Image-Line verbunden.
+FL Studio ist ein Produkt von Image-Line. VirtualDJ, djay Pro, rekordbox, Serato DJ Pro, Traktor Pro und Mixxx gehören ihren jeweiligen Herstellern. Dieses Projekt ist unabhängig und mit keinem von ihnen verbunden.

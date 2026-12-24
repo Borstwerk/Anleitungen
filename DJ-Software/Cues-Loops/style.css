@@ -1,0 +1,43 @@
+/* „Zurück auf Los“: nur die Blöcke des umgebauten Songs. Alles Übrige steht in shared/guide.css. */
+body { --page: #ee9f83; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .intro { width: min(17vw, 260px); }
+  body:not(.is-flat) h1 { white-space: nowrap; }
+  body:not(.is-flat) .device-slot { margin-left: 14vw; }
+}
+
+.edit-blocks { display: flex; flex-wrap: wrap; gap: 26px 6px; min-height: 92px; margin: 40px 0 22px; padding: 0; list-style: none; }
+.edit-blocks li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 1 150px;
+  min-width: 118px;
+  height: 92px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--deck-a) calc(var(--shade) * 100%), var(--aubergine));
+}
+.edit-blocks b { font: 800 clamp(18px, 1.6vw, 23px)/1 var(--display); font-stretch: 72%; }
+.edit-blocks small { position: absolute; top: -21px; left: 2px; font-size: 14px; font-weight: 650; }
+/* Wo du eingreifen musst, steckt eine Marke. Was von allein weiterläuft, bleibt blass. */
+.edit-blocks .is-through small, .edit-blocks .is-start small { font-weight: 500; }
+.edit-blocks :is(.is-jump, .is-loop) { box-shadow: inset 7px 0 0 #e5431f; padding-left: 18px; }
+.edit-blocks .is-loop { box-shadow: inset 7px 0 0 #2f8f86; }
+.edit-blocks .is-now { outline: 4px solid var(--aubergine); outline-offset: 2px; }
+.edit-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.edit-tools h3 { margin-right: 6px; }
+.edit-tools + .note { margin-top: 24px; }
+#edit-presets { margin-top: 24px; }
+.edit-report { max-width: 62ch; font-size: 18px; font-weight: 600; }
+.chip:disabled, .button:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 860px) {
+  h1 { font-size: 21vw; }
+  body:not(.is-flat) .device-slot { height: 70vw; }
+}
+@media (max-width: 600px) {
+  .edit-blocks li { flex: 1 0 calc(33% - 6px); min-width: 0; }
+  .edit-blocks b { font-size: 17px; }
+}

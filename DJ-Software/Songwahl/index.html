@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer mag wen? – Auflegen lernen</title>
+<meta name="description" content="Zwölf Songs auf einer Tanzfläche, die zugleich eine Tonart-Uhr ist: Bring Paare zusammen, hör, ob sie sich reiben, und bau eine Polonaise. Dazu ein Hörtest, ein Abendplan und die Namen der Funktionen in sechs DJ-Programmen.">
+<meta name="theme-color" content="#f0a3b8">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 7 von 9</p>
+    <a href="../Start/index.html#Songwahl">Zur Platte</a>
+    <a href="../Pult/index.html#Songwahl">Zum Pult</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Wer mag wen?</h1>
+    <p class="lead">Zwölf Songs, eine Tanzfläche. Nicht jeder kann mit jedem.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot"><div class="flat-view" id="flat-view"></div></div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+      <div class="step">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="step-text"></p>
+      </div>
+      <p class="goal" id="goal" aria-live="polite"></p>
+      <div class="play-row">
+        <div class="step-controls" id="step-controls"></div>
+        <button type="button" class="button" id="next" hidden>Weiter</button>
+        <button type="button" class="text-button" id="skip">Überspringen und frei spielen</button>
+      </div>
+    </div>
+    <div>
+      <div class="now-row">
+        <p class="now" id="now" aria-live="polite"></p>
+        <button type="button" class="button" id="sound">Anhören</button>
+      </div>
+      <ol class="songs" id="songs" aria-label="Songs, nach der Tonart-Uhr geordnet"></ol>
+    </div>
+    <p class="hint"><span class="only-3d">Songs antippen holt sie in die Mitte und schickt sie wieder weg. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="hoertest" aria-labelledby="ear-title">
+  <h2 id="ear-title">Passt das?</h2>
+  <p class="section-lead">Diesmal ohne Uhr und ohne Gesichter. Du hörst zwei Songs im selben Takt. Mögen sie sich?</p>
+  <div class="ear-row">
+    <button type="button" class="button" id="ear-start">Hörtest starten</button>
+    <div class="switch" role="group" aria-label="Was läuft">
+      <label><input type="radio" name="side" value="one"><span>Nur der erste</span></label>
+      <label><input type="radio" name="side" value="both" checked><span>Beide</span></label>
+    </div>
+  </div>
+  <div class="choices answers" id="ear-answers" role="group" aria-label="Deine Antwort"></div>
+  <p class="ear-result" id="ear-result" aria-live="polite"></p>
+</section>
+
+<section class="evening" id="abend" aria-labelledby="evening-title">
+  <h2 id="evening-title">Ein Abend in sechs Songs</h2>
+  <p class="section-lead">Tonart und Tempo sagen dir, was zusammen geht. Wann es dran ist, sagt die Energie. Dieser Abend ist noch ein Durcheinander. Tausch die Songs, bis die Kurve stimmt.</p>
+  <ol class="slots" id="slots"></ol>
+  <div class="play-row">
+    <button type="button" class="button" id="evening-play">Abend anspielen</button>
+    <button type="button" class="text-button" id="evening-suggest">Einen Vorschlag zeigen</button>
+  </div>
+  <p id="evening-result" aria-live="polite"></p>
+  <p class="note">Je höher der Balken, desto mehr Energie. Das ist eine Einschätzung und kein Messwert. Bei deinen eigenen Songs entscheidest du.</p>
+</section>
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Die Uhr musst du nicht auswendig können. Dein Programm zeigt dir meist selbst, was passt, wenn du weißt, wo.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen. Die Tonart ist geschätzt. Klingt etwas trotz passender Zahl schief, glaub deinem Ohr.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Nimm deine zwanzig Songs aus Station 2. Sie sind schon analysiert.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="zahlen"><span><b>Zahlen einschalten</b>Stell die Tonart auf Zahlen mit Buchstaben um, falls dort noch Notennamen stehen.</span></label></li>
+    <li><label><input type="checkbox" name="freunde"><span><b>Drei Freunde finden</b>Such dir einen Lieblingssong und drei andere, die zu Tonart und Tempo passen.</span></label></li>
+    <li><label><input type="checkbox" name="falsch"><span><b>Einmal absichtlich falsch</b>Misch zwei Songs, die auf der Uhr weit auseinanderliegen. Hör, ab wann es stört.</span></label></li>
+    <li><label><input type="checkbox" name="halbton"><span><b>Einen Halbton schieben</b>Mach ein unpassendes Paar passend und stell den Song danach wieder zurück.</span></label></li>
+    <li><label><input type="checkbox" name="energie"><span><b>Energie notieren</b>Gib jedem Song eine Zahl von 1 bis 5, zum Beispiel im Kommentar oder als Sterne.</span></label></li>
+    <li><label><input type="checkbox" name="kette"><span><b>Deine Polonaise</b>Leg eine Liste mit fünf Songs an, in der jeder zum vorigen passt. Die brauchst du in Station 9.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 7 ist geschafft. Ich weiß, wer wen mag.</label>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/wiki/harmonicmixing.html">Harmonic Mixing</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/browser/filelist.html">File List</a> und <a href="https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html">Optionen</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/key/mixing-in-key">Mixing in key</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/key/matching-and-changing-key">Matching and changing key</a> und <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/settings/library">Settings</a></li>
+      <li><a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">rekordbox 7.3.0: Handbuch</a></li>
+      <li>Serato DJ Pro, nur als Auszug aus der Suche gesehen: <a href="https://serato.com/dj/pro/expansions">Expansions</a></li>
+      <li>Traktor Pro: <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/basic-usage-tutorials">Basic Usage Tutorials</a></li>
+      <li>Mixxx 2.5: <a href="https://manual.mixxx.org/2.5/en/chapters/user_interface.html">User Interface</a>, <a href="https://manual.mixxx.org/2.5/en/chapters/library.html">Library</a> und <a href="https://manual.mixxx.org/2.5/en/chapters/djing_with_mixxx.html">DJing With Mixxx</a></li>
+    </ul>
+    <p>Alle zwölf Songs sind erfunden und entstehen im Browser. Tempo und Tonart werden hier neu berechnet statt am fertigen Klang verbogen, deshalb klingen Halbtöne sauberer als im DJ-Programm. Die sechs Prozent beim Tempo und die Energie sind Faustregeln.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/songs.js"></script>
+<script src="../shared/scripts/song-loops.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/key-clock.js"></script>
+<script src="scripts/party.js"></script>
+<script src="scripts/pair-player.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/ring-map.js"></script>
+<script src="scripts/ring-parts.js"></script>
+<script src="scripts/ring.js"></script>
+<script src="scripts/flat-ring.js"></script>
+<script src="scripts/guest-list.js"></script>
+<script src="scripts/key-ear-test.js"></script>
+<script src="scripts/evening.js"></script>
+<script src="../shared/scripts/names/key-names.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

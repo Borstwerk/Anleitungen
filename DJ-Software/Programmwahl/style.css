@@ -1,0 +1,76 @@
+/* „Programmwahl“: Fragen, Urteile und Tabelle. Alles Übrige steht in shared/guide.css. */
+body { --page: #a3a8e0; --yes: #a9d6bf; --maybe: #f3c74f; --no: #d9a3a0; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .device-slot { min-height: 360px; margin: 6px 0 22px 15vw; }
+  .controls .step { min-height: 104px; }
+  .controls:has(.steps) .now { min-height: 2.4em; }
+}
+
+/* ---------- Fragen und Kandidat ---------- */
+
+.steps .chip { flex: none; width: 44px; }
+.controls .choices { min-height: 44px; }
+.chosen { min-height: 124px; }
+.chosen h3 { font-size: clamp(28px, 2.4vw, 38px); }
+.chosen > p { margin: 4px 0; font-weight: 700; }
+.chosen ul { padding-left: 1.15em; }
+.button:disabled { background: none; box-shadow: inset 0 0 0 2px var(--aubergine); color: var(--aubergine); cursor: default; }
+
+/* ---------- Flache Bühne ---------- */
+
+.is-flat .flat-view { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 1200px; }
+.flat-card { display: grid; align-content: space-between; gap: 14px; min-height: 128px; padding: 14px; border: 3px solid transparent; border-radius: 12px; text-align: left; cursor: pointer; }
+.flat-card b { font: 850 clamp(20px, 1.9vw, 28px)/1 var(--display); font-stretch: 74%; }
+.flat-card span { font-weight: 650; line-height: 1.25; }
+.flat-card[data-verdict=yes] { background: var(--yes); }
+.flat-card[data-verdict=maybe] { background: var(--maybe); }
+.flat-card[data-verdict=no] { border: 3px dashed var(--aubergine); background: none; }
+.flat-card[aria-pressed=true] { border: 3px solid var(--aubergine); }
+
+/* ---------- Urteile ---------- */
+
+.results { margin: 40px 0 24px; padding: 0; list-style: none; }
+.results > li { display: grid; grid-template-columns: minmax(150px, 0.8fr) 130px minmax(0, 2fr); gap: 8px clamp(18px, 3vw, 48px); align-items: baseline; padding: 20px 0; border-top: 1px solid rgb(43 26 38 / 35%); }
+.results h3 { font-size: clamp(26px, 2.7vw, 42px); font-stretch: 62%; }
+.results ul { margin-top: 4px; padding-left: 1.15em; }
+.verdict { justify-self: start; padding: 4px 12px; border-radius: 7px; font-weight: 700; white-space: nowrap; }
+[data-verdict=yes] > .verdict { background: var(--yes); }
+[data-verdict=maybe] > .verdict { background: var(--maybe); }
+[data-verdict=no] > .verdict { box-shadow: inset 0 0 0 2px var(--aubergine); }
+
+/* ---------- Rat, Tabelle, Testen ---------- */
+
+.advice { background: var(--mustard); }
+.advice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 6vw, 96px); margin: 36px 0 28px; }
+.advice-grid p { max-width: 52ch; margin-top: 8px; }
+.table-frame { margin: 32px 0 20px; overflow-x: auto; }
+table { width: 100%; min-width: 1120px; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 11px 18px 11px 0; vertical-align: top; text-align: left; }
+thead th { color: var(--bone-dim); font-size: 14.5px; font-weight: 500; }
+tbody tr { border-top: 1px solid var(--aubergine-soft); }
+tbody tr.is-first { border-top-color: var(--bone-dim); }
+tbody th { font-weight: 650; }
+tbody th[scope=rowgroup] { color: var(--mustard); font: 800 22px/1.15 var(--display); font-stretch: 78%; }
+.trial { background: var(--mint); }
+.trial ul { max-width: 68ch; margin: 24px 0; padding-left: 1.15em; font-size: 18px; }
+.trial li { padding: 4px 0; }
+.trial p { max-width: 62ch; }
+.trial .note { margin-top: 14px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 1000px) { .is-flat .flat-view { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  body:not(.is-flat) .device-slot { height: 62vw; }
+  .chosen { min-height: 0; }
+}
+@media (max-width: 600px) {
+  body:not(.is-flat) .device-slot { height: 116vw; margin-bottom: 14px; }
+  .is-flat .flat-view { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flat-card { min-height: 104px; }
+  .steps .chip { flex: 1; width: auto; }
+  .results > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .results > li > div { grid-column: 1 / -1; }
+  .advice-grid { grid-template-columns: minmax(0, 1fr); }
+}

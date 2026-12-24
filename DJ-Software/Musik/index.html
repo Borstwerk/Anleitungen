@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musik einsortieren – Auflegen lernen</title>
+<meta name="description" content="Ein Plattenregal mit zwölf Songs: Tempo mittippen, analysieren, Messfehler finden, sortieren und eine Liste bauen. Dazu ein Taktraster zum Geraderücken und die Namen der Funktionen in sechs DJ-Programmen.">
+<meta name="theme-color" content="#b9a3dc">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 2 von 9</p>
+    <a href="../Start/index.html#Musik">Zur Platte</a>
+    <a href="../Pult/index.html#Musik">Zum Pult</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Die Kiste</h1>
+    <p class="lead">Zwölf Songs, kein Zettel, und ein Gast hat es eilig. Zeit, aufzuräumen.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot"></div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+      <div class="step">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="step-text"></p>
+      </div>
+      <p class="goal" id="goal" aria-live="polite"></p>
+      <div class="play-row">
+        <div class="step-controls" id="step-controls"></div>
+        <button type="button" class="button" id="next" hidden>Weiter</button>
+        <button type="button" class="text-button" id="skip">Alles aufräumen und frei spielen</button>
+      </div>
+    </div>
+    <div>
+      <p class="now"><span id="now" aria-live="polite"></span> <b id="timer" aria-hidden="true"></b></p>
+      <ol class="songs" id="songs" aria-label="Songs im Regal, in ihrer Reihenfolge"></ol>
+    </div>
+    <p class="hint"><span class="only-3d">Cover antippen spielt den Song, die Tasten vorn sortieren und messen. Neben dem Regal ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="raster" aria-labelledby="grid-title">
+  <h2 id="grid-title">Sitzt das Raster?</h2>
+  <p class="section-lead">Zum Tempo gehört ein Raster aus Strichen, einer pro Schlag. Daran richtet sich Sync aus. Liegt es daneben, laufen später zwei Songs schief zusammen, obwohl beide BPM-Zahlen stimmen.</p>
+  <div class="play-row grid-row">
+    <button type="button" class="button" id="grid-start">Anhören</button>
+    <button type="button" class="text-button" id="grid-next">Anderer Song</button>
+  </div>
+  <canvas class="grid-canvas" id="grid-canvas" role="img" aria-label="Wellenform mit Taktstrichen"></canvas>
+  <label class="slider grid-shift"><span>Raster schieben</span><input type="range" id="grid-shift" min="-0.5" max="0.5" step="0.01"></label>
+  <p class="grid-result" id="grid-result" aria-live="polite"></p>
+</section>
+
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Suchen, analysieren, sortieren, sammeln: Das kann jedes der sechs Programme. Nur steht es überall woanders.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Fang mit zwanzig Songs an, die du wirklich magst. Der Rest deiner Sammlung kann warten.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="ordner"><span><b>Ein fester Ordner</b>Leg deine zwanzig Songs an einen Ort, an dem sie bleiben. Wer Dateien später verschiebt, muss sie im Programm neu suchen.</span></label></li>
+    <li><label><input type="checkbox" name="analyse"><span><b>Hinzufügen und analysieren</b>Danach steht bei jedem Song ein Tempo und eine Tonart.</span></label></li>
+    <li><label><input type="checkbox" name="fehler"><span><b>Messfehler suchen</b>Sortiere nach BPM und schau dir die Langsamsten und Schnellsten an. Passt die Zahl zum Gefühl?</span></label></li>
+    <li><label><input type="checkbox" name="liste"><span><b>Drei kleine Listen</b>Zum Beispiel Warmwerden, Tanzen und Ausklang.</span></label></li>
+    <li><label><input type="checkbox" name="suche"><span><b>Zehn Sekunden</b>Lass dir ein Tempo zurufen und finde in zehn Sekunden etwas Passendes.</span></label></li>
+    <li><label><input type="checkbox" name="sichern"><span><b>Einmal sichern</b>Kopiere Musik und Datenbank auf eine zweite Platte.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 2 ist geschafft. Meine ersten Songs sind sortiert.</label>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/virtualdj/interface/database/analyze.html">Analyze</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/database/search.html">Search Database</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/database/playlists.html">Listen</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/database/smartfolders.html">Filter</a>, <a href="https://virtualdj.com/manuals/virtualdj/editors/bpmeditor.html">BPM Editor</a> und <a href="https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html">Optionen</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/preparing-your-music/track-analysis/analyze">Analyze</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/preparing-your-music/your-collection/playlists">Playlists</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/preparing-your-music/track-analysis/beatgrid-editor">Beatgrid editor</a> und <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/settings/library">Settings</a></li>
+      <li><a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">rekordbox 7.3.0: Handbuch</a></li>
+      <li>Serato DJ Pro, nur als Auszug aus der Suche gesehen: <a href="https://support.serato.com/hc/en-us/articles/14361068095759-Analyzing-Files">Analyzing Files</a>, <a href="https://support.serato.com/hc/en-us/articles/227561407-Crates-in-Serato-DJ-Pro-Serato-DJ-Lite-4-0">Crates</a>, <a href="https://support.serato.com/hc/en-us/articles/203021384-How-to-use-Smart-Crates">Smart Crates</a> und <a href="https://support.serato.com/hc/en-us/articles/202856014-Beatgrids-in-Serato-DJ-Pro">Beatgrids</a></li>
+      <li>Traktor Pro: <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/managing-your-track-collection">Track Collection</a>, <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/working-with-playlists">Playlists</a> und <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/preferences">Preferences</a></li>
+      <li>Mixxx 2.5: <a href="https://manual.mixxx.org/2.5/en/chapters/library.html">Library</a> und <a href="https://manual.mixxx.org/2.5/en/chapters/preferences/key_detection.html">Key Detection</a></li>
+    </ul>
+    <p>Alle zwölf Songs sind erfunden und entstehen im Browser. Auch die Analyse ist gespielt: Tempo und Tonart stehen vorher fest, und der Messfehler ist Absicht.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/songs.js"></script>
+<script src="../shared/scripts/song-loops.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/crate.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/shelf-parts.js"></script>
+<script src="scripts/shelf.js"></script>
+<script src="scripts/song-list.js"></script>
+<script src="scripts/grid-lab.js"></script>
+<script src="../shared/scripts/names/library-names.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

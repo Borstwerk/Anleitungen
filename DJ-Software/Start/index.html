@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leg auf – Auflegen lernen</title>
+<meta name="description" content="Auflegen lernen mit einer Schallplatte zum Anfassen: Jede Rille ist eine Station und spielt vor, was du dort lernst. Für VirtualDJ, djay Pro, rekordbox, Serato DJ Pro, Traktor Pro und Mixxx.">
+<meta name="theme-color" content="#f2c53d">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Auflegen lernen</p>
+    <a href="#stationen" class="to-list">Alle Stationen</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Leg auf</h1>
+    <p class="lead">Eine Platte, neun Stationen. Setz die Nadel auf eine Rille und hör, was du dort lernst.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-player"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="grooves" role="group" aria-label="Rillen der Platte"></div>
+      <div class="step">
+        <h2 id="station-title"></h2>
+        <p id="station-lesson"></p>
+        <div class="panel-row">
+          <a class="button" id="open" href="../Pult/index.html">Station 1 öffnen</a>
+          <label class="check" id="done-label"><input type="checkbox" id="done"> geschafft</label>
+          <p id="open-note" hidden>Diese Station kommt noch.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="play-row">
+        <button type="button" class="button" id="play">Nadel auflegen</button>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Auf der Platte ziehen scratcht, daneben ziehen dreht alles.</span> <span class="keyboard-hint">Tasten 1 bis 9 wählen eine Rille, die Leertaste startet und stoppt.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="stationen">
+  <h2>Rückseite der Hülle</h2>
+  <p class="section-lead">Die Reihenfolge ist ein Vorschlag, springen ist erlaubt. Hakst du eine Station ab, füllt sich ihre Rille mit Farbe. <span id="progress"></span></p>
+  <ol class="tracks" id="tracks"></ol>
+</section>
+
+<section class="lab home-program">
+  <h2>Womit legst du auf?</h2>
+  <p class="section-lead">Die Handgriffe sind überall fast gleich, nur die Namen unterscheiden sich. Wähl dein Programm einmal, der ganze Kurs merkt es sich. Noch keins? Zum Ausprobieren reichen die Seiten hier, ein Programm brauchst du erst für die Übungen.</p>
+  <div class="choices" id="programs" role="group" aria-label="Dein Programm"></div>
+  <p class="remark" id="program-note" aria-live="polite"></p>
+  <p class="cheat-sheet"><a class="button" href="../Programmwahl/index.html">Programm aussuchen</a> Fünf Fragen, und du siehst, welches zu dir passt.</p>
+  <p class="cheat-sheet"><a class="button" href="../Spickzettel/index.html">Spickzettel öffnen</a> Alle Namen und Tasten auf einer Seite, auch zum Ausdrucken.</p>
+</section>
+</main>
+
+<footer>
+  <p>Beide Songs und alle Klänge entstehen im Browser. Dein Lernstand bleibt auf diesem Gerät.</p>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/tracks.js"></script>
+<script src="../shared/scripts/stem-parts.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/render-tracks.js"></script>
+<script src="../shared/scripts/stem-loops.js"></script>
+<script src="../shared/scripts/deck.js"></script>
+<script src="../shared/scripts/effect-list.js"></script>
+<script src="../shared/scripts/effect-units.js"></script>
+<script src="../shared/scripts/mixer.js"></script>
+<script src="../shared/scripts/booth.js"></script>
+<script src="../shared/scripts/control-curve.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/key-row.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/tonearm.js"></script>
+<script src="scripts/groove-pieces.js"></script>
+<script src="scripts/stem-piece.js"></script>
+<script src="scripts/needle-sound.js"></script>
+<script src="scripts/record-session.js"></script>
+<script src="scripts/turntable-parts.js"></script>
+<script src="scripts/turntable.js"></script>
+<script src="scripts/flat-player.js"></script>
+<script src="scripts/track-list.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Startseite „Leg auf“: Platz für den Plattenspieler und die Rückseite der Hülle. Alles Übrige steht in shared/guide.css. */
+body { --page: #f2c53d; }
+
+h1 { white-space: nowrap; }
+.lead { max-width: 30ch; }
+@media (min-width: 861px) {
+  body:not(.is-flat) .intro { width: min(24vw, 340px); }
+  body:not(.is-flat) h1 { font-size: clamp(74px, 9.4vw, 168px); }
+  body:not(.is-flat) .device-slot { margin-left: 21vw; margin-top: -14px; }
+  .controls:has(.steps) > div { min-height: 232px; }
+}
+.is-flat .flat-view svg { display: block; width: 100%; max-height: 70svh; }
+
+.steps .chip { position: relative; }
+.steps .chip.is-done { background: var(--track); }
+.panel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; min-height: 48px; margin-top: 8px; }
+.now { min-height: 2.4em; }
+
+/* ---------- Rückseite der Hülle ---------- */
+
+.tracks { margin-top: 36px; padding: 0; list-style: none; }
+.track {
+  display: grid;
+  grid-template-columns: clamp(46px, 5.6vw, 88px) minmax(0, 1fr) 118px 128px;
+  gap: 8px clamp(16px, 2.6vw, 44px);
+  align-items: center;
+  padding: 20px 0;
+  border-top: 2px solid var(--aubergine);
+}
+.track:last-child { border-bottom: 2px solid var(--aubergine); }
+.track-number {
+  font: 900 clamp(40px, 4.4vw, 68px)/0.9 var(--display);
+  font-stretch: 58%;
+  font-variant-numeric: tabular-nums;
+}
+.track.is-done .track-number { color: var(--aubergine); background: var(--track); padding: 6px 0 4px; border-radius: 6px; text-align: center; }
+.track h3 { font-size: clamp(25px, 2.5vw, 38px); font-stretch: 66%; }
+.track h3 a { text-decoration-thickness: 2px; }
+.track div p { max-width: 62ch; margin-top: 4px; }
+.track-open { grid-column: 3 / -1; font-weight: 600; }
+.track .chip { padding: 0 8px; }
+
+.home-program .choices { margin: 28px 0 18px; }
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 860px) {
+  h1 { font-size: 24vw; }
+  .device-slot { height: 72vw; }
+}
+@media (max-width: 700px) {
+  .to-list { display: none; }
+  .track { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .track div { grid-column: 2 / -1; }
+  .track .chip { grid-column: 2; justify-self: start; padding: 0 15px; }
+  .track-open { grid-column: 2 / -1; }
+}
+
+.cheat-sheet { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.cheat-sheet .button { background: var(--mustard); color: var(--aubergine); }

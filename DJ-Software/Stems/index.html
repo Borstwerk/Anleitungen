@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopf hoch – Auflegen lernen</title>
+<meta name="description" content="Zwei Songs als Steckturm aus acht Teilen: Nimm den Gesang ab, setz ihn auf den anderen Song und bau im Laufen um. Dazu ein Hörtest, vier Handgriffe zum Vorspielen und die Namen der Stem-Funktionen in sechs DJ-Programmen.">
+<meta name="theme-color" content="#d9c59a">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 8 von 9</p>
+    <a href="../Start/index.html#Stems">Zur Platte</a>
+    <a href="../Pult/index.html#Stems">Zum Pult</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Kopf hoch</h1>
+    <p class="lead">Zwei Songs, acht Teile. Du entscheidest, wer welchen Kopf trägt.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot"><div class="flat-view" id="flat-view"></div></div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+      <div class="step">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="step-text"></p>
+      </div>
+      <p class="goal" id="goal" aria-live="polite"></p>
+      <div class="play-row">
+        <div class="step-controls" id="step-controls"></div>
+        <button type="button" class="button" id="next" hidden>Weiter</button>
+        <button type="button" class="text-button" id="skip">Überspringen und frei spielen</button>
+      </div>
+    </div>
+    <div>
+      <div class="now-row">
+        <p class="now" id="now" aria-live="polite"></p>
+        <button type="button" class="button" id="sound">Anhören</button>
+      </div>
+      <div class="part-list" id="parts"></div>
+    </div>
+    <p class="hint"><span class="only-3d">Teile antippen steckt sie auf den Turm oder nimmt sie ab. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="hoertest" aria-labelledby="ear-title">
+  <h2 id="ear-title">Wer fehlt?</h2>
+  <p class="section-lead">Ein Song, dem ein Teil abhandengekommen ist. Schalte zwischen beiden Fassungen um und sag, welches.</p>
+  <div class="ear-row">
+    <button type="button" class="button" id="ear-start">Hörtest starten</button>
+    <div class="switch" role="group" aria-label="Fassung">
+      <label><input type="radio" name="side" value="original"><span>Vollständig</span></label>
+      <label><input type="radio" name="side" value="changed" checked><span>Mit Lücke</span></label>
+    </div>
+  </div>
+  <div class="choices answers" id="ear-answers" role="group" aria-label="Deine Antwort"></div>
+  <p class="ear-result" id="ear-result" aria-live="polite"></p>
+</section>
+
+<section class="moves" id="handgriffe" aria-labelledby="moves-title">
+  <h2 id="moves-title">Vier Handgriffe für den Abend</h2>
+  <p class="section-lead">Sechzehn Takte je Handgriff. Schau erst zu, dann bau ihn oben auf dem Turm nach.</p>
+  <div class="moves-grid">
+    <div>
+      <div class="choices" id="recipes" role="group" aria-label="Handgriff"></div>
+      <p class="move-story" id="recipe-story" aria-live="polite"></p>
+      <button type="button" class="button" id="recipe-play">Vorspielen</button>
+    </div>
+    <div class="flat-tower" id="recipe-tower"></div>
+  </div>
+  <div class="plan" id="plan" aria-hidden="true"></div>
+  <p class="legend"><span class="is-a">Nachtbus</span> <span class="is-b">Morgenlicht</span></p>
+</section>
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Alle sechs Programme können mit Stems umgehen, aber nicht alle zerlegen den Song selbst.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen. Manche Funktionen gibt es nur in bestimmten Ausgaben oder mit bestimmten Geräten.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Nimm Songs mit klarem Gesang, am besten ein Paar, das du in Station 7 gefunden hast.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="finden"><span><b>Tasten finden</b>Such die Stems in deinem Programm und schalte jedes Teil einmal aus und wieder ein.</span></label></li>
+    <li><label><input type="checkbox" name="rechner"><span><b>Rechner prüfen</b>Hör, ob der Ton beim Zerlegen stockt. Falls ja, bereite die Songs vorher vor, wenn dein Programm das kann.</span></label></li>
+    <li><label><input type="checkbox" name="kruemel"><span><b>Krümel suchen</b>Hör dir bei drei Songs nur den Gesang an. Bei welchem bleibt am meisten hängen?</span></label></li>
+    <li><label><input type="checkbox" name="bass"><span><b>Bass übergeben</b>Mach den Übergang aus Station 4 noch einmal, aber tausch den Bass als Stem statt mit dem Klangregler.</span></label></li>
+    <li><label><input type="checkbox" name="kopf"><span><b>Fremder Kopf</b>Leg den Gesang eines Songs acht Takte lang auf die Musik eines anderen.</span></label></li>
+    <li><label><input type="checkbox" name="saal"><span><b>Der Saal singt</b>Such den Refrain, den jeder kennt, und nimm die Stimme genau dort heraus.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 8 ist geschafft. Ich setze Köpfe auf.</label>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/virtualdj/interface/stems2.html">Stems 2.0</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/stems/neural-mix-bar">Neural Mix bar</a></li>
+      <li><a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">rekordbox 7.3.0: Handbuch</a>, ab Seite 214</li>
+      <li>Serato DJ Pro, nur als Auszug aus der Suche gesehen: <a href="https://support.serato.com/hc/en-us/articles/5700921209615-Using-Stems">Using Stems</a></li>
+      <li>Traktor Pro: <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/advanced-usage-tutorials">Working with Stems</a> und <a href="https://www.native-instruments.com/blogs/blog/how-to-mix-stems">How to mix with stems</a></li>
+      <li>Mixxx 2.6: <a href="https://mixxx.org/news/2026-12-21-mixxx-2_6-released/">Ankündigung</a> und <a href="https://manual.mixxx.org/2.6/en/chapters/user_interface.html">User Interface</a></li>
+    </ul>
+    <p>Beide Songs sind erfunden, auch die Stimmen entstehen im Browser. Hier wird nichts getrennt: Die Teile werden einzeln berechnet. Die Krümel bei „Wie im Programm“ sind nachgestellt. Wie sauber dein Programm trennt, hängt vom Song ab. „Ein Bass, eine Stimme“ ist eine Faustregel.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/ear-test.js"></script>
+<script src="../shared/scripts/tracks.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="../shared/scripts/stem-parts.js"></script>
+<script src="../shared/scripts/singer.js"></script>
+<script src="../shared/scripts/stem-loops.js"></script>
+<script src="scripts/stem-player.js"></script>
+<script src="scripts/stack.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/tower-map.js"></script>
+<script src="scripts/tower-parts.js"></script>
+<script src="scripts/tower.js"></script>
+<script src="scripts/flat-tower.js"></script>
+<script src="scripts/part-list.js"></script>
+<script src="scripts/missing-tasks.js"></script>
+<script src="scripts/recipes.js"></script>
+<script src="scripts/recipe-panel.js"></script>
+<script src="../shared/scripts/names/stem-names.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

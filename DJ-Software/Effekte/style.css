@@ -1,0 +1,59 @@
+/* „Spiegelkabinett“: Platz für die Spiegel und der Fahrplan der Übergänge. Alles Übrige steht in shared/guide.css. */
+body { --page: #ee8a45; }
+
+@media (min-width: 861px) {
+  body:not(.is-flat) .intro { width: min(17vw, 250px); }
+  body:not(.is-flat) h1 { font-size: clamp(50px, 5.4vw, 92px); white-space: nowrap; }
+  body:not(.is-flat) .device-slot { margin-left: 17vw; }
+}
+.step-controls .lengths { flex: 1 0 100%; }
+
+/* ---------- Fahrplan ---------- */
+
+.ways { background: var(--sky); }
+.ways .choices { margin-top: 28px; }
+.story { min-height: 1.5em; margin: 18px 0; font-size: 18px; font-weight: 600; }
+.plan { --label: 128px; position: relative; display: grid; gap: 6px; margin-bottom: 24px; }
+.lane { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; }
+.lane > span { font-weight: 650; }
+.lane > div { position: relative; height: 46px; overflow: hidden; border-radius: 5px; background: rgb(43 26 38 / 14%); }
+.lane i { position: absolute; inset: 0; background: var(--deck); }
+.lane b {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--aubergine);
+  color: var(--bone);
+  font: 750 17px/1 var(--display);
+  font-stretch: 72%;
+  white-space: nowrap;
+}
+.lane b + b { border-left: 2px solid var(--sky); }
+.lane em { position: absolute; inset: 0; padding-left: 14px; line-height: 46px; font-style: normal; }
+/* Die Eins und die Stelle, an der das Vorspiel gerade ist. */
+.plan::before, .plan.is-playing::after {
+  content: "";
+  position: absolute;
+  inset-block: -8px;
+  left: calc(var(--label) + (100% - var(--label)) * var(--line));
+  width: 3px;
+  background: var(--aubergine);
+}
+.plan::before { --line: var(--one); z-index: 1; }
+.plan.is-playing::after { --line: var(--at, 0); z-index: 2; width: 5px; background: #e5431f; }
+
+@media (max-width: 860px) {
+  h1 { font-size: 17.5vw; }
+  body:not(.is-flat) .device-slot { height: 66vw; }
+}
+@media (max-width: 600px) {
+  .plan { --label: 0px; }
+  .lane { grid-template-columns: minmax(0, 1fr); }
+  .lane > div { height: 38px; }
+  .lane em { line-height: 38px; }
+  .lane b { font-size: 13px; font-stretch: 60%; }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welches DJ-Programm passt zu mir?</title>
+<meta name="description" content="VirtualDJ, djay Pro, rekordbox, Serato DJ Pro, Traktor Pro oder Mixxx? Fünf Fragen auf einer Castingbühne mit Falltüren: Wer nicht passt, fällt durch, und du siehst, warum. Mit Preisen, Systemen und Streamingdiensten im Vergleich.">
+<meta name="theme-color" content="#a3a8e0">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Vor dem Kurs</p>
+    <a href="../Start/index.html">Zur Platte</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Casting</h1>
+    <p class="lead">Sechs Programme wollen zu dir. Beantworte fünf Fragen. Wer nicht passt, fällt durch.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-view" role="group" aria-label="Die sechs Programme"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Fragen"></div>
+      <div class="step">
+        <h2 id="question"></h2>
+        <p id="question-hint"></p>
+      </div>
+      <div class="choices" id="answers" role="group"></div>
+      <div class="play-row">
+        <button type="button" class="text-button" id="next">Nächste Frage</button>
+        <label class="check"><input type="checkbox" id="sound"> Geräusche</label>
+      </div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="chosen">
+        <h3 id="chosen-title"></h3>
+        <p id="chosen-edition"></p>
+        <ul id="chosen-why"></ul>
+      </div>
+      <div class="play-row">
+        <button type="button" class="button" id="take">Damit lernen</button>
+        <a href="#urteile">Alle Urteile</a>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Tipp auf einen Kandidaten, um mehr zu erfahren. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: nächste Frage.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="urteile" aria-labelledby="results-title">
+  <h2 id="results-title">Die Urteile</h2>
+  <p class="section-lead">Es gibt keine Punkte und keinen Sieger. Ein Programm passt zu deinen Antworten oder nicht. Gibt es mehrere passende Ausgaben, steht hier die günstigste.</p>
+  <ul class="results" id="results"></ul>
+  <p class="note">„Unsicher“ bedeutet, dass die gelesenen Seiten des Herstellers nichts dazu sagen.</p>
+</section>
+
+<section class="advice" aria-labelledby="advice-title">
+  <h2 id="advice-title">Was die Bühne nicht weiß</h2>
+  <div class="advice-grid">
+    <article>
+      <h3>Was benutzen deine Freunde?</h3>
+      <p>Das ist oft der beste Grund. Dann hast du jemanden, der dir hilft, und ihr könnt zusammen üben.</p>
+    </article>
+    <article>
+      <h3>Hast du schon einen Controller?</h3>
+      <p>Schau zuerst, was auf der Schachtel steht. Manche Geräte schalten Serato DJ Pro oder rekordbox frei, dann brauchst du kein Abo.</p>
+    </article>
+    <article>
+      <h3>Willst du in Clubs spielen?</h3>
+      <p>Dort stehen oft Geräte, die einen USB-Stick lesen. rekordbox bereitet solche Sticks vor. djay kann es am Mac und unter Windows laut Hersteller auch, gebraucht wird dafür PRO.</p>
+    </article>
+    <article>
+      <h3>Kannst du dich nicht entscheiden?</h3>
+      <p>Dann fang einfach mit einem kostenlosen an. Was du hier lernst, gilt überall. Beim Wechseln suchst du nur die Knöpfe neu, und dafür gibt es den <a href="../Spickzettel/index.html">Spickzettel</a>.</p>
+    </article>
+  </div>
+  <p class="note">Das sind Einschätzungen, keine Angaben der Hersteller. Ausgenommen sind die Sätze zu Freischaltung und USB-Stick.</p>
+</section>
+
+<section class="lab" aria-labelledby="offers-title">
+  <h2 id="offers-title">Alle Ausgaben</h2>
+  <p class="section-lead">Stand <span data-checked></span>. Preise ändern sich oft, sieh vor dem Kauf beim Hersteller nach.</p>
+  <div class="table-frame" tabindex="0" role="region" aria-labelledby="offers-title">
+    <table>
+      <thead><tr><th scope="col">Programm</th><th scope="col">Ausgabe</th><th scope="col">Preis</th><th scope="col">Läuft ab</th><th scope="col">Controller</th><th scope="col">Aufnehmen</th><th scope="col">Stems</th><th scope="col">Streaming</th></tr></thead>
+      <tbody id="offers"></tbody>
+    </table>
+  </div>
+  <p class="note">Stems heißt: Gesang, Schlagzeug und Musik einzeln regeln. Was „eingeschränkt“ genau meint, sagen dir die Urteile, sobald du danach fragst. Traktor gab es am Prüftag zum halben Preis, in der Tabelle steht der normale.</p>
+</section>
+
+<section class="trial" aria-labelledby="trial-title">
+  <h2 id="trial-title">Erst testen</h2>
+  <ul>
+    <li><b>djay Pro</b> hat eine kostenlose Probezeit für PRO.</li>
+    <li><b>rekordbox</b> lässt dich die Bezahlfunktionen einmal 30 Tage lang testen.</li>
+    <li><b>Traktor Pro 4</b> hat eine Demo. Sie schließt sich nach 30 Minuten, dann startest du sie neu.</li>
+    <li><b>VirtualDJ, Serato DJ Lite und Mixxx</b> kosten zum Üben zu Hause ohnehin nichts.</li>
+  </ul>
+  <p>Nimm dafür zwei Songs, die du gut kennst, und mach die Übungen aus <a href="../Pult/index.html">Station 1</a>. Findest du dort alles wieder, passt das Programm.</p>
+  <p class="note">Achte bei einem Abo darauf, wann die Probezeit endet.</p>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <p>Alles stammt von Seiten der Hersteller, gelesen am <span data-checked></span>. Keines der Programme wurde dafür geöffnet.</p>
+    <ul>
+      <li>VirtualDJ: <a href="https://www.virtualdj.com/products/virtualdj/price.html">Lizenzen im Vergleich</a>, <a href="https://www.virtualdj.com/buy/">Preise in Euro</a>, <a href="https://www.virtualdj.com/wiki/Minimum%20system%20requirements.html">Systeme</a>, <a href="https://www.virtualdj.com/products/">Streaming</a></li>
+      <li>djay: <a href="https://help.algoriddim.com/topic/first-steps/free-vs-pro">Was PRO enthält</a>, <a href="https://apps.apple.com/de/app/djay-dj-app-ai-mixer/id450527929">Preise im App Store</a>. Der Store nennt 6,99 € und 49,99 € ohne Zeitraum. Monat und Jahr sind daraus geschlossen.</li>
+      <li>rekordbox: <a href="https://rekordbox.com/en/plan/">Pläne und Preise</a>, <a href="https://rekordbox.com/en/support/hardware-unlock/">Hardware Unlock</a>, <a href="https://rekordbox.com/en/support/faq/streaming-7/">Streaming</a></li>
+      <li>Serato: <a href="https://serato.com/dj/lite">DJ Lite</a>, <a href="https://serato.com/dj/pro">DJ Pro</a>, <a href="https://serato.com/dj/pro/pricing">Preise</a>, <a href="https://serato.com/dj/for-ios">DJ für iOS</a>. Die Systeme waren nur als Auszug aus der Suche zu lesen, die Preise nur in Dollar.</li>
+      <li>Traktor: <a href="https://www.native-instruments.com/de/products/traktor-pro">Pro 4</a>, <a href="https://www.native-instruments.com/de/products/traktor-play">Play</a>. Die Demo und ihre 30 Minuten waren nur als Auszug aus der Suche zu lesen.</li>
+      <li>Mixxx 2.6.1: <a href="https://mixxx.org/download/">Download</a>, <a href="https://mixxx.org/features/">Funktionen</a></li>
+    </ul>
+    <p>Nennen die gelesenen Seiten einen Dienst oder ein System nicht, zählt das hier als Nein. Es kann trotzdem Wege geben, die dort nicht stehen.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme. Für den Vergleich hat niemand bezahlt.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/offers.js"></script>
+<script src="scripts/questions.js"></script>
+<script src="scripts/judge.js"></script>
+<script src="scripts/result-list.js"></script>
+<script src="scripts/casting-sound.js"></script>
+<script src="scripts/casting-parts.js"></script>
+<script src="scripts/candidate.js"></script>
+<script src="scripts/casting.js"></script>
+<script src="scripts/flat-casting.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cues und Loops – Auflegen lernen</title>
+<meta name="description" content="Hot Cues und Loops zum Ausprobieren: Ein Song liegt als Spielbrett da, und eine Figur geht Schlag für Schlag hindurch. Mit Startplatz, Fahnen, Quantize, Loop, Slip, einem Song zum Umbauen und den Namen in sechs DJ-Programmen.">
+<meta name="theme-color" content="#ee9f83">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 5 von 9</p>
+    <a href="../Start/index.html#Cues-Loops">Zur Platte</a>
+    <a href="../Pult/index.html#Cues-Loops">Zum Pult</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Zurück<br>auf Los</h1>
+    <p class="lead">Ein Song ist ein Spielbrett. Steck Fahnen hinein, spring zu ihnen und lauf im Kreis, solange du willst.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-board"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+      <div class="step">
+        <h2 id="step-title" tabindex="-1"></h2>
+        <p id="step-text"></p>
+      </div>
+      <p class="goal" id="goal" aria-live="polite"></p>
+      <div class="play-row">
+        <button type="button" class="button" id="next" hidden>Weiter</button>
+        <button type="button" class="text-button" id="skip">Gleich frei spielen</button>
+      </div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="step-controls" id="step-controls"></div>
+    </div>
+    <p class="hint"><span class="only-3d">Die Tasten vor dem Brett funktionieren auch. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="umbauen" aria-labelledby="edit-title">
+  <h2 id="edit-title">Bau den Song um</h2>
+  <p class="section-lead">Mit Fahnen und Loops musst du einen Song nicht so spielen, wie er aufgenommen wurde. Häng Teile aneinander und hör dir an, was daraus wird. Ein Block dauert vier Takte.</p>
+  <div class="choices" id="edit-presets" role="group" aria-label="Vorlagen"></div>
+  <ol class="edit-blocks" id="edit-blocks" aria-label="Reihenfolge der Teile"></ol>
+  <p class="edit-report" id="edit-report" aria-live="polite"></p>
+  <div class="edit-tools">
+    <button type="button" class="button" id="edit-play">Anhören</button>
+    <button type="button" class="chip" id="edit-undo">Letzten wegnehmen</button>
+  </div>
+  <div class="edit-tools">
+    <h3 id="edit-parts-title">Teil anhängen</h3>
+    <div class="choices" id="edit-parts" role="group" aria-labelledby="edit-parts-title"></div>
+  </div>
+  <p class="note">Rot heißt: Hier springst du zu einer Fahne. Grün heißt: Hier läuft ein Loop noch eine Runde. Bei allen anderen Blöcken läuft der Song von selbst weiter.</p>
+</section>
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Beim Beat Jump sind sich alle einig. Der Magnet heißt fast überall ein bisschen anders, und der Geist heißt bei Traktor Flux.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Nimm einen Song, den du gut kennst, und prüf zuerst, ob sein Taktraster sitzt.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="los"><span><b>Startplatz setzen</b>Such den ersten Schlag, setz dort CUE und starte zehnmal von dieser Stelle.</span></label></li>
+    <li><label><input type="checkbox" name="fahnen"><span><b>Vier Fahnen</b>Steck je eine Fahne an den Anfang von Intro, Aufbau, Höhepunkt und Ausklang. Nimm in jedem Song dieselbe Reihenfolge.</span></label></li>
+    <li><label><input type="checkbox" name="magnet"><span><b>Magnet suchen</b>Finde Quantize in deinem Programm. Setz eine Fahne mit und eine ohne und spring beide an.</span></label></li>
+    <li><label><input type="checkbox" name="loop"><span><b>Loop im Ausklang</b>Halte die letzten vier Takte eines Songs eine ganze Minute lang im Kreis.</span></label></li>
+    <li><label><input type="checkbox" name="spannung"><span><b>Spannung bauen</b>Loop über vier Schläge, zweimal halbieren, dann zur Fahne am Höhepunkt springen.</span></label></li>
+    <li><label><input type="checkbox" name="zeit"><span><b>Zeit gewinnen</b>Mach einen Übergang, bei dem Song A im Loop läuft, bis B laut ist.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 5 ist geschafft. Ich bin zurück auf Los.</label>
+</section>
+
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/pads.html">Pads</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/loops.html">Loops</a>, <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/deckbasics.html">Deck</a> und <a href="https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html">Optionen</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/cue-points/cue-points">Cue points</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/cue-points/start-cue">Start CUE</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/cue-points/magic-cue-points">Magic Cue Points</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/tools-bar/loops">Loops</a>, <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/tools-bar/beat-jump">Beat Jump</a> und <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/tools-bar/slip-mode">Slip mode</a></li>
+      <li><a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">rekordbox 7.3.0: Handbuch</a></li>
+      <li>Serato DJ Pro, nur als Auszug aus der Suche gesehen: <a href="https://support.serato.com/hc/en-us/articles/225122628-Quantize">Quantize</a>, <a href="https://support.serato.com/hc/en-us/articles/226513188-Looping">Looping</a>, <a href="https://support.serato.com/hc/en-us/articles/14173738028175-Software-Overview-Serato-DJ-Pro-4-0">Software Overview</a> und <a href="https://support.serato.com/hc/en-us/articles/10173625635215-Reloop-ELITE-Quickstart-Guide">Reloop ELITE Quickstart Guide</a></li>
+      <li>Traktor Pro: <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview">Overview</a> und <a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/basic-usage-tutorials">Basic Usage Tutorials</a></li>
+      <li>Mixxx 2.5: <a href="https://manual.mixxx.org/2.5/en/chapters/user_interface.html">User Interface</a> und <a href="https://manual.mixxx.org/2.5/en/chapters/djing_with_mixxx.html">Djing with Mixxx</a></li>
+    </ul>
+    <p>Auf dieser Seite startet eine Fahne einen stehenden Song und lässt ihn weiterlaufen. Viele Programme spielen im Stand nur, solange du die Taste hältst. Die Songs entstehen im Browser und haben genau acht Takte je Teil.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/tracks.js"></script>
+<script src="../shared/scripts/render-tracks.js"></script>
+<script src="../shared/scripts/deck.js"></script>
+<script src="../shared/scripts/effect-list.js"></script>
+<script src="../shared/scripts/effect-units.js"></script>
+<script src="../shared/scripts/mixer.js"></script>
+<script src="../shared/scripts/mix-check.js"></script>
+<script src="../shared/scripts/booth.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/key-row.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/walk.js"></script>
+<script src="scripts/hopper.js"></script>
+<script src="scripts/walk-view.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/step-controls.js"></script>
+<script src="scripts/flat-board.js"></script>
+<script src="scripts/board-parts.js"></script>
+<script src="scripts/game-board.js"></script>
+<script src="scripts/song-edit.js"></script>
+<script src="scripts/edit-panel.js"></script>
+<script src="../shared/scripts/names/cue-names.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

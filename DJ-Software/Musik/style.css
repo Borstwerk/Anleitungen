@@ -1,0 +1,58 @@
+/* „Die Kiste“: Songliste neben dem Regal und Rasterlabor. Alles Übrige steht in shared/guide.css. */
+body { --page: #b9a3dc; }
+.is-flat .device-slot { display: none; }
+.is-flat .controls { margin-top: 28px; }
+
+@media (min-width: 861px) {
+  /* Das Regal ist höher als das Pult und rückt deshalb neben die Überschrift. */
+  body:not(.is-flat) .intro { width: min(14vw, 220px); }
+  body:not(.is-flat) .device-slot { margin-left: 12vw; }
+}
+
+.now b { margin-left: 0.3em; font-variant-numeric: tabular-nums; }
+.songs { display: grid; grid-template: repeat(6, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 2px 28px; margin: 0; padding: 0; list-style: none; }
+.song {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 2.4em 2.4em;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 1px solid rgb(43 26 38 / 28%);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.song:hover { background: rgb(43 26 38 / 10%); }
+.song[aria-pressed=true] { background: var(--aubergine); color: var(--bone); }
+.song i { width: 14px; height: 14px; border-radius: 3px; }
+.song span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.song b, .song small { font-variant-numeric: tabular-nums; text-align: right; }
+.song small { font-size: 15px; }
+.song.is-listed span::after { content: " ♥"; }
+
+/* ---------- Rasterlabor ---------- */
+
+.grid-row { margin-top: 30px; }
+.grid-canvas { display: block; width: 100%; height: clamp(150px, 22vw, 280px); margin: 20px 0 14px; border-radius: 12px; }
+.grid-shift span { font-weight: 700; }
+.grid-result { min-height: 3em; max-width: 62ch; margin-top: 12px; font-size: 18px; }
+
+/* Auf kleinen Laptops braucht der Titel jeden Pixel. */
+@media (min-width: 861px) and (max-width: 1200px) {
+  .songs { column-gap: 14px; }
+  .song { grid-template-columns: 10px minmax(0, 1fr) 1.9em 1.9em; gap: 6px; padding: 0 4px; font-size: 15.5px; }
+  .song i { width: 10px; }
+}
+@media (max-width: 860px) {
+  .device-slot { height: 60vw; }
+  .song { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .songs { grid-template: none / minmax(0, 1fr); grid-auto-flow: row; }
+  .grid-shift { flex-wrap: wrap; }
+  .grid-shift input { flex-basis: 100%; }
+}

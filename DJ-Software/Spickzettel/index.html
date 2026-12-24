@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spickzettel: Wie heißt das in deinem DJ-Programm?</title>
+<meta name="description" content="Wörterbuch für VirtualDJ, djay Pro, rekordbox, Serato DJ Pro, Traktor Pro und Mixxx: ein Wort eingeben und auf einer Fallblatttafel sehen, wie die Funktion in allen sechs Programmen heißt. Dazu Tastenkürzel und Faustregeln, auch zum Ausdrucken.">
+<meta name="theme-color" content="#cbcd68">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Zum Nachschlagen</p>
+    <a href="../Start/index.html">Zur Platte</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1 aria-label="Spickzettel">Spick&shy;<wbr>zettel</h1>
+    <p class="lead">Das Video sagt „Flux“, dein Programm kennt kein Flux. Die Tafel übersetzt.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-view" role="group" aria-label="So heißt es in den sechs Programmen"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <form class="search" id="search-form" role="search">
+        <label for="search">Welches Wort suchst du?</label>
+        <input type="search" id="search" autocomplete="off" spellcheck="false">
+      </form>
+      <div class="choices" id="examples" role="group" aria-label="Beispiele"></div>
+      <div class="hits" id="hits"></div>
+      <p class="hit-note" id="hit-note" aria-live="polite"></p>
+    </div>
+    <div>
+      <div class="term" aria-live="polite">
+        <h2 id="term-title"></h2>
+        <p id="term-use"></p>
+        <p id="own-name"></p>
+      </div>
+      <p><a id="term-course" href="../Start/index.html"></a></p>
+      <div class="play-row">
+        <div class="choices" id="walk" role="group" aria-label="Blättern"></div>
+        <label class="check"><input type="checkbox" id="sound"> Klappern</label>
+      </div>
+    </div>
+    <p class="hint"><span class="only-3d">Tipp auf eine Zeile der Tafel, um dein Programm zu wählen. Daneben ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: irgendein Eintrag.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="lab program-section" id="programm" aria-labelledby="program-title">
+  <h2 id="program-title">Womit legst du auf?</h2>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark">Alles auf dieser Seite richtet sich danach, auch der Ausdruck.</p>
+</section>
+
+<section class="paper sheet" id="woerter" aria-labelledby="terms-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="terms-title">Das ganze Wörterbuch</h2>
+      <p class="section-lead">Für <b data-program></b>. <span class="screen-only">Ein Klick auf einen Eintrag schickt ihn auf die Tafel.</span></p>
+    </div>
+    <button type="button" class="button" id="print">Drucken</button>
+  </div>
+  <div class="tools">
+    <div class="choices" id="topics" role="group" aria-label="Themen"></div>
+    <label class="compare">Daneben zeigen <select id="compare"></select></label>
+  </div>
+  <div class="groups" id="groups"></div>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen. Die Funktion kann es trotzdem geben.</p>
+</section>
+
+<section class="sheet keys-section" id="tasten" aria-labelledby="keys-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="keys-title">Ohne Controller</h2>
+      <p class="section-lead">So steuerst du <b data-program></b> mit der Tastatur, wenn du an der Belegung nichts geändert hast.</p>
+    </div>
+    <div class="switch" role="radiogroup" aria-label="Tasten für">
+      <label><input type="radio" name="system" value="mac"><span>Mac</span></label>
+      <label><input type="radio" name="system" value="windows"><span>Windows</span></label>
+    </div>
+  </div>
+  <div class="table-frame">
+    <table class="key-table">
+      <thead><tr><th scope="col">Handgriff</th><th scope="col">Linkes Deck</th><th scope="col">Rechtes Deck</th></tr></thead>
+      <tbody id="keys"></tbody>
+    </table>
+  </div>
+  <p class="remark" id="keys-note" aria-live="polite"></p>
+  <p class="note">Die Listen der Hersteller gehen von einer englischen Tastatur aus. Auf einer deutschen sind Y und Z vertauscht, und Zeichen wie ; oder [ liegen woanders. Probier diese Tasten einmal aus, bevor du dich auf sie verlässt.</p>
+</section>
+
+<section class="rules sheet" id="regeln" aria-labelledby="rules-title">
+  <h2 id="rules-title">Das Wichtigste für den Abend</h2>
+  <div class="rule-grid">
+    <article>
+      <h3>Zählen</h3>
+      <ul>
+        <li>Vier Schläge sind ein Takt. Der erste heißt die Eins.</li>
+        <li>Ein Teil dauert meist acht Takte, also 32 Schläge.</li>
+        <li>Starte den neuen Song, wenn beim alten ein Teil beginnt.</li>
+      </ul>
+      <p><a href="../Tempo/index.html">Station 3</a> und <a href="../Uebergang/index.html">4</a></p>
+    </article>
+    <article>
+      <h3>Übergang</h3>
+      <ol>
+        <li>Im Kopfhörer die Stelle suchen, Tempo angleichen.</li>
+        <li>Beim neuen Song den Bass herausdrehen.</li>
+        <li>Starten und laut machen.</li>
+        <li>Einen Teil später den Bass tauschen.</li>
+        <li>Den alten Song ausblenden.</li>
+      </ol>
+      <p><a href="../Uebergang/index.html">Station 4</a></p>
+    </article>
+    <article>
+      <h3>Passt der Song?</h3>
+      <ul>
+        <li>Tonart: gleiche Zahl oder ein Schritt daneben beim selben Buchstaben. Zu 8A passen 8B, 7A und 9A.</li>
+        <li>Tempo: höchstens etwa sechs Prozent Unterschied. Bei 124 BPM sind das 117 bis 131.</li>
+        <li>Halbes und doppeltes Tempo geht auch.</li>
+      </ul>
+      <p><a href="../Songwahl/index.html">Station 7</a></p>
+    </article>
+    <article>
+      <h3>Aufnehmen</h3>
+      <ul>
+        <li>Erst die Aufnahme starten, dann die Musik.</li>
+        <li>Die Anzeige bleibt knapp unter Rot.</li>
+        <li>Geht dir der Song aus, rettet dich ein Loop im Outro.</li>
+      </ul>
+      <p><a href="../Erstes-Set/index.html">Station 9</a></p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <p>Die Quellen zu den Namen stehen am Ende der jeweiligen Station. Die Tasten stammen von hier:</p>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/hardware/keyboard/default.html">VirtualDJ Default</a></li>
+      <li>djay Pro 6 für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/settings/keyboard-mouse">Keyboard &amp; Mouse settings</a></li>
+      <li>rekordbox 7.0.5: <a href="https://cdn.rekordbox.com/files/20241203185020/rekordbox7.0.5_default_keyboard_shortcut_reference_EN.pdf">Default Keyboard Shortcut Reference</a></li>
+      <li>Serato: <a href="https://the-drop.serato.com/how-to/serato-dj-keyboard-shortcuts/">Serato DJ Keyboard Shortcuts</a> aus dem Blog des Herstellers, Stand Juli 2020. Den Artikel <a href="https://support.serato.com/hc/en-us/articles/233087008-Keyboard-Shortcuts">Keyboard Shortcuts</a> der Hilfe war nur als Auszug aus der Suche zu lesen.</li>
+      <li>Traktor Pro 2.9: <a href="https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/TRAKTOR_PRO_2_9_Manual_Englisch_2015_08.pdf">Handbuch</a>, nur als Auszug aus der Suche gesehen</li>
+      <li>Mixxx 2.6: <a href="https://manual.mixxx.org/2.6/en/chapters/appendix/keyboard_mapping_table">Keyboard mapping table</a></li>
+    </ul>
+    <p>Manche Funktionen gibt es nur in bestimmten Ausgaben, Abos oder mit bestimmten Geräten. Die Regeln unter „Das Wichtigste für den Abend“ sind Faustregeln.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/key-row.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="../shared/scripts/effect-list.js"></script>
+<script src="../shared/scripts/names/part-names.js"></script>
+<script src="../shared/scripts/names/library-names.js"></script>
+<script src="../shared/scripts/names/tempo-names.js"></script>
+<script src="../shared/scripts/names/transition-names.js"></script>
+<script src="../shared/scripts/names/cue-names.js"></script>
+<script src="../shared/scripts/names/key-names.js"></script>
+<script src="../shared/scripts/names/stem-names.js"></script>
+<script src="../shared/scripts/names/record-names.js"></script>
+<script src="scripts/terms.js"></script>
+<script src="scripts/term-search.js"></script>
+<script src="scripts/shortcuts.js"></script>
+<script src="scripts/key-table.js"></script>
+<script src="scripts/term-list.js"></script>
+<script src="scripts/flap-sound.js"></script>
+<script src="scripts/flap-print.js"></script>
+<script src="scripts/flap-row.js"></script>
+<script src="scripts/board-parts.js"></script>
+<script src="scripts/board.js"></script>
+<script src="scripts/flat-board.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

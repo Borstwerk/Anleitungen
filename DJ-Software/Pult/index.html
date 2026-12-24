@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Pult kennenlernen – Auflegen lernen</title>
+<meta name="description" content="Ein DJ-Pult, das sich Teil für Teil aufbaut. Neun kurze Aufgaben, ein Hörtest und die Namen aller Regler in VirtualDJ, djay Pro, rekordbox, Serato, Traktor und Mixxx.">
+<meta name="theme-color" content="#58b5ab">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/guide.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage" id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="topline">
+    <p class="station">Station 1 von 9</p>
+    <a href="../Start/index.html#Pult">Zur Platte</a>
+    <button type="button" id="reset-view" class="text-button" hidden>Zurückdrehen</button>
+    <button type="button" id="view" class="text-button">Flache Ansicht</button>
+  </div>
+
+  <div class="intro">
+    <h1>Das Pult</h1>
+    <p class="lead">Es wächst Stück für Stück: Jeder Schritt bringt neue Teile und neue Gäste. Am Anfang fehlt also mit Absicht noch viel.</p>
+  </div>
+
+  <div class="device-slot" id="device-slot">
+    <div class="flat-view" id="flat-desk"></div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="lane" id="tour">
+        <div class="steps" id="steps" role="group" aria-label="Schritte des Rundgangs"></div>
+        <div class="step">
+          <h2 id="step-title" tabindex="-1"></h2>
+          <p id="step-text"></p>
+        </div>
+        <p class="goal" id="goal" aria-live="polite"></p>
+        <div class="play-row">
+          <button type="button" class="button" id="next" hidden>Nächstes Teil</button>
+          <button type="button" class="text-button" id="skip">Alles aufbauen und frei spielen</button>
+          <button type="button" class="text-button" id="guide-show">Wegweiser zu den Stationen</button>
+        </div>
+      </div>
+      <div class="lane" id="guide" hidden>
+        <div class="steps signs" id="guide-steps" role="group" aria-label="Stationen am Pult"></div>
+        <div class="step" aria-live="polite">
+          <h2 id="guide-title" tabindex="-1"></h2>
+          <p id="guide-text"></p>
+        </div>
+        <div class="play-row">
+          <a class="button" id="guide-open" href="../Musik/index.html"></a>
+          <button type="button" class="text-button" id="guide-close">Zurück zum Rundgang</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="step-controls" id="step-controls"></div>
+      <p class="build-note" id="build-note"><b id="build-count"></b> Das Pult ist absichtlich noch nicht fertig. <span class="only-3d">Gestrichelte Teile kommen noch, die Zahl nennt den Schritt.</span></p>
+    </div>
+    <p class="hint"><span class="only-3d">Regler und Platte ziehen, Tasten drücken. Neben dem Pult ziehen dreht alles.</span> <span class="keyboard-hint">Leertaste: Start und Stopp.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="paper" id="hoertest" aria-labelledby="ear-title">
+  <h2 id="ear-title">Welcher Regler steht falsch?</h2>
+  <p class="section-lead">Du hörst denselben Song zweimal. In einer Fassung ist ein Regler verstellt, das Pult verrät nicht welcher.</p>
+  <div class="ear-row">
+    <button type="button" class="button" id="ear-start">Hörtest starten</button>
+    <div class="switch" role="group" aria-label="Fassung">
+      <label><input type="radio" name="side" value="original"><span>Original</span></label>
+      <label><input type="radio" name="side" value="changed" checked><span>Verstellt</span></label>
+    </div>
+  </div>
+  <div class="choices answers" id="ear-answers" role="group" aria-label="Deine Antwort"></div>
+  <p class="ear-result" id="ear-result" aria-live="polite"></p>
+</section>
+
+<section class="lab" id="namen" aria-labelledby="names-title">
+  <h2 id="names-title">So heißt es bei dir</h2>
+  <p class="section-lead">Die Teile sind in allen Programmen fast gleich, nur die Namen wechseln. Wähl dein Programm, die Seiten merken es sich.</p>
+  <h3 class="program-title" id="program-title">Welches Programm hast du?</h3>
+  <div class="choices" id="programs" role="group" aria-labelledby="program-title"></div>
+  <p class="remark" id="remark" aria-live="polite"></p>
+  <ul class="lookup" id="names"></ul>
+  <p class="note">„Noch nicht geprüft“ bedeutet, dass die gelesenen Quellen nichts dazu sagen. Mit einem DJ-Controller liegen dieselben Regler auf dem Gerät, dort zählt dessen Beschriftung.</p>
+</section>
+
+<section class="exercises" aria-labelledby="exercises-title">
+  <h2 id="exercises-title">Jetzt in deinem Programm</h2>
+  <p class="section-lead">Nimm zwei Songs, die du gut kennst. Ein schöner Übergang ist noch nicht das Ziel.</p>
+  <ol id="exercises">
+    <li><label><input type="checkbox" name="laden"><span><b>Zwei Songs laden</b>Einen auf das linke Deck, einen auf das rechte.</span></label></li>
+    <li><label><input type="checkbox" name="finden"><span><b>Alle Teile finden</b>Such die neun Teile aus der Liste auf deinem Bildschirm oder Controller.</span></label></li>
+    <li><label><input type="checkbox" name="bass"><span><b>Bass weg, Bass da</b>Dreh beim laufenden Song die Tiefen raus und bring sie genau auf einer Eins zurück.</span></label></li>
+    <li><label><input type="checkbox" name="filter"><span><b>Eine Filterfahrt</b>Dreh den Filter über acht Takte ganz zu und über acht Takte wieder auf.</span></label></li>
+    <li><label><input type="checkbox" name="blende"><span><b>Von links nach rechts</b>Lass beide laufen und blende mit dem Crossfader hinüber. Es darf stolpern.</span></label></li>
+  </ol>
+  <p id="exercise-count" aria-live="polite"></p>
+  <label class="check station-check"><input type="checkbox" id="station-done"> Station 1 ist geschafft. Ich finde alle Teile ohne Nachsehen.</label>
+</section>
+</main>
+
+<footer>
+  <nav class="path" id="path" aria-labelledby="path-title"><h3 id="path-title">Dein Weg ans Pult</h3></nav>
+  <details>
+    <summary>Quellen und Grenzen</summary>
+    <ul>
+      <li>VirtualDJ: <a href="https://virtualdj.com/manuals/virtualdj/interface/decks/deckbasics.html">Basic Controls</a> und <a href="https://virtualdj.com/manuals/virtualdj/interface/mixer/audio.html">Audio Mixer</a></li>
+      <li>djay Pro für Mac: <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/getting-started/interface-overview">Oberfläche</a> und <a href="https://help.algoriddim.com/user-manual/djay-pro-mac/mixing/mixing-basics/mixer">Mixer</a></li>
+      <li><a href="https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf">rekordbox 7.3.0: Handbuch</a></li>
+      <li>Serato DJ Pro: <a href="https://support.serato.com/hc/en-us/articles/360001274635-Practice-mode">Practice mode</a>, <a href="https://support.serato.com/hc/en-us/articles/360001274856-Serato-Play">Serato Play</a> und <a href="https://support.serato.com/hc/en-us/articles/224966387-Virtual-Deck">Virtual Deck</a></li>
+      <li><a href="https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview">Traktor Pro: Überblick</a></li>
+      <li><a href="https://manual.mixxx.org/2.5/en/chapters/user_interface.html">Mixxx 2.5: Oberfläche</a></li>
+    </ul>
+    <p>Beide Songs und die Tanzfläche entstehen live im Browser. Das Pult ist frei gestaltet und bildet kein bestimmtes Programm nach. Das Tempo ändert hier auch die Tonhöhe, in DJ-Programmen lässt sich das meist abschalten.</p>
+  </details>
+  <p>Unabhängige Lernhilfe, nicht verbunden mit den Herstellern der genannten Programme.</p>
+</footer>
+
+<script src="../shared/vendor/three.classic.js"></script>
+<script src="../shared/scripts/studio.js"></script>
+<script src="../shared/scripts/storage.js"></script>
+<script src="../shared/scripts/orbit.js"></script>
+<script src="../shared/scripts/scene-kit.js"></script>
+<script src="../shared/scripts/shapes.js"></script>
+<script src="../shared/scripts/synth.js"></script>
+<script src="../shared/scripts/render-piece.js"></script>
+<script src="../shared/scripts/loop-player.js"></script>
+<script src="../shared/scripts/chips.js"></script>
+<script src="../shared/scripts/stage3d.js"></script>
+<script src="../shared/scripts/stage-view.js"></script>
+<script src="../shared/scripts/programs.js"></script>
+<script src="../shared/scripts/tracks.js"></script>
+<script src="../shared/scripts/render-tracks.js"></script>
+<script src="../shared/scripts/deck.js"></script>
+<script src="../shared/scripts/effect-list.js"></script>
+<script src="../shared/scripts/effect-units.js"></script>
+<script src="../shared/scripts/mixer.js"></script>
+<script src="../shared/scripts/mix-check.js"></script>
+<script src="../shared/scripts/booth.js"></script>
+<script src="../shared/scripts/wave-screen.js"></script>
+<script src="../shared/scripts/mix-panel.js"></script>
+<script src="../shared/scripts/dance-floor.js"></script>
+<script src="../shared/scripts/desk-parts.js"></script>
+<script src="../shared/scripts/pointer-arrow.js"></script>
+<script src="../shared/scripts/desk.js"></script>
+<script src="../shared/scripts/desk-stage.js"></script>
+<script src="../shared/scripts/tour.js"></script>
+<script src="../shared/scripts/name-table.js"></script>
+<script src="../shared/scripts/ear-test.js"></script>
+<script src="../shared/scripts/record-disc.js"></script>
+<script src="../shared/scripts/course.js"></script>
+<script src="scripts/tour-steps.js"></script>
+<script src="scripts/step-controls.js"></script>
+<script src="scripts/ear-tasks.js"></script>
+<script src="scripts/signs.js"></script>
+<script src="scripts/guide.js"></script>
+<script src="../shared/scripts/names/part-names.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>
