@@ -43,18 +43,6 @@ Die Lernmaschine der Startseite, in sechs Schichten zerlegt. Jede Schicht steht 
 
 Tasten, Bildschirm und Maße der Maschine kommen aus [`shared`](../README.md#gemeinsame-bausteine-in-shared), dieselben wie auf der Startseite.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [explanation-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/explanation-docs/SKILL.md) | Belegtes von Einschätzung trennen, keine nachträglich erfundenen Gründe |
-| [natuerliches-schreiben](https://github.com/Borstwerk/KI-Regeln/blob/main/Schreiben/Skills/natuerliches-schreiben/SKILL.md) | sachlicher Text ohne Werbung |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Zerlegen zeigt, was worin steckt, ruhige Variante ohne Bewegung |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 - **Tage und Reihenfolge:** Versionsgeschichte des ursprünglichen Projekts. Sie ist nicht öffentlich.

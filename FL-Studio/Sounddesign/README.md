@@ -44,16 +44,6 @@ Station 6 des Lernpfads. Das Gerät ist ein Walzwerk für Klang: Drei Kurvensche
 
 Rezepte, Rechenregeln und Klangerzeuger liegen in `../shared/scripts/` (`recipes.js`, `patch.js`, `voice-engine.js`), weil auch [Genre-Projekte](../Genre-Projekte/) sie benutzt.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Bewegung zeigt den Klang, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Drehung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Am 22.12.2026 mit dem Handbuch abgeglichen:

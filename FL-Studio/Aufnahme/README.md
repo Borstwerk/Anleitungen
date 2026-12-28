@@ -48,16 +48,6 @@ Station 9 des Lernpfads. Das Gerät ist ein kleines Tonstudio: Ein aufziehbares 
 
 Ein weiteres Beispiel braucht nur einen Eintrag in `PRESETS` in `booth.js`.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Mund, Nadel und Papier folgen dem Ton, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Am 22.12.2026 abgeglichen:

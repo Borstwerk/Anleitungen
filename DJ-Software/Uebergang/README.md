@@ -48,16 +48,6 @@ Songs, Decks, Mischpult, Gäste und Rundgang kommen aus [`shared`](../README.md#
 
 Die Namen je Programm stehen in [`names/transition-names.js`](../shared/scripts/names/transition-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | jeder Handgriff einzeln, am Ende alles am Stück mit Rückmeldung |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | die Bewegung ist die Erklärung: Züge heben sich mit der Lautstärke, Elefanten verlieren Luft, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Mixer](https://virtualdj.com/manuals/virtualdj/interface/mixer/audio.html), [Master](https://virtualdj.com/manuals/virtualdj/interface/mixer/master.html), [Automix](https://virtualdj.com/manuals/virtualdj/interface/browser/sideview/automix.html), [Optionen](https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html)

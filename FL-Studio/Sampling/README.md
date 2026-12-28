@@ -48,16 +48,6 @@ Station 13 des Lernpfads. Eine Aufnahme ist ein Laib Brot, dessen Umriss die Wel
 
 Eine weitere Vorlage braucht nur einen Eintrag in `patterns.js`, eine weitere Aufnahme einen in `recordings.js` und ihre Krustenfarbe in `app.js`.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Bewegung zeigt Schnitt und klingende Scheibe, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Am 22.12.2026 abgeglichen.

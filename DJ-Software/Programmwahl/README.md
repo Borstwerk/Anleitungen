@@ -46,17 +46,6 @@ Nur `scripts/offers.js` ändern: Datum, Beträge und Fähigkeiten. Bühne, Urtei
 | `scripts/casting-sound.js` | Geräusche beim Fallen und Auftauchen |
 | `scripts/app.js` | verbindet alles |
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [explanation-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/explanation-docs/SKILL.md) | Urteile begründen, Angaben der Hersteller von eigener Einschätzung trennen |
-| [reference-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/reference-docs/SKILL.md) | eine Quelle für jeden Wert, Tabelle mit festen Spalten, Lücken sichtbar lassen |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Fallen und Auftauchen zeigen die Folge einer Antwort, ruhige Fassung ohne Fall |
-
 ## Quellen
 
 Alle gelesen am 24.12.2026.

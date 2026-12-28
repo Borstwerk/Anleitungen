@@ -46,16 +46,6 @@ Station 14 des Lernpfads. Tonart heißt auf Englisch *key*, also ist der Remix e
 
 Eine weitere Akkordfolge braucht einen Eintrag in `chordSets` in `remix-rules.js`, ein weiterer Auftrag einen in `jobs.js`.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Riemen, Bolzen und Tür zeigen Ursache und Wirkung, ruhige Variante ohne Bewegung |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Mit dem [Handbuch von FL Studio](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/) abgeglichen:

@@ -1,12 +1,6 @@
 # Regeln für Agenten
 
-Dieses Repo sammelt Anleitungen. Vor jeder Arbeit [README.md](README.md) lesen, dort stehen Aufbau, Arten von Anleitungen und die passenden Skills.
-
-## Skills
-
-- Skills kommen aus [Borstwerk/KI-Regeln](https://github.com/Borstwerk/KI-Regeln). Vor dem Schreiben die für die Art der Anleitung passenden `SKILL.md` vollständig lesen.
-- Skills nur verlinken, nicht in dieses Repo kopieren.
-- Im README jeder Anleitung die tatsächlich benutzten Skills mit Link und Zweck auflisten.
+Dieses Repo sammelt Anleitungen. Vor jeder Arbeit [README.md](README.md) lesen, dort stehen Aufbau und Arten von Anleitungen.
 
 ## Arbeitsweise
 

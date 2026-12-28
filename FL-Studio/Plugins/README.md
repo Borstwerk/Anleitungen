@@ -45,16 +45,6 @@ Station 11 des Lernpfads. Das Gerät ist ein Pedalbrett mit sechs Tieren. Jedes 
 
 Eine weitere Kette braucht nur einen Eintrag in `pedals.js`, ein neues Plugin nur eine Zeile in `catalog.js`.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Tiere folgen dem Ton und schlafen, wenn sie nichts tun, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Am 22.12.2026 abgeglichen, alle aus dem [Handbuch von FL Studio](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/):

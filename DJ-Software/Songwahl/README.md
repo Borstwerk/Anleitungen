@@ -49,16 +49,6 @@ Die Songs stehen in [`shared/scripts/songs.js`](../shared/scripts/songs.js). Jed
 
 Die Namen je Programm stehen in [`names/key-names.js`](../shared/scripts/names/key-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | erst das Problem hören, dann die Regel, nach jedem Schritt ein sichtbares Ergebnis |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Gäste gehen an ihren Platz, die Uhr bekommt Feld für Feld Farbe, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Harmonic Mixing](https://virtualdj.com/wiki/harmonicmixing.html), [File List](https://virtualdj.com/manuals/virtualdj/interface/browser/filelist.html), [Optionen](https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html)

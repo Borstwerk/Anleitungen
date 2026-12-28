@@ -40,16 +40,6 @@ Station 4 des Lernpfads. Der Takt ist eine drehende Platte: Jeder Stift ist ein 
 | `scripts/step-grid.js` | Raster aus Knöpfen |
 | `scripts/app.js` | verbindet alles |
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Drehung zeigt die Stelle im Takt, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Drehung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Menüpfade und Tasten stammen aus einer früheren Fassung dieser Seite und wurden seitdem nicht neu geprüft:

@@ -47,16 +47,6 @@ Die Häkchen speichert der Browser unter `flstart-v1`.
 
 Die Bauteile der Maschine, ihr Bildschirm und das Abspielen des Songs liegen als `machine-*.js` und `song-sequencer.js` in `shared/scripts`, weil [Entstehung](../Entstehung/) dieselbe Maschine zerlegt. Alles Übrige liegt in [`shared`](../README.md#gemeinsame-bausteine-in-shared), auch die Lizenzen fremder Bestandteile.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | Designrichtung, ein auffälliges Element statt vieler |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Zweck der Bewegung, reduzierte Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Prüfstand
 
 - **Geprüft im eingebauten Browser der Claude-App (Chromium, lokaler Server):** Ansichten in 1440, 768 und 375 Pixel Breite. In 375 Pixel kein waagerechter Überlauf. Taste, Drehknopf und Start mit der Maus, Start und Stopp mit der Tastatur, Aufbau des Songs, „Mein Stand“ mit fünf Häkchen, Speichern des Lernstands. Drehen mit der Maus und mit „Zurückdrehen“, Ansicht von hinten, von der Seite und von unten.
