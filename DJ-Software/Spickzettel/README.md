@@ -47,16 +47,6 @@ Seite zum Nachschlagen. Videos und Handbücher benutzen für dasselbe oft versch
 
 Die Namen selbst stehen in [`shared/scripts/names`](../shared/scripts/names/) und in [`effect-list.js`](../shared/scripts/effect-list.js). Ein neuer Eintrag dort erscheint in der Station und hier. Nur wenn sein Name ohne die Station unverständlich ist, braucht er in `terms.js` einen Klartext.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [reference-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/reference-docs/SKILL.md) | eine Quelle für jeden Namen, gleicher Aufbau je Eintrag, Lücken sichtbar lassen |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Blätter fallen Zeile für Zeile, mit ruhiger Fassung ohne Klappen |
-
 ## Quellen
 
 Zu den Namen: siehe README der jeweiligen Station. Zu den Tasten:

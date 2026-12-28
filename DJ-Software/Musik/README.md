@@ -41,16 +41,6 @@ Die zwölf Songs und ihre Berechnung liegen in [`shared`](../README.md#gemeinsam
 
 Die Namen je Programm stehen in [`names/library-names.js`](../shared/scripts/names/library-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | erst das Problem erleben, dann die Lösung, nach jedem Schritt ein sichtbares Ergebnis |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Hüllen hüpfen beim Sortieren an ihren neuen Platz, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Analyze](https://virtualdj.com/manuals/virtualdj/interface/database/analyze.html), [Search Database](https://virtualdj.com/manuals/virtualdj/interface/database/search.html), [Listen](https://virtualdj.com/manuals/virtualdj/interface/database/playlists.html), [Filter](https://virtualdj.com/manuals/virtualdj/interface/database/smartfolders.html), [BPM Editor](https://virtualdj.com/manuals/virtualdj/editors/bpmeditor.html), [Optionen](https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html)

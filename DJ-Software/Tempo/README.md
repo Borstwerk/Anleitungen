@@ -45,16 +45,6 @@ Songs, Decks und Rundgang kommen aus [`shared`](../README.md#gemeinsame-baustein
 
 Die Namen je Programm stehen in [`names/tempo-names.js`](../shared/scripts/names/tempo-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | erst das Problem erleben, dann ein Handgriff pro Schritt, am Ende ohne Hilfe |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | die Bewegung ist die Erklärung: Jeder Schritt fällt auf einen Schlag, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Basic Controls](https://virtualdj.com/manuals/virtualdj/interface/decks/deckbasics.html), [Optionen](https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html)

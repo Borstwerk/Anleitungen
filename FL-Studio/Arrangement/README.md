@@ -43,16 +43,6 @@ Station 7 des Lernpfads. Das Gerät ist eine Achterbahn: Jeder Abschnitt des Son
 | `scripts/coaster-parts.js`, `coaster.js` | Bauteile und Verhalten der Achterbahn |
 | `scripts/app.js` | verbindet alles |
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | der Zug zeigt die hörbare Stelle, ruhige Variante |
-| [motion-implementation](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-implementation/SKILL.md) | unterbrechbare Bewegung, Bildschleife nur bei Bedarf |
-
 ## Quellen
 
 Am 22.12.2026 mit dem Handbuch abgeglichen:

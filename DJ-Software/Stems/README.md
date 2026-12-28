@@ -47,16 +47,6 @@ Die acht Teile entstehen in [`shared/scripts/stem-loops.js`](../shared/scripts/s
 
 Die Namen je Programm stehen in [`names/stem-names.js`](../shared/scripts/names/stem-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | erst wegnehmen und hören, dann der Fachbegriff, nach jedem Schritt ein hörbares Ergebnis |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Teile hüpfen auf den Turm, der Kopf singt mit, zu viele Teile wackeln, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Stems 2.0](https://virtualdj.com/manuals/virtualdj/interface/stems2.html)

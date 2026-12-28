@@ -47,16 +47,6 @@ Seite zum Nachschlagen. Tastenkürzel sind Stepptanz: Ein unsichtbarer Tänzer a
 
 Ein weiteres Kürzel braucht nur eine Zeile in `shortcuts.js`. Liste, Suche, Übung, Tastatur und Tänzer folgen daraus.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [reference-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/reference-docs/SKILL.md) | Aufbau nach Bereichen, feste Spalten, Suche |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Schritte zeigen die Reihenfolge der Tasten, ruhige Variante ohne Bewegung |
-
 ## Quellen
 
 - [Handbuch: Keyboard & Mouse Shortcuts](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm)

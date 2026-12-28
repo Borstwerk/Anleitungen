@@ -44,16 +44,6 @@ Ablauf des Rundgangs, Pult, Klang und Gäste stehen in [`shared`](../README.md#g
 
 Die Namen je Programm stehen in [`names/part-names.js`](../shared/scripts/names/part-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | kleine Schritte, nach jedem ein sichtbares Ergebnis |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Bewegung zeigt Neues und den Zustand des Mixes, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Basic Controls](https://virtualdj.com/manuals/virtualdj/interface/decks/deckbasics.html) und [Audio Mixer](https://virtualdj.com/manuals/virtualdj/interface/mixer/audio.html)

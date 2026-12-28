@@ -47,16 +47,6 @@ Songs, Decks, Tastenreihe, Gäste und Rundgang kommen aus [`shared`](../README.m
 
 Die Namen je Programm stehen in [`names/cue-names.js`](../shared/scripts/names/cue-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | jeder Handgriff einzeln, am Ende ein Fall aus der Praxis |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | die Bewegung ist die Erklärung: Sprung, Kreis und Geist sind zu sehen, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Pads](https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/pads.html), [Loops](https://virtualdj.com/manuals/virtualdj/interface/decks/decksadvanced/loops.html), [Deck](https://virtualdj.com/manuals/virtualdj/interface/decks/deckbasics.html), [Optionen](https://virtualdj.com/manuals/virtualdj/appendix/optionslist.html)

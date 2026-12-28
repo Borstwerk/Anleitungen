@@ -47,17 +47,6 @@ Nur `scripts/prices.js` ändern: Datum und Beträge von der [Preisseite](https:/
 | `scripts/flat-dolls.js` | flache Ansicht |
 | `scripts/app.js` | verbindet alles |
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [explanation-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/explanation-docs/SKILL.md) | Regeln erklären, Einschätzung von Angaben des Herstellers trennen |
-| [reference-docs](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/reference-docs/SKILL.md) | Listen und Tabellen mit festen Spalten |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Ineinanderstecken zeigt, was worin enthalten ist, ruhige Variante ohne Bewegung |
-
 ## Quellen
 
 - [Image-Line: Preise](https://www.image-line.com/fl-studio/pricing), abgelesen am 23.12.2026

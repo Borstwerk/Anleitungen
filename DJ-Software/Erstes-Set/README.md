@@ -54,16 +54,6 @@ Die Songs selbst stehen in [`shared/scripts/songs.js`](../shared/scripts/songs.j
 
 Die Namen je Programm stehen in [`names/record-names.js`](../shared/scripts/names/record-names.js). Der [Spickzettel](../Spickzettel/) liest dieselbe Datei.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [tutorial](https://github.com/Borstwerk/KI-Regeln/blob/main/Dokumentationserstellung/Skills/tutorial/SKILL.md) | jede Panne einmal gefahrlos erleben, dann das eigene Set ohne Hilfe |
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Spulen drehen sich, das Band wandert, die Augen schauen zur nächsten Taste, mit ruhiger Fassung |
-
 ## Quellen
 
 - VirtualDJ: [Record](https://www.virtualdj.com/manuals/virtualdj/settings/record.html)

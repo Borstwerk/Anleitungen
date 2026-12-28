@@ -45,15 +45,6 @@ Am Ende einer Rille läuft die Nadel in die nächste. Jede Station verlinkt zur�
 
 Die Stationen selbst stehen in [`shared/scripts/course.js`](../shared/scripts/course.js).
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein Bild für den ganzen Kurs, das man bedienen kann |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | Arm schwenkt, Platte läuft an und aus, mit ruhiger Fassung |
-
 ## Prüfstand
 
 **Geprüft am 23. und 24.12.2026 in Chrome:** Aufruf per `file://` ohne Server und ohne fremde Anfragen. Alle neun Rillen spielen, das zweite Deck setzt im Takt ein, und nach der letzten Rille hebt die Nadel ab. Der Übergang von Rille zu Rille, Stopp, Tasten, Häkchen und die Liste. Mit simulierter Maus alle neun Rillen in 3D, Scratchen und die Start-Taste. Links zu und von den Stationen. Früher Klick, bevor die Songs berechnet sind. Ansicht bei 1440, 1024, 820 und 375 Pixeln Breite, dazu flach.

@@ -46,15 +46,6 @@ Ein Song steht vor einem Zerrspiegel. Im Glas siehst du, was aus dem Lautspreche
 
 Klang, Songs, Hörtest und Effektnamen liegen in [`shared`](../README.md#gemeinsame-bausteine-in-shared). Ein weiterer Übergang braucht nur einen Eintrag in `autopilot.js`.
 
-## Verwendete Skills
-
-Aus [KI-Regeln](https://github.com/Borstwerk/KI-Regeln):
-
-| Skill | Wofür |
-|---|---|
-| [frontend-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/frontend-design/SKILL.md) | ein auffälliges Element, das den Inhalt erklärt |
-| [motion-design](https://github.com/Borstwerk/KI-Regeln/blob/main/Webentwicklung/Skills/motion-design/SKILL.md) | jede Verzerrung zeigt einen Effekt, reduzierte Bewegung startet flach |
-
 ## Quellen
 
 Gelesen:
